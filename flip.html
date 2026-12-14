@@ -64,9 +64,9 @@ aside{overflow:auto;border-right:1px solid var(--line);background:var(--panel);p
 @media (pointer:coarse){button,input[type=text],input[type=number],select{min-height:44px}label.check{min-height:40px}#drawer .top button{min-width:44px}}
 
 .eyebrow{font:600 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
-.field{display:flex;flex-direction:column;gap:4px}
+.field{display:flex;flex-direction:column;gap:4px}.field[hidden]{display:none}
 .field>span{font-size:12.5px;color:var(--muted)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 input[type=text],input[type=number],select{width:100%;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
 input[type=number]{-moz-appearance:textfield}
 label.check{display:flex;gap:8px;align-items:center;font-size:13.5px;cursor:pointer;min-height:26px}
@@ -153,6 +153,12 @@ th{cursor:default}
 .empty ul{margin:8px 0 12px;padding-left:18px}
 textarea{width:100%;min-height:76px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.45;resize:vertical}
 textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#quiz{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel);color:var(--ink)}
+#quiz::backdrop{background:rgb(0 0 0/.6)}
+#qform{display:flex;flex-direction:column;gap:14px}#qform .row2{gap:12px}#qform .field{justify-content:space-between}
+.qhead{display:flex;justify-content:space-between;align-items:center}.qhead h2{font:600 18px/1.25 var(--sans);margin:0}
+#quiz fieldset{border:0;padding:0;margin:0}#quiz legend{font-size:12.5px;color:var(--muted);padding:0 0 4px}
+@media (max-width:520px){#qform .row2{grid-template-columns:1fr}}
 .mylist{border:1px solid var(--line);border-radius:var(--r-m);padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
 .whatif{width:100%;border-collapse:collapse;font-size:13px}
 .whatif th,.whatif td{padding:6px 4px;border-bottom:1px solid var(--line);white-space:normal;position:static;cursor:default}
@@ -223,6 +229,7 @@ footer{font-size:12px;color:var(--muted);line-height:1.5}
       <label class="field"><span>Ελάχ. κέρδος (€)</span><input type="number" id="f-profit" step="1000"></label>
       <label class="field"><span>Ελάχ. ρευστότητα (0–100)</span><input type="number" id="f-liq" step="5" min="0" max="100" placeholder="π.χ. 60"></label>
       <label class="field"><span>Ελάχ. βαθμός ευκαιρίας (0–100)</span><input type="number" id="f-score" step="5" min="0" max="100"></label>
+      <label class="field"><span>Κεφάλαιο έως (€)</span><input type="number" id="f-cash" step="5000" min="0"></label>
     </div>
     <label class="field"><span>Τύπος</span>
       <select id="f-type"><option value="">Όλοι</option><option value="apt">Διαμερίσματα</option><option value="house">Μονοκατοικίες / μεζονέτες</option><option value="building">Κτίρια / συγκροτήματα</option><option value="parking">Αποθήκες / θέσεις στάθμευσης</option></select>
@@ -236,6 +243,12 @@ footer{font-size:12px;color:var(--muted);line-height:1.5}
         <label class="check"><input type="checkbox" id="f-showoffer" checked> Σε διαδικασία προσφοράς</label>
         <label class="check"><input type="checkbox" id="f-showrejected" checked> Όσα απέρριψα</label>
       </div>
+      <div class="field"><span>Είδος δουλειάς</span>
+        <label class="check"><input type="checkbox" id="f-joblight" checked> Ελαφριά ανακαίνιση</label>
+        <label class="check"><input type="checkbox" id="f-jobmedium" checked> Μέτρια ανακαίνιση</label>
+        <label class="check"><input type="checkbox" id="f-jobheavy" checked> Πλήρης ανακαίνιση</label>
+        <label class="check"><input type="checkbox" id="f-jobunfinished" checked> Ημιτελή / σκελετοί</label>
+      </div>
       <div class="field"><span>Μόνο</span>
         <label class="check"><input type="checkbox" id="f-new"> Νέες αγγελίες</label>
         <label class="check"><input type="checkbox" id="f-drop"> Με μείωση τιμής</label>
@@ -246,9 +259,14 @@ footer{font-size:12px;color:var(--muted);line-height:1.5}
     <button type="button" id="f-reset">Καθαρισμός φίλτρων</button>
 
     <details class="box" id="assump">
-      <summary>Κόστη &amp; ρυθμίσεις</summary>
+      <summary>Ρυθμίσεις</summary>
       <div class="inner" id="assump-inner"></div>
     </details>
+    <details class="box" id="advbox">
+      <summary>Περισσότερες ρυθμίσεις</summary>
+      <div class="inner">
+    <p class="note">Οι προεπιλογές είναι ήδη συμπληρωμένες. Άλλαξέ τες μόνο αν ξέρεις κάτι καλύτερο για την περίπτωσή σου.</p>
+    <div id="assump-adv" style="display:contents"></div>
     <details class="box" id="arvbox">
       <summary>Τιμή πώλησης ανά περιοχή</summary>
       <div class="inner">
@@ -258,10 +276,12 @@ footer{font-size:12px;color:var(--muted);line-height:1.5}
       </div>
     </details>
     <div class="btnrow">
-      <button type="button" id="export">Εξαγωγή CSV</button>
       <button type="button" id="cfg-export">Αποθήκευση ρυθμίσεων</button>
       <label class="btnrow"><button type="button" id="cfg-import-btn">Φόρτωση ρυθμίσεων</button><input type="file" id="cfg-import" accept="application/json" hidden></label>
     </div>
+      </div>
+    </details>
+    <div class="btnrow"><button type="button" id="export">Εξαγωγή CSV</button></div>
     <div class="legend" aria-label="Υπόμνημα χρωμάτων">
       <span><i style="background:var(--ok)"></i>Καλή ευκαιρία · βαθμός 60+ · ROI πάνω από τον στόχο</span>
       <span><i style="background:var(--warn)"></i>Θέλει έλεγχο · βαθμός 35–59 · ROI θετικό</span>
@@ -275,6 +295,7 @@ footer{font-size:12px;color:var(--muted);line-height:1.5}
     <div class="toolbar">
       <div class="stats" id="stats"></div>
       <div class="btnrow">
+        <button type="button" class="primary" id="qopen">Ερωτηματολόγιο</button>
         <button type="button" id="ftoggle" aria-controls="filters" aria-expanded="false">Φίλτρα</button>
         <button type="button" id="fclear" hidden>Καθαρισμός φίλτρων</button>
         <button type="button" id="v-list" aria-pressed="true">Λίστα</button>
@@ -308,6 +329,33 @@ footer{font-size:12px;color:var(--muted);line-height:1.5}
     <div id="mapview" hidden><div id="map"></div></div>
   </div>
 </main>
+<dialog id="quiz" aria-labelledby="q-title">
+  <form id="qform" method="dialog">
+    <div class="qhead"><h2 id="q-title">Προφίλ κατασκευαστή</h2><button type="button" id="qclose" aria-label="Κλείσιμο">✕</button></div>
+    <p class="note">Απάντησε για τον τρόπο που δουλεύεις εσύ. Από τις απαντήσεις βγαίνουν τα κόστη, το ROI και τα ακίνητα που σου ταιριάζουν.</p>
+    <label class="field" id="q-savedwrap" hidden><span>Αποθηκευμένα προφίλ</span><select id="q-saved"></select></label>
+    <label class="field"><span>Όνομα ή εταιρεία</span><input type="text" name="name" required maxlength="60" autocomplete="organization"></label>
+    <div class="row2">
+      <label class="field"><span>Πώς αγοράζεις;</span><select name="tax"><option value="15">Ως ιδιώτης (φόρος 15%)</option><option value="0">Ως ιδιώτης (χωρίς φόρο)</option><option value="22">Με εταιρεία (φόρος 22%)</option></select></label>
+      <label class="field"><span>Πόσα δικά σου χρήματα βάζεις σε μία δουλειά; (€)</span><input type="number" name="cash" min="0" step="1000" placeholder="κενό = χωρίς όριο"></label>
+      <label class="field"><span>Δάνειο (% της τιμής αγοράς)</span><input type="number" name="loan" min="0" max="100" step="5" required></label>
+      <label class="field"><span>Τι σου κοστίζει η πλήρης ανακαίνιση; (€/m² με ΦΠΑ)</span><input type="number" name="reno" min="50" max="5000" step="10" required></label>
+      <label class="field"><span>Μήνες από την αγορά μέχρι να είναι έτοιμο</span><input type="number" name="months" min="1" max="60" required></label>
+      <label class="field"><span>Ελάχιστο ROI που θέλεις (%)</span><input type="number" name="roi" min="0" max="200" required></label>
+      <label class="field"><span>Ελάχιστο καθαρό κέρδος ανά δουλειά (€)</span><input type="number" name="profit" min="0" step="1000" placeholder="κενό = χωρίς όριο"></label>
+      <label class="field"><span>Πού δουλεύεις;</span><select name="nomos"><option value="">Όλη η Ελλάδα</option><option value="attica">Αττική</option><option value="thess">Θεσσαλονίκη</option><option value="other">Υπόλοιπη Ελλάδα</option></select></label>
+      <label class="field"><span>Τι ακίνητα ψάχνεις;</span><select name="type"><option value="">Όλα</option><option value="apt">Διαμερίσματα</option><option value="house">Μονοκατοικίες / μεζονέτες</option><option value="building">Κτίρια / συγκροτήματα</option></select></label>
+    </div>
+    <fieldset><legend>Τι δουλειές αναλαμβάνεις;</legend>
+      <label class="check"><input type="checkbox" name="jobs" value="light"> Ελαφριά ανακαίνιση</label>
+      <label class="check"><input type="checkbox" name="jobs" value="medium"> Μέτρια ανακαίνιση</label>
+      <label class="check"><input type="checkbox" name="jobs" value="heavy"> Πλήρης ανακαίνιση</label>
+      <label class="check"><input type="checkbox" name="jobs" value="unfinished"> Ημιτελή / σκελετοί</label>
+    </fieldset>
+    <div class="btnrow"><button type="submit" class="primary">Δες τα ακίνητά μου</button><button type="button" id="qshare">Αντιγραφή συνδέσμου προφίλ</button><button type="button" id="qdelete" hidden>Διαγραφή προφίλ</button></div>
+    <p class="note">Το προφίλ αποθηκεύεται μόνο σε αυτόν τον browser. Για να το στείλεις σε κάποιον, αντέγραψε τον σύνδεσμο.</p>
+  </form>
+</dialog>
 <div id="scrim"></div>
 <div id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" inert></div>
 
@@ -388,8 +436,8 @@ const ASSUMPTIONS = [
   ]],
 ];
 const DEFAULTS = Object.fromEntries(ASSUMPTIONS.flatMap(([, rows]) => rows.map(([k, , v]) => [k, v])));
-const FILTER_IDS = ["f-nomos", "f-q", "f-pmin", "f-pmax", "f-smin", "f-smax", "f-roi", "f-profit", "f-liq", "f-score", "f-type", "f-showground", "f-showbasement", "f-showparking", "f-showpor", "f-showoffer", "f-showrejected", "f-new", "f-drop", "f-fav", "f-mine"];
-const DEFAULT_ON = new Set(["f-showground", "f-showoffer", "f-showrejected"]);
+const FILTER_IDS = ["f-nomos", "f-q", "f-pmin", "f-pmax", "f-smin", "f-smax", "f-roi", "f-profit", "f-liq", "f-score", "f-cash", "f-type", "f-joblight", "f-jobmedium", "f-jobheavy", "f-jobunfinished", "f-showground", "f-showbasement", "f-showparking", "f-showpor", "f-showoffer", "f-showrejected", "f-new", "f-drop", "f-fav", "f-mine"];
+const DEFAULT_ON = new Set(["f-showground", "f-showoffer", "f-showrejected", "f-joblight", "f-jobmedium", "f-jobheavy", "f-jobunfinished"]);
 
 const saved = store.get();
 // Οι ρυθμίσεις αποθηκεύονται μόνο όσες διαφέρουν από τις προεπιλογές, ώστε οι αλλαγές στις προεπιλογές να φτάνουν σε όλους.
@@ -411,9 +459,22 @@ let sortKey = saved.sortKey || "score", sortDir = saved.sortDir || -1;
 let view = "list";
 let SPI = {}, MARKET = {}, S24 = {}, BASELINE = null, DATA = [], ROWS = [], AUTO = {}, REGIONS = [], updatedAt = null, shown = 100;
 
+// Προφίλ κατασκευαστή: οι απαντήσεις του ερωτηματολογίου. Έρχονται και από σύνδεσμο ή αρχείο, οπότε περνούν όλες από έλεγχο.
+const JOBS = ["light", "medium", "heavy", "unfinished"];
+function cleanProfile(j) {
+  const n = (v, lo, hi, d) => { v = parseFloat(v); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  const one = (v, list) => list.includes(v) ? v : "";
+  const jobs = JOBS.filter((x) => Array.isArray(j?.jobs) && j.jobs.includes(x));
+  return { name: String(j?.name ?? "").trim().slice(0, 60), tax: [0, 15, 22].includes(+j?.tax) ? +j.tax : 15, cash: n(j?.cash, 0, 1e9, ""), loan: n(j?.loan, 0, 100, 0),
+    reno: n(j?.reno, 50, 5000, 700), months: n(j?.months, 1, 60, 4), roi: n(j?.roi, 0, 200, 20), profit: n(j?.profit, 0, 1e9, ""),
+    nomos: one(j?.nomos, ["attica", "thess", "other"]), type: one(j?.type, ["apt", "house", "building"]), jobs: jobs.length ? jobs : JOBS };
+}
+const cleanProfiles = (a) => (Array.isArray(a) ? a : []).map(cleanProfile).filter((x) => x.name);
+let PROFILES = cleanProfiles(saved.profiles), profileName = String(saved.profileName || "");
+
 function persist() {
   const filters = Object.fromEntries(FILTER_IDS.map((id) => [id, $(id).type === "checkbox" ? $(id).checked : $(id).value]));
-  store.set({ v: SETTINGS_VERSION, assumptions: changedSettings(), arv: ARV, overrides: OVR, favs: FAV, excludedRegions: [...excludedRegions], filters, sortKey, sortDir });
+  store.set({ v: SETTINGS_VERSION, assumptions: changedSettings(), arv: ARV, overrides: OVR, favs: FAV, profiles: PROFILES, profileName, excludedRegions: [...excludedRegions], filters, sortKey, sortDir });
 }
 
 // ---------- Υπολογισμοί ----------
@@ -730,6 +791,8 @@ function passes(c) {
   if (!chk("f-showpor") && !l.price) return false;
   if (chk("f-new") && !c.isNew) return false;
   if (chk("f-drop") && !(c.drop > 0)) return false;
+  if (v("f-cash") && !(c.invested != null && c.invested <= +v("f-cash"))) return false;
+  if (!chk("f-job" + (c.cond === "heavy" && /ημιτελ|σκελετ/.test(c.condWhy) ? "unfinished" : c.cond))) return false;
   if (chk("f-mine") && !OVR[l.id]) return false;
   if (chk("f-fav") && !FAV[l.code]?.status) return false;
   if (!chk("f-showrejected") && FAV[l.code]?.status === "rejected") return false;
@@ -864,6 +927,7 @@ function render() {
   $("fclear").textContent = `Καθαρισμός φίλτρων (${nAct})`;
   $("ftoggle").textContent = nAct ? `Φίλτρα (${nAct})` : "Φίλτρα";
   $("fdone").textContent = `Εμφάνιση ${nf.format(ROWS.length)} αποτελεσμάτων`;
+  $("qopen").textContent = profileName ? `Προφίλ: ${profileName}` : "Ερωτηματολόγιο";
   renderHead();
   renderPicks();
   document.documentElement.style.setProperty("--tb", document.querySelector(".toolbar").offsetHeight + "px");
@@ -955,16 +1019,24 @@ function renderArv() {
 $("arv-q").setAttribute("aria-label", "Φίλτρο περιοχών στον πίνακα τιμών πώλησης");
 $("arv-q").addEventListener("input", renderArv);
 
+// Μπροστά μόνο όσα αλλάζουν από επενδυτή σε επενδυτή· όλα τα άλλα στις «Περισσότερες ρυθμίσεις».
+const BASIC = new Set(["discount", "loanPct", "renoLight", "renoMedium", "renoHeavy", "targetRoi"]);
 function renderAssumptions() {
-  const inner = $("assump-inner");
-  inner.replaceChildren(...ASSUMPTIONS.map(([group, rows]) => el("div", { class: "field" }, el("div", { class: "eyebrow" }, group),
-    ...rows.map(([k, label, def, help]) => el("label", { class: "field" }, el("span", { title: help || "" }, label + (help ? " ⓘ" : "")),
-      el("input", { type: "number", step: "any", id: "s-" + k, value: S[k], oninput: (e) => { const v = e.target.value === "" ? def : +e.target.value; if (v === S[k] || !isFinite(v)) return; S[k] = v; persist(); rerenderSoon(); } }))),
-    // Γρήγορη επιλογή φόρου ανάλογα με το πώς αγοράζεις.
-    group === "Κράτηση & πώληση" ? el("div", { class: "btnrow", role: "group", "aria-label": "Αγοράζω ως" },
-      ...[["Ιδιώτης 15%", 15], ["Ιδιώτης 0%", 0], ["Εταιρεία 22%", 22]].map(([t, v]) => el("button", { type: "button", "aria-pressed": String(S.taxPct === v),
-        onclick: () => { S.taxPct = v; persist(); renderAssumptions(); render(); } }, t))) : null)),
-    el("button", { type: "button", onclick: () => { Object.assign(S, DEFAULTS); persist(); renderAssumptions(); render(); } }, "Επαναφορά προεπιλογών"));
+  const field = (k, label, help) => el("label", { class: "field" }, el("span", { title: help || "" }, label + (help ? " ⓘ" : "")),
+    el("input", { type: "number", step: "any", id: "s-" + k, value: S[k], oninput: (e) => { const v = e.target.value === "" ? DEFAULTS[k] : +e.target.value; if (v === S[k] || !isFinite(v)) return; S[k] = v; persist(); rerenderSoon(); } }));
+  $("assump-inner").replaceChildren(
+    el("div", { class: "field" }, el("span", {}, "Αγοράζω ως (φόρος στο κέρδος)"),
+      el("div", { class: "btnrow", role: "group", "aria-label": "Αγοράζω ως" },
+        ...[["Ιδιώτης 15%", 15], ["Ιδιώτης 0%", 0], ["Εταιρεία 22%", 22]].map(([t, v]) => el("button", { type: "button", "aria-pressed": String(S.taxPct === v),
+          onclick: () => { S.taxPct = v; persist(); renderAssumptions(); render(); } }, t)))),
+    field("loanPct", "Δάνειο (% της τιμής, 0 = μετρητά)"),
+    field("discount", "Έκπτωση που θα πετύχεις στην αγορά (%)"),
+    el("div", { class: "field" }, el("span", {}, "Ανακαίνιση (€/m²)"),
+      el("div", { class: "row3" }, field("renoLight", "Ελαφριά"), field("renoMedium", "Μέτρια"), field("renoHeavy", "Πλήρης"))),
+    field("targetRoi", "Στόχος ROI (%)"),
+    el("button", { type: "button", onclick: () => { Object.assign(S, DEFAULTS); persist(); renderAssumptions(); render(); } }, "Επαναφορά όλων των ρυθμίσεων"));
+  $("assump-adv").replaceChildren(...ASSUMPTIONS.map(([group, rows]) => [group, rows.filter(([k]) => !BASIC.has(k))]).filter(([, rows]) => rows.length)
+    .map(([group, rows]) => el("div", { class: "field" }, el("div", { class: "eyebrow" }, group), ...rows.map(([k, label, , help]) => field(k, label, help)))));
 }
 
 // ---------- Συρτάρι ----------
@@ -1007,7 +1079,7 @@ function summaryNodes(c) {
     el("div", { class: "liqbox " + c.liq.level },
       el("div", {}, el("span", { class: "eyebrow" }, "Ρευστότητα"), " ", el("b", {}, `${c.liq.score}/100 · ${LIQ_LABEL[c.liq.level]}`), el("span", { class: "note" }, ` · πώληση σε ~${c.liq.months} μήνες · βαθμός ευκαιρίας ${c.score ?? "—"}/100`)),
       c.liq.why.length ? el("ul", {}, c.liq.why.map(([p, t]) => el("li", {}, `${p} · ${t}`))) : el("p", { class: "note" }, "Κανένας παράγοντας που δυσκολεύει την πώληση.")),
-    c.arv0.auto && o.arv == null ? el("p", { class: "alert" }, "Η τιμή πώλησης είναι αυτόματη εκτίμηση από τις αγγελίες Intrum. Βάλε δική σου τιμή πώλησης παρακάτω ή για την περιοχή στο «Τιμή πώλησης ανά περιοχή».") : null,
+    c.arv0.auto && o.arv == null ? el("p", { class: "alert" }, "Η τιμή πώλησης είναι αυτόματη εκτίμηση από τις αγγελίες Intrum. Βάλε δική σου τιμή πώλησης παρακάτω ή για την περιοχή στις «Περισσότερες ρυθμίσεις → Τιμή πώλησης ανά περιοχή».") : null,
     !c.arv0.psm && o.arv == null ? el("p", { class: "alert" }, "Δεν υπάρχει τιμή πώλησης για την περιοχή. Βάλε δική σου τιμή πώλησης παρακάτω.") : null,
     el("div", { class: "eyebrow" }, "Ανάλυση"),
     pairs([
@@ -1102,6 +1174,10 @@ function overrideNodes(c) {
   ];
 }
 
+function copyLink(btn, tail) {
+  const url = location.origin + location.pathname + tail;
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { btn.textContent = "Ο σύνδεσμος αντιγράφηκε"; }, () => { prompt("Σύνδεσμος:", url); });
+}
 function openDrawer(c) {
   const l = c.l;
   const kq = l.address && l.area ? `${l.address}, ${l.area.name}` : (l.lat ? `${l.lat}, ${l.lng}` : null);
@@ -1117,10 +1193,7 @@ function openDrawer(c) {
     el("section", { class: "ovr" }, ...overrideNodes(c)),
     el("div", { class: "links" },
       el("a", { href: l.url, target: "_blank", rel: "noopener" }, "Αγγελία στο Intrum ↗"),
-      el("button", { type: "button", onclick: (e) => {
-        const url = location.origin + location.pathname + "?code=" + encodeURIComponent(l.code);
-        (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { e.target.textContent = "Ο σύνδεσμος αντιγράφηκε"; }, () => { prompt("Σύνδεσμος για αυτό το ακίνητο:", url); });
-      } }, "Αντιγραφή συνδέσμου"),
+      el("button", { type: "button", onclick: (e) => copyLink(e.target, "?code=" + encodeURIComponent(l.code)) }, "Αντιγραφή συνδέσμου"),
       kq ? el("a", { href: "index.html?q=" + encodeURIComponent(kq), target: "_blank" }, "Κτηματολόγιο & όροι δόμησης ↗") : null,
       l.lat ? el("a", { href: `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`, target: "_blank", rel: "noopener" }, "Google Maps ↗") : null),
     el("div", { class: "eyebrow" }, "Στοιχεία"),
@@ -1199,7 +1272,7 @@ $("export").addEventListener("click", () => {
   const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   download(`flip-${new Date().toISOString().slice(0, 10)}.csv`, "﻿" + cols.map(([h]) => esc(h)).join(";") + "\n" + ROWS.map((c) => cols.map(([, f]) => esc(f(c))).join(";")).join("\n"), "text/csv;charset=utf-8");
 });
-$("cfg-export").addEventListener("click", () => download("flip-ρυθμίσεις.json", JSON.stringify({ v: SETTINGS_VERSION, assumptions: changedSettings(), arv: ARV, overrides: OVR, favs: FAV }, null, 1), "application/json"));
+$("cfg-export").addEventListener("click", () => download("flip-ρυθμίσεις.json", JSON.stringify({ v: SETTINGS_VERSION, assumptions: changedSettings(), arv: ARV, overrides: OVR, favs: FAV, profiles: PROFILES }, null, 1), "application/json"));
 $("cfg-import-btn").addEventListener("click", () => $("cfg-import").click());
 $("cfg-import").addEventListener("change", async (e) => {
   try {
@@ -1212,6 +1285,7 @@ $("cfg-import").addEventListener("change", async (e) => {
     Object.assign(ARV, j.arv || {});
     for (const k of Object.keys(OVR)) delete OVR[k];
     Object.assign(OVR, j.overrides || {});
+    if (j.profiles) { PROFILES = cleanProfiles(j.profiles); profileName = ""; }
     if (j.favs && typeof j.favs === "object") { for (const k of Object.keys(FAV)) delete FAV[k]; Object.assign(FAV, j.favs); }
     persist(); renderAssumptions(); renderArv(); render();
   } catch { alert("Το αρχείο δεν είναι έγκυρο αρχείο ρυθμίσεων."); }
@@ -1240,9 +1314,47 @@ if (ui.picksOpen === undefined) { try { localStorage.setItem(UI, JSON.stringify(
 $("picks").querySelector("summary").addEventListener("click", () => setTimeout(() => {
   try { localStorage.setItem(UI, JSON.stringify({ ...ui, picksOpen: $("picks").open })); } catch {}
 }, 0));
-$("f-reset").addEventListener("click", () => {
+function clearFilters() {
   for (const id of FILTER_IDS) { if ($(id).type === "checkbox") $(id).checked = DEFAULT_ON.has(id); else $(id).value = ""; }
-  excludedRegions.clear(); shown = 100; persist(); render();
+  excludedRegions.clear(); shown = 100; profileName = "";
+}
+$("f-reset").addEventListener("click", () => { clearFilters(); persist(); render(); });
+
+// ---------- Ερωτηματολόγιο κατασκευαστή ----------
+const qf = $("qform").elements;
+function fillQuiz(p) {
+  for (const k of ["name", "tax", "cash", "loan", "reno", "months", "roi", "profit", "nomos", "type"]) qf[k].value = p[k];
+  for (const b of qf.jobs) b.checked = p.jobs.includes(b.value);
+  $("q-savedwrap").hidden = !PROFILES.length;
+  $("q-saved").replaceChildren(el("option", { value: "" }, "Νέο προφίλ"), ...PROFILES.map((x) => el("option", { value: x.name, selected: x.name === p.name }, x.name)));
+  $("qdelete").hidden = !PROFILES.some((x) => x.name === p.name);
+  $("qshare").textContent = "Αντιγραφή συνδέσμου προφίλ";
+}
+const findProfile = (name) => PROFILES.find((x) => x.name === name);
+const readQuiz = () => { const d = new FormData($("qform")); return cleanProfile({ ...Object.fromEntries(d), jobs: d.getAll("jobs") }); };
+function openQuiz(p) { fillQuiz(p || findProfile(profileName) || cleanProfile({})); if (!$("quiz").open) $("quiz").showModal(); }
+// Οι απαντήσεις γίνονται κόστη (ρυθμίσεις) και φίλτρα. Οι δικές σου τιμές ανά ακίνητο και περιοχή δεν αλλάζουν.
+function applyProfile(p) {
+  PROFILES = [...PROFILES.filter((x) => x.name !== p.name), p];
+  // Ρωτάμε μόνο την πλήρη ανακαίνιση· η μέτρια και η ελαφριά κρατούν την αναλογία των προεπιλογών.
+  const share = (k) => Math.round(p.reno * DEFAULTS[k] / DEFAULTS.renoHeavy);
+  Object.assign(S, { taxPct: p.tax, loanPct: p.loan, renoHeavy: p.reno, renoMedium: share("renoMedium"), renoLight: share("renoLight"), renoMonths: p.months, targetRoi: p.roi });
+  clearFilters();
+  profileName = p.name;
+  for (const [id, v] of [["f-cash", p.cash], ["f-profit", p.profit], ["f-roi", p.roi], ["f-nomos", p.nomos], ["f-type", p.type]]) $(id).value = v;
+  for (const x of JOBS) $("f-job" + x).checked = p.jobs.includes(x);
+  persist(); renderAssumptions(); render();
+}
+$("qopen").addEventListener("click", () => openQuiz());
+$("qclose").addEventListener("click", () => $("quiz").close());
+$("q-saved").addEventListener("change", (e) => fillQuiz(findProfile(e.target.value) || cleanProfile({})));
+$("qform").addEventListener("submit", () => { const p = readQuiz(); if (p.name) applyProfile(p); });
+$("qshare").addEventListener("click", (e) => { if ($("qform").reportValidity()) copyLink(e.target, "#profil=" + encodeURIComponent(JSON.stringify(readQuiz()))); });
+$("qdelete").addEventListener("click", () => {
+  const name = $("q-saved").value;
+  if (!name || !confirm(`Να διαγραφεί το προφίλ «${name}»;`)) return;
+  PROFILES = PROFILES.filter((x) => x.name !== name); if (profileName === name) profileName = "";
+  persist(); render(); fillQuiz(cleanProfile({}));
 });
 
 fetch("data/arv-defaults.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})).then((j) => { SPI = j || {}; })
@@ -1267,6 +1379,13 @@ fetch("data/arv-defaults.json", { cache: "no-cache" }).then((r) => r.ok ? r.json
   const qc = new URLSearchParams(location.search).get("code");
   const ql = qc && DATA.find((x) => x.code === qc);
   if (ql) openDrawer(calc(ql));
+  // #profil ανοίγει κενό ερωτηματολόγιο για πελάτη· #profil={…} το ανοίγει συμπληρωμένο. Εφαρμόζεται μόνο όταν πατηθεί το κουμπί.
+  if (location.hash.startsWith("#profil")) {
+    let p = cleanProfile({});
+    try { p = cleanProfile(JSON.parse(decodeURIComponent(location.hash.slice(8)))); } catch {}
+    history.replaceState(null, "", location.pathname + location.search);
+    openQuiz(p);
+  }
 }).catch((e) => {
   $("sub").textContent = "Δεν φορτώθηκαν οι αγγελίες";
   $("tbody").replaceChildren(el("tr", {}, el("td", { class: "empty" }, `Σφάλμα φόρτωσης data/listings.json: ${e.message}. Άνοιξε τη σελίδα από web server (π.χ. GitHub Pages), όχι ως αρχείο.`)));

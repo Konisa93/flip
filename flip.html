@@ -171,11 +171,12 @@ body.simple .toolbar .btnrow{width:100%;justify-content:flex-end}
 #simpleview h2{font:700 28px/1.2 var(--sans);letter-spacing:-.025em;margin:0}
 .sintro{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;margin-bottom:22px}.sintro p{margin:6px 0 0}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:18px}
-.card{display:flex;flex-direction:column;padding:8px;border-radius:var(--r-l);background:var(--panel);border:1px solid rgb(255 255 255/.55);cursor:pointer;transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}
+.card{display:flex;flex-direction:column;content-visibility:auto;contain-intrinsic-size:auto 510px;padding:8px;border-radius:var(--r-l);background:var(--panel);border:1px solid rgb(255 255 255/.55);cursor:pointer;transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgb(13 30 45/.28)}}
 .cimg{position:relative;flex:none;aspect-ratio:16/11;border-radius:16px;overflow:hidden;background:var(--chip)}.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cverdict{position:absolute;left:9px;top:9px;display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-weight:600;font-size:13.5px;color:#fff;background:rgb(18 27 35/.82)}
 .cverdict::before{content:"";width:8px;height:8px;border-radius:50%;background:#5fe093}.cverdict.mid::before{background:#f5c451}
+.nophoto::after{content:"Χωρίς φωτογραφία";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--muted)}
 .cbody{display:flex;flex-direction:column;gap:8px;padding:14px 8px 6px;flex:1}
 .cprice{font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.025em}
 .card h3{margin:0;font:600 15.5px/1.35 var(--sans)}.cloc{color:var(--muted);font-size:14px}
@@ -250,66 +251,106 @@ button[aria-pressed=true]{background:#101820;color:#fff;border-color:#101820}
 #map{border-radius:var(--r-m);margin-top:12px;border:0}
 @media (max-width:900px){main{padding:0 8px 8px}aside{border-radius:0;border:0}td.title,th.c-title{background:var(--panel)!important}#drawer{border-radius:0}#simpleview{padding:20px 12px 28px}#simpleview h2{font-size:24px}.toolbar{border-radius:var(--r-l) var(--r-l) 0 0}}
 @media (max-width:640px){#listview{padding:8px 0 24px}#listview th:first-child,#listview td:first-child{padding-left:10px}#listview th:last-child,#listview td:last-child{padding-right:10px}}
+@media (max-width:640px){
+  header{flex-wrap:nowrap;gap:12px;padding-block:10px}header>a{white-space:nowrap;font-size:14px;padding-block:8px}header>a span{display:none}
+  .toolbar{padding:8px 10px;gap:8px;flex-wrap:wrap}.toolbar .btnrow{display:contents!important}
+  .seg{order:1}.seg button,#qopen{font-size:13px;padding:0 9px}#qopen{order:2;margin-left:auto;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .stats{order:3;flex:1 1 60%;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:16px}.stat{flex:none}.stat b{font-size:17px}
+  #ftoggle{order:4}#fclear{order:5}body:not(.simple) #fclear{display:none}
+  .picks,.howto{margin:8px 0 0!important}.picks>summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* Υγρό γυαλί: κάθε επιφάνεια κρατά την απόχρωσή της, ημιδιάφανη, με φωτεινή άκρη πάνω και λάμψη. Θόλωμα (blur) μόνο όπου
+   περνά κάτι από πίσω (μπάρα, συρτάρι, ετικέτες σε φωτογραφία, χειριστήρια χάρτη)· αλλού κοστίζει χωρίς να φαίνεται. */
+:root{--rim:inset 0 1px 0 rgb(255 255 255/.34),inset 0 0 0 1px rgb(255 255 255/.12);--sheen:linear-gradient(165deg,rgb(255 255 255/.07),rgb(255 255 255/0) 40%,rgb(255 255 255/.04));--drop:0 10px 30px rgb(8 20 32/.22)}
+.card,#listview table,#drawer,#quiz,.picks,.howto,#simpleview,#listview .empty,.maplegend{--rim:inset 0 1.5px 0 rgb(255 255 255/.95),inset 0 0 0 1px rgb(255 255 255/.5),inset 0 -14px 22px -18px rgb(255 255 255/.9);--sheen:linear-gradient(165deg,rgb(255 255 255/.55),rgb(255 255 255/.1) 42%,rgb(255 255 255/.3))}
+button{background:var(--sheen),color-mix(in srgb,var(--chip) 78%,transparent);box-shadow:var(--rim)}
+button.primary{background:linear-gradient(180deg,rgb(255 255 255/.22),rgb(255 255 255/0) 55%),color-mix(in srgb,var(--ink) 90%,transparent);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 4px 14px rgb(8 20 32/.2)}
+@media (hover:hover) and (pointer:fine){button:hover{filter:brightness(1.07);box-shadow:var(--rim),0 6px 18px rgb(8 20 32/.22)}}
+#content{background:radial-gradient(48% 46% at 10% 12%,rgb(150 226 244/.75),transparent 70%),radial-gradient(44% 50% at 88% 18%,rgb(171 186 240/.8),transparent 70%),radial-gradient(52% 48% at 74% 92%,rgb(116 214 208/.7),transparent 70%),radial-gradient(46% 44% at 22% 88%,rgb(128 162 222/.75),transparent 70%),linear-gradient(135deg,#62b4cf,#8aa9d2 42%,#7fa4bf 70%,#66b5bb)}
+aside{background:var(--sheen),linear-gradient(165deg,rgb(21 75 98/.82),rgb(29 51 71/.8) 45%,rgb(26 43 60/.84));border:0;box-shadow:var(--rim),var(--drop)}
+.toolbar{background:var(--sheen),rgb(24 40 58/.88);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);box-shadow:inset 0 1px 0 rgb(255 255 255/.28),0 6px 18px rgb(8 20 32/.16)}
+.seg{background:var(--sheen),rgb(206 221 233/.9);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgb(255 255 255/.4)}.seg button{box-shadow:none}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,rgb(255 255 255/.24),rgb(255 255 255/0) 55%),rgb(16 24 32/.92);box-shadow:inset 0 1px 0 rgb(255 255 255/.45),0 3px 10px rgb(8 20 32/.28)}
+.card{background:var(--sheen),rgb(219 230 239/.6);border-color:transparent;box-shadow:var(--rim),0 8px 24px rgb(13 30 45/.16)}
+@media (hover:hover) and (pointer:fine){.card:hover{box-shadow:var(--rim),0 18px 36px rgb(13 30 45/.3)}}
+.cnums div{background:rgb(255 255 255/.4);box-shadow:inset 0 1px 0 rgb(255 255 255/.9),inset 0 0 0 1px rgb(255 255 255/.35)}
+.card button:not(.primary),#simpleview .sintro button,#drawer button,#quiz button:not(.primary){background:linear-gradient(180deg,rgb(255 255 255/.75),rgb(255 255 255/.35)),color-mix(in srgb,var(--bg) 55%,transparent)}
+.cverdict{background:linear-gradient(180deg,rgb(255 255 255/.2),rgb(255 255 255/0) 60%),rgb(16 26 36/.74);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 0 rgb(255 255 255/.45),inset 0 0 0 1px rgb(255 255 255/.14)}
+.flag,.liq,.verdict{box-shadow:inset 0 1px 0 rgb(255 255 255/.6),inset 0 0 0 1px color-mix(in srgb,currentColor 24%,transparent)}
+.verdict.hi{box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 0 0 1px color-mix(in srgb,var(--ok) 30%,transparent)}.verdict.mid{box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 0 0 1px color-mix(in srgb,var(--warn) 30%,transparent)}.verdict.lo{box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 0 0 1px color-mix(in srgb,var(--danger) 30%,transparent)}
+.picks,.howto{background:var(--sheen),rgb(219 230 239/.66)!important;border-color:transparent;box-shadow:var(--rim)}
+.pick{background:rgb(255 255 255/.45);box-shadow:inset 0 1px 0 rgb(255 255 255/.9)}
+#listview table{background:var(--sheen),rgb(219 230 239/.72);box-shadow:var(--rim),var(--drop)}
+#listview th{background:rgb(219 230 239/.88);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
+#drawer{background:var(--sheen),rgb(219 230 239/.88);-webkit-backdrop-filter:blur(34px) saturate(1.7);backdrop-filter:blur(34px) saturate(1.7);box-shadow:var(--rim)}#drawer.open{box-shadow:var(--rim),-20px 0 50px rgb(8 20 32/.35)}
+#quiz{background:var(--sheen),rgb(219 230 239/.9);-webkit-backdrop-filter:blur(34px) saturate(1.7);backdrop-filter:blur(34px) saturate(1.7);box-shadow:var(--rim),0 30px 70px rgb(8 20 32/.45)}#quiz::backdrop{background:rgb(10 24 38/.5);-webkit-backdrop-filter:blur(8px) saturate(1.7);backdrop-filter:blur(8px) saturate(1.7)}
+.leaflet-control-attribution{background:rgb(240 245 250/.92)!important;color:#3d4d59}.leaflet-control-attribution a{color:#0b4f73!important}
+.maplegend{background:var(--sheen),rgb(219 230 239/.84);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border:0;box-shadow:var(--rim),var(--drop)}
+aside input[type=text],aside input[type=number],aside select{background-color:rgb(14 28 42/.5)}aside option{background:#18293a}
+#drawer input,#drawer select,#drawer textarea,#quiz input,#quiz select{background-color:rgb(255 255 255/.62)}
+@media (max-width:900px){aside{background:linear-gradient(165deg,#154b62,#1d3347 45%,#1a2b3c)}#listview table,#listview th{background:#dfe9f1}}
+@media (prefers-reduced-transparency:reduce){*,*::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.card,.picks,.howto,#listview table,#listview th,#drawer,#quiz,.maplegend{background:#dbe6ef!important}.toolbar{background:#203347}.cverdict{background:#121b23}}
 </style>
 </head>
 <body class="simple">
 <a class="skip" href="#content">Μετάβαση στα αποτελέσματα</a>
 <header>
   <h1>Ευκαιρίες Flip<small id="sub">Φόρτωση αγγελιών…</small></h1>
-  <a href="index.html">← Ευρετήριο Οικοπέδων</a>
+  <a href="index.html">← Ευρετήριο<span> Οικοπέδων</span></a>
 </header>
 <main>
   <aside id="filters" aria-label="Φίλτρα και ρυθμίσεις">
     <div class="sheethead"><b>Φίλτρα</b><button type="button" class="primary" id="fdone">Εμφάνιση αποτελεσμάτων</button></div>
     <div class="eyebrow">Φίλτρα</div>
     <label class="field"><span>Νομός</span>
-      <select id="f-nomos"><option value="">Όλη η Ελλάδα</option><option value="attica">Αττική</option><option value="thess">Θεσσαλονίκη</option><option value="other">Υπόλοιπη Ελλάδα</option></select>
+      <select autocomplete="off" id="f-nomos"><option value="">Όλη η Ελλάδα</option><option value="attica">Αττική</option><option value="thess">Θεσσαλονίκη</option><option value="other">Υπόλοιπη Ελλάδα</option></select>
     </label>
-    <label class="field"><span>Αναζήτηση (τίτλος, περιοχή, διεύθυνση, κωδικός)</span><input type="text" id="f-q" placeholder="π.χ. Περιστέρι"></label>
+    <label class="field"><span>Αναζήτηση (τίτλος, περιοχή, διεύθυνση, κωδικός)</span><input type="text" autocomplete="off" id="f-q" placeholder="π.χ. Περιστέρι"></label>
     <div class="field"><span>Περιοχές</span>
-      <input type="text" id="f-rq" placeholder="Φίλτρο περιοχών…">
+      <input type="text" autocomplete="off" id="f-rq" placeholder="Φίλτρο περιοχών…">
       <div class="regions" id="f-regions"></div>
       <div class="btnrow"><button type="button" id="reg-all">Όλες</button><button type="button" id="reg-none">Καμία</button></div>
     </div>
     <div class="row2">
-      <label class="field"><span>Τιμή από (€)</span><input type="number" id="f-pmin" min="0" step="5000"></label>
-      <label class="field"><span>έως (€)</span><input type="number" id="f-pmax" min="0" step="5000"></label>
+      <label class="field"><span>Τιμή από (€)</span><input type="number" autocomplete="off" id="f-pmin" min="0" step="5000"></label>
+      <label class="field"><span>έως (€)</span><input type="number" autocomplete="off" id="f-pmax" min="0" step="5000"></label>
     </div>
     <div class="row2">
-      <label class="field"><span>m² από</span><input type="number" id="f-smin" min="0" step="5"></label>
-      <label class="field"><span>έως</span><input type="number" id="f-smax" min="0" step="5"></label>
+      <label class="field"><span>m² από</span><input type="number" autocomplete="off" id="f-smin" min="0" step="5"></label>
+      <label class="field"><span>έως</span><input type="number" autocomplete="off" id="f-smax" min="0" step="5"></label>
     </div>
     <div class="row2">
-      <label class="field"><span>Ελάχ. ROI (%)</span><input type="number" id="f-roi" step="1"></label>
-      <label class="field"><span>Ελάχ. κέρδος (€)</span><input type="number" id="f-profit" step="1000"></label>
-      <label class="field"><span>Ελάχ. ρευστότητα (0–100)</span><input type="number" id="f-liq" step="5" min="0" max="100" placeholder="π.χ. 60"></label>
-      <label class="field"><span>Ελάχ. βαθμός ευκαιρίας (0–100)</span><input type="number" id="f-score" step="5" min="0" max="100"></label>
-      <label class="field"><span>Κεφάλαιο έως (€)</span><input type="number" id="f-cash" step="5000" min="0"></label>
+      <label class="field"><span>Ελάχ. ROI (%)</span><input type="number" autocomplete="off" id="f-roi" step="1"></label>
+      <label class="field"><span>Ελάχ. κέρδος (€)</span><input type="number" autocomplete="off" id="f-profit" step="1000"></label>
+      <label class="field"><span>Ελάχ. ρευστότητα (0–100)</span><input type="number" autocomplete="off" id="f-liq" step="5" min="0" max="100" placeholder="π.χ. 60"></label>
+      <label class="field"><span>Ελάχ. βαθμός ευκαιρίας (0–100)</span><input type="number" autocomplete="off" id="f-score" step="5" min="0" max="100"></label>
+      <label class="field"><span>Κεφάλαιο έως (€)</span><input type="number" autocomplete="off" id="f-cash" step="5000" min="0"></label>
     </div>
     <label class="field"><span>Τύπος</span>
-      <select id="f-type"><option value="">Όλοι</option><option value="apt">Διαμερίσματα</option><option value="house">Μονοκατοικίες / μεζονέτες</option><option value="building">Κτίρια / συγκροτήματα</option><option value="parking">Αποθήκες / θέσεις στάθμευσης</option></select>
+      <select autocomplete="off" id="f-type"><option value="">Όλοι</option><option value="apt">Διαμερίσματα</option><option value="house">Μονοκατοικίες / μεζονέτες</option><option value="building">Κτίρια / συγκροτήματα</option><option value="parking">Αποθήκες / θέσεις στάθμευσης</option></select>
     </label>
     <div>
       <div class="field"><span>Να εμφανίζονται</span>
-        <label class="check"><input type="checkbox" id="f-showground" checked> Ισόγεια</label>
-        <label class="check"><input type="checkbox" id="f-showbasement"> Υπόγεια / ημιυπόγεια</label>
-        <label class="check"><input type="checkbox" id="f-showparking"> Αποθήκες / θέσεις στάθμευσης</label>
-        <label class="check"><input type="checkbox" id="f-showpor"> Ακίνητα με τιμή κατόπιν αιτήματος</label>
-        <label class="check"><input type="checkbox" id="f-showoffer" checked> Σε διαδικασία προσφοράς</label>
-        <label class="check"><input type="checkbox" id="f-showrejected" checked> Όσα απέρριψα</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showground" checked> Ισόγεια</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showbasement"> Υπόγεια / ημιυπόγεια</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showparking"> Αποθήκες / θέσεις στάθμευσης</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showpor"> Ακίνητα με τιμή κατόπιν αιτήματος</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showoffer" checked> Σε διαδικασία προσφοράς</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showrejected" checked> Όσα απέρριψα</label>
       </div>
       <div class="field"><span>Είδος δουλειάς</span>
-        <label class="check"><input type="checkbox" id="f-joblight" checked> Ελαφριά ανακαίνιση</label>
-        <label class="check"><input type="checkbox" id="f-jobmedium" checked> Μέτρια ανακαίνιση</label>
-        <label class="check"><input type="checkbox" id="f-jobheavy" checked> Πλήρης ανακαίνιση</label>
-        <label class="check"><input type="checkbox" id="f-jobunfinished" checked> Ημιτελή / σκελετοί</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-joblight" checked> Ελαφριά ανακαίνιση</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-jobmedium" checked> Μέτρια ανακαίνιση</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-jobheavy" checked> Πλήρης ανακαίνιση</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-jobunfinished" checked> Ημιτελή / σκελετοί</label>
       </div>
       <div class="field"><span>Μόνο</span>
-        <label class="check"><input type="checkbox" id="f-new"> Νέες αγγελίες</label>
-        <label class="check"><input type="checkbox" id="f-drop"> Με μείωση τιμής</label>
-        <label class="check"><input type="checkbox" id="f-fav"> Στη λίστα μου</label>
-        <label class="check"><input type="checkbox" id="f-mine"> Με δικές μου τιμές</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-new"> Νέες αγγελίες</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-drop"> Με μείωση τιμής</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-fav"> Στη λίστα μου</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-mine"> Με δικές μου τιμές</label>
       </div>
     </div>
     <button type="button" id="f-reset">Καθαρισμός φίλτρων</button>
@@ -356,7 +397,7 @@ button[aria-pressed=true]{background:#101820;color:#fff;border-color:#101820}
           <button type="button" id="v-list" aria-pressed="false">Πίνακας</button>
           <button type="button" id="v-map" aria-pressed="false">Χάρτης</button>
         </div>
-        <button type="button" class="primary" id="qopen">Ερωτηματολόγιο</button>
+        <button type="button" class="primary" id="qopen"></button>
         <button type="button" id="ftoggle" aria-controls="filters" aria-expanded="false">Φίλτρα</button>
         <button type="button" id="fclear" hidden>Καθαρισμός φίλτρων</button>
 
@@ -435,7 +476,8 @@ const el = (tag, attrs = {}, ...kids) => {
   return e;
 };
 const nf = new Intl.NumberFormat("el-GR", { maximumFractionDigits: 0 });
-const pn = (v) => (+v).toLocaleString("el-GR", { maximumFractionDigits: 2 });
+const nf2 = new Intl.NumberFormat("el-GR", { maximumFractionDigits: 2 });
+const pn = (v) => nf2.format(+v);
 // Αρνητικά με πραγματικό σύμβολο πλην, πριν από το €: «−€43.624».
 const eur = (v) => v == null || !isFinite(v) ? "—" : (Math.round(v) < 0 ? "−" : "") + "€" + nf.format(Math.abs(Math.round(v)));
 const pct = (v) => v == null || !isFinite(v) ? "—" : (v * 100).toFixed(1).replace(".", ",").replace("-", "−") + "%";
@@ -975,31 +1017,36 @@ function render() {
   const good = ROWS.filter((c) => c.roi >= S.targetRoi / 100);
   const byLevel = { hi: 0, mid: 0, lo: 0 };
   for (const c of ROWS) if (c.score != null) byLevel[scoreLevel(c.score)]++;
-  $("stats").replaceChildren(
+  const noScore = ROWS.length - byLevel.hi - byLevel.mid - byLevel.lo;
+  $("stats").replaceChildren(...[
     el("div", { class: "stat" }, el("b", {}, nf.format(ROWS.length)), el("span", {}, `από ${nf.format(DATA.length)} αγγελίες`)),
     el("div", { class: "stat" }, el("b", { class: "pos" }, nf.format(byLevel.hi)), el("span", {}, "καλές ευκαιρίες (60+)")),
     el("div", { class: "stat" }, el("b", { class: "mid" }, nf.format(byLevel.mid)), el("span", {}, "θέλουν έλεγχο")),
     el("div", { class: "stat" }, el("b", { class: "neg" }, nf.format(byLevel.lo)), el("span", {}, "δεν βγαίνουν")),
+    noScore ? el("div", { class: "stat" }, el("b", {}, nf.format(noScore)), el("span", {}, "χωρίς τιμή")) : null,
     el("div", { class: "stat" }, el("b", { class: good.length ? "pos" : "" }, nf.format(good.length)), el("span", {}, `με ROI ≥ ${pn(S.targetRoi)}%`)),
     (() => { const m = medianAny(ROWS.map((c) => c.roi)); return el("div", { class: "stat" }, el("b", { class: m == null ? "" : m >= S.targetRoi / 100 ? "pos" : m >= 0 ? "mid" : "neg" }, pct(m)), el("span", {}, "διάμεσο ROI")); })(),
-  );
+  ].filter(Boolean));
   const nAct = activeFilters().length;
   $("fclear").hidden = !nAct;
   $("fclear").textContent = `Καθαρισμός φίλτρων (${nAct})`;
   $("ftoggle").textContent = nAct ? `Φίλτρα (${nAct})` : "Φίλτρα";
   $("fdone").textContent = `Εμφάνιση ${nf.format(ROWS.length)} αποτελεσμάτων`;
-  $("qopen").textContent = profileName ? `Προφίλ: ${profileName}` : "Ερωτηματολόγιο";
+  $("qopen").replaceChildren(...(profileName ? [`Προφίλ: ${profileName}`] : ["Ερωτηματολόγιο"]));
+  fitToolbar();
+  renderView();
+  renderRegions();
+}
+// Μόνο η προβολή που φαίνεται: ο πίνακας και ο χάρτης πάγωναν το κινητό χωρίς να τους βλέπει κανείς.
+function renderView() { ({ simple: renderSimple, list: renderTable, map: drawMap })[view](); }
+function renderTable() {
   renderHead();
   renderPicks();
-  fitToolbar();
   const body = ROWS.slice(0, shown).map(row);
   if (!ROWS.length) body.push(el("tr", {}, el("td", { colspan: COLS.length, class: "empty" }, emptyState())));
   if (ROWS.length > shown) body.push(el("tr", { class: "more-row" }, el("td", { colspan: COLS.length },
     el("button", { type: "button", onclick: () => { shown += 200; render(); } }, `Εμφάνιση περισσότερων (${nf.format(ROWS.length - shown)} ακόμα)`))));
   $("tbody").replaceChildren(...body);
-  renderSimple();
-  if (view === "map") drawMap();
-  renderRegions();
 }
 
 // Απλή προβολή: μόνο όσα αξίζουν (βαθμός 35+), καλύτερα πρώτα, ανεξάρτητα από την ταξινόμηση του πίνακα.
@@ -1015,7 +1062,7 @@ function card(c) {
     document.querySelector(`[data-follow="${CSS.escape(l.code)}"]`)?.focus();
   };
   return el("article", { class: "card", onclick: () => openDrawer(c) },
-    el("div", { class: "cimg" }, l.image ? el("img", { src: l.image, alt: "", loading: "lazy", onerror: (e) => e.target.remove() }) : null, el("span", { class: "cverdict " + lvl }, VERDICT[lvl])),
+    el("div", { class: l.image ? "cimg" : "cimg nophoto" }, l.image ? el("img", { src: l.image, alt: "", loading: "lazy", onerror: (e) => { e.target.parentNode.classList.add("nophoto"); e.target.remove(); } }) : null, el("span", { class: "cverdict " + lvl }, VERDICT[lvl])),
     el("div", { class: "cbody" },
       el("div", { class: "cprice" }, eur(l.price)),
       el("h3", {}, l.title),
@@ -1028,11 +1075,12 @@ function card(c) {
 }
 function renderSimple() {
   const best = ROWS.filter((c) => c.score >= 35 && FAV[c.l.code]?.status !== "rejected").sort((a, b) => b.score - a.score);
-  const rest = ROWS.length - best.length;
+  const rest = ROWS.length - best.length, good = best.filter((c) => c.score >= 60).length, check = best.length - good;
+  const split = best.length ? `${nf.format(good)} ${good === 1 ? "καλή ευκαιρία" : "καλές ευκαιρίες"} και ${nf.format(check)} που ${check === 1 ? "θέλει" : "θέλουν"} έλεγχο. ` : "";
   $("simpleview").replaceChildren(
     el("div", { class: "sintro" },
       el("div", {}, el("h2", {}, best.length === 1 ? "1 ακίνητο αξίζει να το δεις" : `${nf.format(best.length)} ακίνητα αξίζουν να τα δεις`),
-        el("p", {}, profileName ? `Με τα κόστη και τα κριτήρια του προφίλ «${profileName}».` : "Με τις γενικές ρυθμίσεις. Συμπλήρωσε το ερωτηματολόγιο για να βγουν με τα δικά σου κόστη.")),
+        el("p", {}, split + (profileName ? `Με τα κόστη και τα κριτήρια του προφίλ «${profileName}».` : "Με τις γενικές ρυθμίσεις. Συμπλήρωσε το ερωτηματολόγιο για να βγουν με τα δικά σου κόστη."))),
       rest ? el("button", { type: "button", onclick: () => setView("list") }, `Δες και τα άλλα ${nf.format(rest)} στον πίνακα`) : null),
     best.length ? el("div", { class: "cards" }, best.slice(0, shown).map(card)) : el("div", { class: "empty" }, ROWS.length ? "Κανένα ακίνητο δεν βγαίνει με αυτά τα κριτήρια. Δοκίμασε χαμηλότερο ROI ή μεγαλύτερο κεφάλαιο στο ερωτηματολόγιο." : emptyState()));
 }
@@ -1073,7 +1121,7 @@ function renderRegions() {
   const q = $("f-rq").value.trim().toLowerCase();
   const nm = $("f-nomos").value;
   $("f-regions").replaceChildren(...REGIONS.filter((r) => (!q || r.name.toLowerCase().includes(q)) && (!nm || nomosOf({ region: { slug: r.slug } }) === nm)).map((r) =>
-    el("label", { class: "check" }, el("input", { type: "checkbox", checked: !excludedRegions.has(r.slug), onchange: (e) => { e.target.checked ? excludedRegions.delete(r.slug) : excludedRegions.add(r.slug); shown = 100; persist(); render(); } }),
+    el("label", { class: "check" }, el("input", { type: "checkbox", autocomplete: "off", checked: !excludedRegions.has(r.slug), onchange: (e) => { e.target.checked ? excludedRegions.delete(r.slug) : excludedRegions.add(r.slug); shown = 100; persist(); render(); } }),
       el("span", {}, r.name), el("span", { class: "cnt" }, r.n))));
 }
 $("f-rq").addEventListener("input", renderRegions);
@@ -1082,6 +1130,7 @@ $("reg-none").addEventListener("click", () => { excludedRegions = new Set(REGION
 
 // ---------- Πίνακας τιμών πώλησης ----------
 function renderArv() {
+  if (!$("arvbox").open) return; // 354 πεδία: μόνο όταν ανοίξει ο πίνακας
   const q = $("arv-q").value.trim().toLowerCase();
   const groups = new Map();
   for (const l of DATA) {
@@ -1115,6 +1164,7 @@ function renderArv() {
 }
 $("arv-q").setAttribute("aria-label", "Φίλτρο περιοχών στον πίνακα τιμών πώλησης");
 $("arv-q").addEventListener("input", renderArv);
+$("arvbox").addEventListener("toggle", renderArv);
 
 // Μπροστά μόνο όσα αλλάζουν από επενδυτή σε επενδυτή· όλα τα άλλα στις «Περισσότερες ρυθμίσεις».
 const BASIC = new Set(["discount", "loanPct", "renoLight", "renoMedium", "renoHeavy", "targetRoi"]);
@@ -1328,9 +1378,9 @@ function drawMap() {
   if (!map._legend) {
     map._legend = L.control({ position: "bottomright" });
     map._legend.onAdd = () => el("div", { class: "maplegend" }, el("b", {}, "Βαθμός"), el("br"),
-      el("i", { style: `background:${COLORS.hi}` }), "60+ καλή ευκαιρία", el("br"),
-      el("i", { style: `background:${COLORS.mid}` }), "35–59 μέτρια", el("br"),
-      el("i", { style: `background:${COLORS.lo}` }), "κάτω από 35", el("br"),
+      el("i", { style: `background:${COLORS.hi}` }), "καλή ευκαιρία (60+)", el("br"),
+      el("i", { style: `background:${COLORS.mid}` }), "θέλει έλεγχο (35–59)", el("br"),
+      el("i", { style: `background:${COLORS.lo}` }), "δεν βγαίνει (κάτω από 35)", el("br"),
       el("i", { style: "border:2px solid #5b6b77" }), "κενός: κατά προσέγγιση");
     map._legend.addTo(map);
   }
@@ -1355,7 +1405,7 @@ function setView(v) {
   for (const x of ["simple", "list", "map"]) { $("v-" + x).setAttribute("aria-pressed", v === x); $(x + "view").hidden = v !== x; }
   document.body.className = v;
   fitToolbar();
-  if (v === "map") drawMap();
+  renderView();
 }
 $("v-simple").addEventListener("click", () => setView("simple"));
 $("v-list").addEventListener("click", () => setView("list"));
@@ -1401,8 +1451,9 @@ $("cfg-import").addEventListener("change", async (e) => {
 
 // ---------- Εκκίνηση ----------
 for (const id of FILTER_IDS) {
-  const f = saved.filters?.[id];
-  if (f !== undefined) { if ($(id).type === "checkbox") $(id).checked = f; else $(id).value = f; }
+  // Πάντα ρητή τιμή: με το «Πίσω» ο browser αλλιώς βάζει μόνος του παλιές επιλογές, και σε λάθος κουτάκια.
+  const f = saved.filters?.[id], box = $(id).type === "checkbox";
+  $(id)[box ? "checked" : "value"] = f ?? (box ? DEFAULT_ON.has(id) : "");
   $(id).addEventListener($(id).type === "checkbox" || $(id).tagName === "SELECT" ? "change" : "input", () => { shown = 100; persist(); render(); });
 }
 function setFilters(open) {
@@ -1413,11 +1464,10 @@ function setFilters(open) {
 $("ftoggle").addEventListener("click", () => setFilters(true));
 $("fdone").addEventListener("click", () => { setFilters(false); $("listview").scrollIntoView(); });
 $("fclear").addEventListener("click", () => $("f-reset").click());
-// Οι 5 επιλογές είναι ανοιχτές την πρώτη φορά· μετά θυμόμαστε αν τις άνοιξες ή τις έκλεισες.
+// Οι 5 επιλογές ξεκινούν κλειστές, για να φαίνεται αμέσως ο πίνακας· μετά θυμόμαστε αν τις άνοιξες.
 const UI = "flip.ui";
 const ui = (() => { try { return JSON.parse(localStorage.getItem(UI) || "{}"); } catch { return {}; } })();
-$("picks").open = ui.picksOpen === undefined ? true : !!ui.picksOpen;
-if (ui.picksOpen === undefined) { try { localStorage.setItem(UI, JSON.stringify({ ...ui, picksOpen: false })); } catch {} }
+$("picks").open = !!ui.picksOpen;
 $("picks").querySelector("summary").addEventListener("click", () => setTimeout(() => {
   try { localStorage.setItem(UI, JSON.stringify({ ...ui, picksOpen: $("picks").open })); } catch {}
 }, 0));
@@ -1481,6 +1531,9 @@ fetch("data/arv-defaults.json", { cache: "no-cache" }).then((r) => r.ok ? r.json
     (withDetail < DATA.length ? ` · αναλυτικά στοιχεία για ${nf.format(withDetail)}` : "");
   const age = updatedAt ? Math.floor((Date.now() - Date.parse(updatedAt)) / 864e5) : null;
   if (age != null && age >= 7) $("sub").append(" · ", el("span", { class: "stale" }, `⚠ τα δεδομένα είναι ${age} ημερών: τρέξε ανανέωση`));
+  // Διαβάζουν μόνο το κείμενο της αγγελίας, που δεν αλλάζει: μία φορά ανά αγγελία, όχι σε κάθε πάτημα φίλτρου.
+  const once = (fn) => { const seen = new WeakMap(); return (l) => { if (!seen.has(l)) seen.set(l, fn(l)); return seen.get(l); }; };
+  conditionWhy = once(conditionWhy); titleArea = once(titleArea); liftOf = once(liftOf);
   buildAuto(); buildRegions(); renderAssumptions(); renderArv(); render();
   // Σύνδεσμος ?code=… ανοίγει κατευθείαν το ακίνητο.
   const qc = new URLSearchParams(location.search).get("code");

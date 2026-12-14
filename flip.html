@@ -165,8 +165,8 @@ textarea{width:100%;min-height:76px;padding:8px 10px;border:1px solid var(--line
 textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Απλή προβολή: κάρτες με τα 4 νούμερα της απόφασης. Φίλτρα, στατιστικά και πίνακας είναι στις άλλες προβολές. */
 body.simple main{grid-template-columns:minmax(0,1fr)}
-body.simple aside,body.simple #stats,body.simple .picks,body.simple .howto,body.simple #ftoggle{display:none}
-body.simple .toolbar .btnrow{width:100%}body.simple #qopen{margin-left:auto}
+body.map .picks,body.map .howto,body.simple aside,body.simple #stats,body.simple .picks,body.simple .howto,body.simple #ftoggle{display:none}
+body.simple .toolbar .btnrow{width:100%;justify-content:flex-end}
 #simpleview{width:100%;max-width:1360px;margin:0 auto;padding:26px 24px 40px;font-size:16px}
 #simpleview h2{font:700 28px/1.2 var(--sans);letter-spacing:-.025em;margin:0}
 .sintro{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;margin-bottom:22px}.sintro p{margin:6px 0 0}
@@ -201,7 +201,7 @@ body.simple .toolbar .btnrow{width:100%}body.simple #qopen{margin-left:auto}
 .stale{color:var(--warn)}
 .more-row td{text-align:center;cursor:default}
 
-#map{height:calc(100dvh - var(--tb,57px) - 110px);min-height:420px;margin:0 16px 16px;border:1px solid var(--line);border-radius:var(--r-m)}
+#map{height:calc(100dvh - var(--tb,57px) - 100px);min-height:420px;margin:0 16px 16px;border:1px solid var(--line);border-radius:var(--r-m)}
 .leaflet-container{font:inherit;background:var(--chip)}
 
 /* Συρτάρι λεπτομέρειας */
@@ -454,8 +454,8 @@ const ASSUMPTIONS = [
   ]],
   ["Ανακαίνιση (€/m² κύριων χώρων)", [
     ["renoLight", "Ελαφριά: από 2005 με κλάση Α–Γ, ή ήδη ανακαινισμένο", 250, ""],
-    ["renoMedium", "Μέτρια: 2000–2004, από 2005 με κακή κλάση, ή χωρίς έτος", 450, ""],
-    ["renoHeavy", "Πλήρης: πριν το 2000 (εκτός αν γράφει ότι ανακαινίστηκε), ημιτελές, ή «χρήζει ανακαίνισης»", 700, ""],
+    ["renoMedium", "Μέτρια: 2000–2004, ή από 2005 με κακή κλάση", 450, ""],
+    ["renoHeavy", "Πλήρης: πριν το 2000 ή χωρίς έτος (εκτός αν γράφει ότι ανακαινίστηκε), ημιτελές, ή «χρήζει ανακαίνισης»", 700, ""],
     ["contingency", "Απρόβλεπτα (%)", 15, ""],
   ]],
   ["Κράτηση & πώληση", [
@@ -567,7 +567,7 @@ function conditionWhy(l) {
   if (/στάδιο (του )?φέροντ(α|ος) οργανισμ|υπάρχοντα .{0,20}φέροντα οργανισμ|σκελετ[όο]|εκκρεμ(είς|ών) εργασ|στάδιο (της )?αποπεράτωσ|χωρίς (εσωτερικ|δάπεδ|κουφώμ)/.test(d)) return ["heavy", "η περιγραφή το περιγράφει ως σκελετό/ημιτελές"];
   if (/(χρήζει|χρειάζεται|απαιτεί|προς|έργο)\s+(πλήρους\s+|ριζικής\s+|εκτεταμένης\s+)?ανακαίνισ/.test(d)) return ["heavy", "η περιγραφή γράφει ότι θέλει ανακαίνιση"];
   if (/(πλήρως|πρόσφατα|ολικά)\s+ανακαινισμέν/.test(d)) return ["light", "η περιγραφή το αναφέρει ανακαινισμένο"];
-  if (!l.year) return ["medium", "χωρίς έτος κατασκευής"];
+  if (!l.year) return ["heavy", "χωρίς έτος κατασκευής"];
   const goodEnergy = /^(Α\+?|Β\+?|Γ|A\+?|B\+?)$/.test((l.energyClass || "").trim());
   const noCert = !l.energyClass || /εκκρεμ|δεν απαιτ/i.test(l.energyClass);
   if (l.year >= 2005 && (goodEnergy || noCert)) return ["light", `κτίριο ${l.year}` + (goodEnergy ? `, κλάση ${l.energyClass}` : "")];
@@ -1277,7 +1277,7 @@ function copyLink(btn, tail) {
 }
 function openDrawer(c) {
   const l = c.l;
-  const kq = l.address && l.area ? `${l.address}, ${l.area.name}` : (l.lat ? `${l.lat}, ${l.lng}` : null);
+  const kq = l.address && l.area ? `${l.address}, ${l.area.name}` : (l.geo?.lat != null ? `${l.geo.lat}, ${l.geo.lng}` : null);
   const pairs = (rows) => el("dl", {}, rows.filter(Boolean).flatMap(([k, v, total]) => [el("dt", { class: total ? "total" : "" }, k), el("dd", { class: total ? "total" : "" }, v)]));
   const featRows = Object.entries(l.features || {}).map(([k, v]) => [k, v]);
   const ph = (l.priceHistory || []).map((p) => `${p.date}: ${eur(p.price)}`).join(" → ");
@@ -1292,7 +1292,7 @@ function openDrawer(c) {
       el("a", { href: l.url, target: "_blank", rel: "noopener" }, "Αγγελία στο Intrum ↗"),
       el("button", { type: "button", onclick: (e) => copyLink(e.target, "?code=" + encodeURIComponent(l.code)) }, "Αντιγραφή συνδέσμου"),
       kq ? el("a", { href: "index.html?q=" + encodeURIComponent(kq), target: "_blank" }, "Κτηματολόγιο & όροι δόμησης ↗") : null,
-      l.lat ? el("a", { href: `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`, target: "_blank", rel: "noopener" }, "Google Maps ↗") : null),
+      kq ? el("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(kq), target: "_blank", rel: "noopener" }, "Google Maps ↗") : null),
     el("div", { class: "eyebrow" }, "Στοιχεία"),
     pairs([
       ["Κωδικός", l.code], ["Διεύθυνση", l.address || "—"],
@@ -1318,34 +1318,40 @@ function drawMap() {
   if (typeof L === "undefined") { $("map").textContent = "Ο χάρτης δεν φόρτωσε (το Leaflet δεν είναι διαθέσιμο). Δοκίμασε ανανέωση της σελίδας."; return; }
   if (!map) {
     map = L.map("map", { preferCanvas: true }).setView([38.3, 23.8], 7);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 19, subdomains: "abcd", attribution: "© OpenStreetMap · © CARTO" }).addTo(map);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
     layer = L.layerGroup().addTo(map);
   }
   layer.clearLayers();
-  const css = getComputedStyle(document.documentElement), tok = (n) => css.getPropertyValue(n).trim();
-  const COLORS = { hi: tok("--ok"), mid: tok("--warn"), lo: tok("--danger"), "": tok("--muted") };
+  // Πιο έντονα από τα χρώματα της σελίδας, για να ξεχωρίζουν πάνω στον ανοιχτό χάρτη.
+  const COLORS = { hi: "#0a8f4b", mid: "#e08e00", lo: "#c9372c", "": "#5b6b77" };
   const color = (v) => COLORS[scoreLevel(v)];
   if (!map._legend) {
     map._legend = L.control({ position: "bottomright" });
     map._legend.onAdd = () => el("div", { class: "maplegend" }, el("b", {}, "Βαθμός"), el("br"),
       el("i", { style: `background:${COLORS.hi}` }), "60+ καλή ευκαιρία", el("br"),
       el("i", { style: `background:${COLORS.mid}` }), "35–59 μέτρια", el("br"),
-      el("i", { style: `background:${COLORS.lo}` }), "κάτω από 35");
+      el("i", { style: `background:${COLORS.lo}` }), "κάτω από 35", el("br"),
+      el("i", { style: "border:2px solid #5b6b77" }), "κενός: κατά προσέγγιση");
     map._legend.addTo(map);
   }
-  const pts = [];
-  for (const c of ROWS) {
-    if (c.l.lat == null) continue;
-    pts.push([c.l.lat, c.l.lng]);
-    L.circleMarker([c.l.lat, c.l.lng], { radius: 6, weight: 1, color: tok("--bg"), fillColor: color(c.score), fillOpacity: 0.9 })
-      .bindTooltip(el("span", {}, c.l.title, el("br"), `${eur(c.l.price)} · βαθμός ${c.score ?? "—"} · ROI ${pct(c.roi)}`)).on("click", () => openDrawer(c)).addTo(layer);
+  // Θέση από τη διεύθυνση (scraper/geocode.js)· τα lat/lng του Intrum είναι μετατοπισμένα κατά χιλιόμετρα.
+  // Τα καλύτερα ζωγραφίζονται τελευταία, ώστε να μένουν από πάνω. Όσα πέφτουν στο ίδιο σημείο ανοίγουν σε σπείρα.
+  const pts = [], used = new Map();
+  for (const c of [...ROWS].sort((a, b) => (a.score ?? -1) - (b.score ?? -1))) {
+    const g = c.l.geo;
+    if (g?.lat == null) continue;
+    const k = `${g.lat},${g.lng}`, n = used.get(k) || 0, r = 0.00035 * Math.sqrt(n), at = [g.lat + r * Math.sin(n * 2.4), g.lng + r * 1.27 * Math.cos(n * 2.4)];
+    used.set(k, n + 1); pts.push(at);
+    const exact = g.acc === "address", col = color(c.score);
+    L.circleMarker(at, { radius: scoreLevel(c.score) === "lo" ? 6 : 8, weight: exact ? 1.5 : 2.5, color: exact ? "#fff" : col, fillColor: exact ? col : "#fff", fillOpacity: exact ? 0.95 : 0.6 })
+      .bindTooltip(el("span", {}, c.l.title, el("br"), `${eur(c.l.price)} · βαθμός ${c.score ?? "—"} · ROI ${pct(c.roi)}`, exact ? null : el("br"), exact ? null : "Η θέση είναι κατά προσέγγιση")).on("click", () => openDrawer(c)).addTo(layer);
   }
   setTimeout(() => { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 13 }); }, 50);
 }
 function setView(v) {
   view = v;
   for (const x of ["simple", "list", "map"]) { $("v-" + x).setAttribute("aria-pressed", v === x); $(x + "view").hidden = v !== x; }
-  document.body.classList.toggle("simple", v === "simple");
+  document.body.className = v;
   if (v === "map") drawMap();
 }
 $("v-simple").addEventListener("click", () => setView("simple"));

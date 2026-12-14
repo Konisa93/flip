@@ -34,6 +34,12 @@ jobs:
       - name: Συλλογή αγγελιών
         run: node scraper/scrape.js --minutes "${{ github.event.inputs.minutes || '300' }}" --concurrency 4
 
+      # Αν αποτύχει ο εντοπισμός, κρατάμε τις αγγελίες· οι υπόλοιπες θέσεις συμπληρώνονται στην επόμενη ανανέωση.
+      - name: Θέση από τη διεύθυνση
+        continue-on-error: true
+        timeout-minutes: 35
+        run: node scraper/geocode.js
+
       - name: Έλεγχος δεδομένων
         run: |
           node -e '

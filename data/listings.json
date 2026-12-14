@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T10:20:24.047Z",
+ "updatedAt": "2026-12-14T10:23:55.019Z",
  "source": "https://marketplace.intrum.gr",
  "listings": [
   {
@@ -91,7 +91,9 @@
    "heating": null,
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:19:54.771Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2636,
@@ -188,7 +190,9 @@
    "heating": null,
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:19:55.500Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2635,
@@ -294,7 +298,9 @@
    "heating": "Αυτόνομη",
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:19:54.605Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2634,
@@ -392,7 +398,9 @@
    "heating": null,
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:19:55.110Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2633,
@@ -482,7 +490,9 @@
    "heating": null,
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:19:58.141Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2632,
@@ -588,7 +598,9 @@
    "heating": "Αυτόνομη",
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:19:58.490Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2631,
@@ -687,7 +699,9 @@
    "heating": null,
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:19:58.920Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2630,
@@ -791,7 +805,9 @@
    "heating": "Αυτόνομη",
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:19:59.498Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2629,
@@ -894,7 +910,9 @@
    "heating": null,
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:20:01.954Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2628,
@@ -990,7 +1008,9 @@
    "heating": null,
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:20:02.340Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2627,
@@ -1088,7 +1108,9 @@
    "heating": null,
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:20:02.959Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2626,
@@ -1183,7 +1205,9 @@
    "heating": null,
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:20:03.907Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2625,
@@ -1282,7 +1306,9 @@
    "heating": "Αυτόνομη",
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:20:05.883Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2622,
@@ -1396,7 +1422,9 @@
    "heating": "Αυτόνομη",
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-12-14T10:20:06.262Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2619,
@@ -1492,7 +1520,9 @@
    "heating": null,
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-12-14T10:20:06.598Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2618,
@@ -1582,7 +1612,9 @@
    "heating": null,
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:20:07.544Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2615,
@@ -1664,7 +1696,9 @@
    "heating": null,
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:20:09.464Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2611,
@@ -1747,7 +1781,9 @@
    "heating": null,
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:20:09.870Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2610,
@@ -1840,7 +1876,9 @@
    "heating": null,
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:20:10.229Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2609,
@@ -1943,7 +1981,9 @@
    "heating": null,
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-12-14T10:20:11.154Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2608,
@@ -2039,7 +2079,9 @@
    "heating": null,
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:20:13.106Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2607,
@@ -2126,7 +2168,9 @@
    "heating": null,
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-12-14T10:20:13.688Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2606,
@@ -2206,7 +2250,9 @@
    "heating": null,
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:20:13.906Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2604,
@@ -2307,7 +2353,9 @@
    "heating": "Αυτόνομη",
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:20:14.855Z",
-   "detailError": null
+   "detailError": null,
+   "removedAt": null,
+   "missing": 0
   },
   {
    "id": 2603,
@@ -5428,7 +5476,7 @@
      "price": 105000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Λακωνία",
     "slug": "lakonia"
@@ -5508,7 +5556,7 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:20:10.799Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 2546,
@@ -12485,7 +12533,7 @@
      "price": 125000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Θεσσαλονίκη - Υπόλ. Νομού",
     "slug": "thessaloniki-rest-of-prefecture"
@@ -12561,7 +12609,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:21:50.444Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 2441,
@@ -25201,7 +25249,7 @@
      "price": 30000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Ν. Λέσβου",
     "slug": "lesvos-prefecture"
@@ -25257,7 +25305,7 @@
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-11-26T11:24:02.229Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 2252,
@@ -29927,7 +29975,7 @@
      "price": 85000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Θεσσαλονίκη - Περιφ/κοί δήμοι",
     "slug": "thessaloniki-suburbs"
@@ -30007,7 +30055,7 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:24:48.314Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 2178,
@@ -34373,7 +34421,7 @@
      "price": 97000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Θεσσαλονίκη - Δήμος",
     "slug": "thessaloniki-municipality"
@@ -34466,7 +34514,7 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:25:38.799Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 2098,
@@ -41891,7 +41939,7 @@
      "price": 58000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Κέντρο Αθήνας",
     "slug": "athens-center"
@@ -41971,7 +42019,7 @@
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-11-26T11:26:52.754Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 1984,
@@ -44712,7 +44760,7 @@
      "price": 55000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Θεσσαλονίκη - Περιφ/κοί δήμοι",
     "slug": "thessaloniki-suburbs"
@@ -44798,7 +44846,7 @@
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-11-26T11:27:20.944Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 1921,
@@ -48464,7 +48512,7 @@
      "price": 145000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Ν. Ροδόπης",
     "slug": "rodopi-prefecture"
@@ -48520,7 +48568,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:27:55.581Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 1857,
@@ -57438,7 +57486,7 @@
      "price": 138000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Μαγνησία",
     "slug": "magnesia"
@@ -57500,7 +57548,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:29:23.421Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 1674,
@@ -60224,7 +60272,7 @@
      "price": 82000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Ν. Χανίων",
     "slug": "chania-prefecture"
@@ -60284,7 +60332,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:29:52.382Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 1613,
@@ -60921,7 +60969,7 @@
      "price": 80000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Θεσσαλονίκη - Περιφ/κοί δήμοι",
     "slug": "thessaloniki-suburbs"
@@ -60980,7 +61028,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:30:00.021Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 1597,
@@ -77233,7 +77281,7 @@
      "price": 265000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Δωδεκάνησα",
     "slug": "dodecanese"
@@ -77294,7 +77342,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:46.791Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 1181,
@@ -78603,7 +78651,7 @@
      "price": 125000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Θεσσαλονίκη - Περιφ/κοί δήμοι",
     "slug": "thessaloniki-suburbs"
@@ -78679,7 +78727,7 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:02.998Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 1108,
@@ -78950,7 +78998,7 @@
      "price": 125000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Κέντρο Αθήνας",
     "slug": "athens-center"
@@ -79017,7 +79065,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:06.778Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 1065,
@@ -79368,7 +79416,7 @@
      "price": 46000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Θεσπρωτία",
     "slug": "thesprotia"
@@ -79428,7 +79476,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:11.298Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 1038,
@@ -81873,7 +81921,7 @@
      "price": 420000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Αθήνα - Βόρεια Προάστια",
     "slug": "athens-north"
@@ -81941,7 +81989,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:38.875Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 878,
@@ -85128,7 +85176,7 @@
      "price": 48600
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Κέντρο Αθήνας",
     "slug": "athens-center"
@@ -85193,7 +85241,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:13.081Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 713,
@@ -85446,7 +85494,7 @@
      "price": 120000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Ν. Καστοριάς",
     "slug": "kastoria-prefecture"
@@ -85498,7 +85546,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:16.620Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 698,
@@ -87268,7 +87316,7 @@
      "price": 310000
     }
    ],
-   "removedAt": null,
+   "removedAt": "2026-12-14",
    "region": {
     "name": "Αθήνα - Βόρεια Προάστια",
     "slug": "athens-north"
@@ -87336,7 +87384,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:37.924Z",
    "detailError": null,
-   "missing": 1
+   "missing": 2
   },
   {
    "id": 589,
@@ -97641,7 +97689,7 @@
   },
   {
    "id": 18,
-   "badge": null,
+   "badge": "ΣΕ ΔΙΑΔΙΚΑΣΙΑ ΠΡΟΣΦΟΡΑΣ",
    "code": "PHO-00161",
    "title": "Ισόγειο διαμέρισμα 111 τ.μ. στην Αγία Βαρβάρα Αττικής",
    "price": 66500,
@@ -97802,16 +97850,21 @@
   {
    "id": 15,
    "badge": "ΣΕ ΔΙΑΔΙΚΑΣΙΑ ΠΡΟΣΦΟΡΑΣ",
-   "code": "PG-0061 (SN1-00489)",
-   "title": "Κατοικία 153 τ.μ. στο Ελατοχώρι",
-   "price": null,
-   "sqm": 80,
-   "floorLabel": "Ισόγειο",
+   "code": "PHO-00041",
+   "title": "Κατοικία 71 τ.μ. στην Κέρκυρα",
+   "price": 90000,
+   "sqm": 71,
+   "floorLabel": null,
    "priceOnRequest": false,
    "url": "https://marketplace.intrum.gr/el/listings/15",
    "firstSeen": "2026-11-26",
    "lastSeen": "2026-12-14",
-   "priceHistory": [],
+   "priceHistory": [
+    {
+     "date": "2026-12-14",
+     "price": 90000
+    }
+   ],
    "removedAt": null,
    "region": {
     "name": "Ν. Κέρκυρας",
@@ -97872,7 +97925,7 @@
    "stage": null,
    "heating": null,
    "glazing": null,
-   "detailFetchedAt": "2026-11-26T11:36:37.340Z",
+   "detailFetchedAt": "2026-12-14T10:23:54.711Z",
    "detailError": null,
    "missing": 0
   },
@@ -97954,16 +98007,21 @@
   {
    "id": 4,
    "badge": null,
-   "code": "SN1-00521",
-   "title": "Συγκρότημα κατοικιών 488 τ.μ. στο Ασβεστοχώρι, Θεσσαλονίκη",
-   "price": null,
-   "sqm": 487,
+   "code": "PHO-00038",
+   "title": "Διώροφη μονοκατοικία 223 τ.μ. στο Καλοχώρι",
+   "price": 102400,
+   "sqm": 223,
    "floorLabel": null,
    "priceOnRequest": false,
    "url": "https://marketplace.intrum.gr/el/listings/4",
    "firstSeen": "2026-11-26",
    "lastSeen": "2026-12-14",
-   "priceHistory": [],
+   "priceHistory": [
+    {
+     "date": "2026-12-14",
+     "price": 102400
+    }
+   ],
    "removedAt": null,
    "region": {
     "name": "Ημαθία",
@@ -98018,7 +98076,7 @@
    "stage": null,
    "heating": null,
    "glazing": null,
-   "detailFetchedAt": "2026-11-26T11:36:38.610Z",
+   "detailFetchedAt": "2026-12-14T10:23:54.677Z",
    "detailError": null,
    "missing": 0
   }

@@ -1322,8 +1322,8 @@ function drawMap() {
     layer = L.layerGroup().addTo(map);
   }
   layer.clearLayers();
-  // Μπλε κλίμακα: όσο πιο σκούρο, τόσο καλύτερη ευκαιρία.
-  const COLORS = { hi: "#0b2a6b", mid: "#1f6fe0", lo: "#5fb4ee", "": "#8a99a6" };
+  // Μπλε αντί για κόκκινο στα χαμηλά: είναι τα πιο πολλά και έπνιγαν τις καλές ευκαιρίες.
+  const COLORS = { hi: "#0a8f4b", mid: "#e08e00", lo: "#2b6fc4", "": "#5b6b77" };
   const color = (v) => COLORS[scoreLevel(v)];
   if (!map._legend) {
     map._legend = L.control({ position: "bottomright" });

@@ -354,7 +354,7 @@ const ASSUMPTIONS = [
     ["holdMonthly", "Κόστος κράτησης / μήνα (€)", 120, "ΕΝΦΙΑ, κοινόχρηστα, ρεύμα, ασφάλεια."],
     ["sellPct", "Κόστη πώλησης (% τιμής)", 2.48, "Μεσίτης 2% + ΦΠΑ."],
     ["sellFixed", "Κόστη πώλησης σταθερά (€)", 500, ""],
-    ["taxPct", "Φόρος επί του κέρδους (%)", 15, "Ιδιώτης: 15% υπεραξία (η αναστολή ισχύει έως 31/12/2026, ενώ ένα flip που ξεκινά τώρα πουλιέται το 2027). Εταιρεία: 22% + 5% στο μέρισμα ≈ 25,9%. Επιβεβαίωσε με λογιστή."],
+    ["taxPct", "Φόρος επί του κέρδους (%)", 15, "Ιδιώτης: 15% υπεραξία (η αναστολή ισχύει έως 31/12/2026, ενώ ένα flip που ξεκινά τώρα πουλιέται το 2027). Εταιρεία: 22%. Αν βγάλεις τα κέρδη από την εταιρεία ως μέρισμα, πληρώνεις επιπλέον 5% σε αυτά. Επιβεβαίωσε με λογιστή."],
   ]],
   ["Χρηματοδότηση", [
     ["loanPct", "Δάνειο (% της τιμής αγοράς)", 0, "0 = αγορά με μετρητά. Το ROI υπολογίζεται επί των δικών σου χρημάτων."],
@@ -398,6 +398,7 @@ const LEGACY_DEFAULTS = { age70Adj: -12, age85Adj: -8, autoUplift: 25, auxWeight
 const SETTINGS_VERSION = 2;
 const savedAssump = { ...(saved.assumptions || {}) };
 if (saved.v !== SETTINGS_VERSION) for (const k of Object.keys(savedAssump)) if (!(k in DEFAULTS) || savedAssump[k] === LEGACY_DEFAULTS[k]) delete savedAssump[k];
+if (savedAssump.taxPct === 25.9) savedAssump.taxPct = 22; // το παλιό κουμπί «Εταιρεία» έβαζε μέσα και τον φόρο μερίσματος
 const S = { ...DEFAULTS, ...savedAssump };
 const changedSettings = () => Object.fromEntries(Object.keys(DEFAULTS).filter((k) => S[k] !== DEFAULTS[k]).map((k) => [k, S[k]]));
 const ARV = { ...(saved.arv || {}) };          // περιοχή (slug) → €/m² ανακαινισμένου
@@ -961,7 +962,7 @@ function renderAssumptions() {
       el("input", { type: "number", step: "any", id: "s-" + k, value: S[k], oninput: (e) => { const v = e.target.value === "" ? def : +e.target.value; if (v === S[k] || !isFinite(v)) return; S[k] = v; persist(); rerenderSoon(); } }))),
     // Γρήγορη επιλογή φόρου ανάλογα με το πώς αγοράζεις.
     group === "Κράτηση & πώληση" ? el("div", { class: "btnrow", role: "group", "aria-label": "Αγοράζω ως" },
-      ...[["Ιδιώτης 15%", 15], ["Ιδιώτης 0%", 0], ["Εταιρεία 25,9%", 25.9]].map(([t, v]) => el("button", { type: "button", "aria-pressed": String(S.taxPct === v),
+      ...[["Ιδιώτης 15%", 15], ["Ιδιώτης 0%", 0], ["Εταιρεία 22%", 22]].map(([t, v]) => el("button", { type: "button", "aria-pressed": String(S.taxPct === v),
         onclick: () => { S.taxPct = v; persist(); renderAssumptions(); render(); } }, t))) : null)),
     el("button", { type: "button", onclick: () => { Object.assign(S, DEFAULTS); persist(); renderAssumptions(); render(); } }, "Επαναφορά προεπιλογών"));
 }

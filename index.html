@@ -5,46 +5,47 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ευρετήριο Οικοπέδων</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;650&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
 <style>
 /* Layout: εργαλείο δύο ζωνών — χάρτης (εργασία) αριστερά, «φύλλο οικοπέδου» (αποτέλεσμα) δεξιά· σε κινητό στοιβάζονται.
-   Ένα σύστημα: μία κλίμακα ακτίνων (4/6px), ένα ζεύγος κουμπιών, ένας τρόπος συνδέσμου. Κίνηση: μόνο transform/opacity/clip-path. */
+   Ίδιο στυλ με το flip.html: σκούρο μπλε πλαίσιο, ανοιχτό φύλλο, στρογγυλά κουμπιά (ένα ζεύγος), ένας τρόπος συνδέσμου. Κίνηση: μόνο transform/opacity/clip-path. */
 :root{
-  --bg:#f4f3ef; --panel:#fffefb; --ink:#1b1f1d; --muted:#5d6561; --line:#dedbd3; --chip:#efede7;
-  --accent:#1d5f4f; --accent-hi:#174d40; --accent-ink:#ffffff; --parcel:#d4520f; --danger:#b3261e;
-  --ok:#2b7a3d; --warn:#9a5b00;
-  --r-s:4px; --r-m:6px;
+  --bg:#18293a; --panel:#20384c; --ink:#f2f7fb; --muted:#b4c6d4; --line:#3b566b; --chip:#2c465b;
+  --accent:#8fdcf2; --parcel:#ff8a4c; --danger:#ff9c8f; --ok:#74e0a1; --warn:#f3cf78;
+  --r-s:10px; --r-m:14px; --r-l:22px;
   --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-in-out:cubic-bezier(0.77,0,0.175,1);
-  --sans:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:var(--sans);
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#121614; --panel:#191e1c; --ink:#e8ebe9; --muted:#9ba6a1; --line:#2c3431; --chip:#222927;
-  --accent:#5cc0a2; --accent-hi:#79d0b5; --accent-ink:#08130f; --parcel:#ff8a4c; --danger:#f08079;
-  --ok:#6cc483; --warn:#e7a73c; color-scheme:dark}}
+aside,.leaflet-control{
+  --bg:#f4f8fb; --panel:#dbe6ef; --ink:#0d161e; --muted:#3d4d59; --line:#b3c3d0; --chip:#c8d7e3;
+  --accent:#0b4f73; --danger:#a82318; --ok:#0a6136; --warn:#744600;
+  color:var(--ink); color-scheme:light;
+}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
-header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--panel)}
-h1{font:650 19px/1.15 var(--sans);margin:0;letter-spacing:-.01em;text-wrap:balance}
+body{display:flex;flex-direction:column;background:linear-gradient(120deg,#155469,#1b2c3e 38%,#22405a)fixed;color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+h1{font:700 19px/1.15 var(--sans);margin:0;letter-spacing:-.01em;text-wrap:balance}
 h1 small{display:block;font:400 12.5px/1.3 var(--sans);color:var(--muted);margin-top:3px;letter-spacing:0}
 form{flex:1;display:flex;gap:8px;min-width:280px}
-input[type=text]{flex:1;min-width:0;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink);font:inherit;transition:border-color 150ms ease}
+input[type=text]{flex:1;min-width:0;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;transition:border-color 150ms ease}
 input[type=text]::placeholder{color:var(--muted)}
 input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input:focus-visible{outline-offset:0;border-color:var(--accent)}
 
 /* Κουμπιά: ένα ζεύγος (κύριο / δευτερεύον). Πάτημα scale(.97) 160ms ease-out· hover μόνο με ποντίκι. */
-button{font:500 14.5px/1 var(--sans);cursor:pointer;min-height:44px;padding:0 16px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--panel);color:var(--ink);
+button{font:600 14.5px/1 var(--sans);cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid transparent;background:var(--chip);color:var(--ink);
   transition:transform 160ms var(--ease-out),background-color 150ms ease,border-color 150ms ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.primary{background:var(--ink);color:var(--bg)}
+aside button:not(.primary,.danger){background:var(--bg)}
 button:active{transform:scale(.97)}
 button.small{min-height:32px;padding:0 10px;font-size:13px}
 @media (hover:hover) and (pointer:fine){
   button:hover{border-color:var(--muted)}
-  button.primary:hover{background:var(--accent-hi);border-color:var(--accent-hi)}
 }
 
 /* Σύνδεσμοι: μία εμφάνιση· η υπογράμμιση «σχεδιάζεται» στο hover. */
@@ -52,10 +53,10 @@ a{color:var(--accent);text-decoration:none;font-weight:500;background:linear-gra
 @media (hover:hover) and (pointer:fine){a:hover{background-size:100% 1px}}
 @media (hover:none){a{background-size:100% 1px}}
 
-main{display:grid;grid-template-columns:minmax(0,1fr) 440px;height:calc(100% - 69px)}
-#map{height:100%;min-height:320px}
-aside{overflow:auto;border-left:1px solid var(--line);background:var(--panel);padding-block:18px 24px;padding-inline:20px;display:flex;flex-direction:column;gap:20px}
-@media (max-width:860px){main{grid-template-columns:1fr;height:auto}#map{height:55vh}aside{border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+main{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:12px;flex:1;min-height:0;padding:0 12px 12px}
+#map{height:100%;min-height:320px;border-radius:var(--r-l)}
+aside{overflow:auto;scrollbar-width:thin;border-radius:var(--r-l);background:var(--panel);padding-block:18px 24px;padding-inline:20px;display:flex;flex-direction:column;gap:20px}
+@media (max-width:860px){body{display:block}main{grid-template-columns:1fr;gap:8px;padding:0 8px 8px}#map{height:55vh}aside{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 
 #out{display:flex;flex-direction:column;gap:16px;scroll-margin-top:8px}
 /* Νέο αποτέλεσμα: σύντομη είσοδος (180ms ease-out, 4px) — αλλαγή κατάστασης, όχι διακόσμηση. */
@@ -63,7 +64,7 @@ aside{overflow:auto;border-left:1px solid var(--line);background:var(--panel);pa
 @keyframes rise{from{opacity:0;transform:translateY(4px)}}
 .hint{color:var(--muted);margin:0;max-width:60ch}
 .results{display:flex;flex-direction:column;gap:6px}
-.results button{text-align:left;font:400 13.5px/1.35 var(--sans);padding:10px 12px;height:auto}
+.results button{text-align:left;font:500 14px/1.35 var(--sans);padding:11px 16px;height:auto;border-radius:var(--r-m)}
 
 /* Φόρτωση: λεπτή γραμμή με γραμμική συνεχή κίνηση. */
 .spinner{color:var(--muted);margin:0;display:flex;flex-direction:column;gap:10px}
@@ -72,7 +73,7 @@ aside{overflow:auto;border-left:1px solid var(--line);background:var(--panel);pa
 
 .eyebrow,.label{font:600 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
 .kaek-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.kaek{font:500 28px/1.05 var(--mono);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.kaek{font:800 27px/1.05 var(--sans);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .copy-label{display:inline-block;transition:filter 200ms ease,opacity 200ms ease}
 .copy-label.swap{filter:blur(2px);opacity:.6}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--chip)}
@@ -80,11 +81,9 @@ aside{overflow:auto;border-left:1px solid var(--line);background:var(--panel);pa
 .pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--danger)}
 
 /* Σύνοψη πριν τη λεπτομέρεια: 4 κύρια μεγέθη. */
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
-.fact{padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.fact:nth-child(odd){border-right:1px solid var(--line)}
-.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.fact b{font:600 19px/1.15 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fact{padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0;border-radius:var(--r-m);background:rgb(255 255 255/.5)}
+.fact b{font:700 20px/1.15 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:anywhere}
 .fact span.sub{font-size:12px;color:var(--muted)}
 
 dl{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px 16px;margin:0}
@@ -111,11 +110,12 @@ td .x{min-height:32px;width:32px;padding:0;color:var(--muted)}
 .row-actions{display:flex;gap:8px;flex-wrap:wrap}
 .saved-ok{color:var(--ok);font-size:13px;align-self:center}
 
-button.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+button.danger{background:var(--danger);color:#fff}
 
 footer{font-size:12px;line-height:1.5;color:var(--muted)}
 .leaflet-container{font:inherit;background:var(--chip)}
-.leaflet-container a{background:none}
+.leaflet-container a:where(:not(.leaflet-control-layers-toggle)){background:none}
+.leaflet-bar{overflow:hidden}
 .leaflet-bar a,.leaflet-control-layers{background-color:var(--panel);color:var(--ink);border-color:var(--line)}
 .leaflet-bar a:hover{background-color:var(--chip)}
 .leaflet-bar,.leaflet-control-layers{border:1px solid var(--line)!important;box-shadow:none!important;border-radius:var(--r-s)!important}

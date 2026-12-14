@@ -110,7 +110,8 @@ async function scrapeList(browser) {
             .map((a) => a.getAttribute('href').match(/listings\/(\d+)/)?.[1]).filter(Boolean))];
           const items = ids.map((id) => {
             // ανέβα μέχρι το στοιχείο που περιέχει μόνο αυτή την κάρτα
-            let card = document.querySelector(`a[href*="/listings/${id}"]`);
+            // Ακριβές ταίριασμα: το href*="/listings/31" έπιανε και το /listings/312.
+            let card = [...document.querySelectorAll('a[href*="/listings/"]')].find((a) => a.getAttribute('href').match(/listings\/(\d+)/)?.[1] === id);
             while (card.parentElement) {
               const hrefs = new Set([...card.parentElement.querySelectorAll('a[href*="/listings/"]')]
                 .map((a) => a.getAttribute('href').match(/listings\/(\d+)/)?.[1]));

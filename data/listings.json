@@ -97399,10 +97399,10 @@
   {
    "id": 31,
    "badge": null,
-   "code": "VG3-00134",
-   "title": "Μεζονέτα τριών επιπέδων 135 τ.μ. στην Κόρινθο",
-   "price": 200000,
-   "sqm": 135,
+   "code": "VG2-00092",
+   "title": "Ημιτελής διώροφη κατοικία διώροφη κατοικία 454 τ.μ. στην Νεάπολη Κοζάνης",
+   "price": 84000,
+   "sqm": 454,
    "floorLabel": null,
    "priceOnRequest": false,
    "url": "https://marketplace.intrum.gr/el/listings/31",
@@ -97412,10 +97412,6 @@
     {
      "date": "2026-11-26",
      "price": 84000
-    },
-    {
-     "date": "2026-12-14",
-     "price": 200000
     }
    ],
    "removedAt": null,
@@ -97468,7 +97464,7 @@
    "stage": null,
    "heating": null,
    "glazing": null,
-   "detailFetchedAt": "2026-12-14T10:20:20.287Z",
+   "detailFetchedAt": "2026-11-26T11:36:31.790Z",
    "detailError": null,
    "missing": 0
   },
@@ -97560,11 +97556,11 @@
   {
    "id": 25,
    "badge": null,
-   "code": "PHO-00055",
-   "title": "Διαμέρισμα ισογείου 94 τ.μ. στον Άγιο Κωνσταντίνο Φθιώτιδας",
-   "price": 70000,
-   "sqm": 94,
-   "floorLabel": "Ισόγειο",
+   "code": "VG1-00092",
+   "title": "Μεζονέτα 360 τ.μ. στην Εκάλη",
+   "price": 495000,
+   "sqm": 360,
+   "floorLabel": null,
    "priceOnRequest": false,
    "url": "https://marketplace.intrum.gr/el/listings/25",
    "firstSeen": "2026-11-26",
@@ -97573,10 +97569,6 @@
     {
      "date": "2026-11-26",
      "price": 495000
-    },
-    {
-     "date": "2026-12-14",
-     "price": 70000
     }
    ],
    "removedAt": null,
@@ -97643,17 +97635,17 @@
    "stage": null,
    "heating": null,
    "glazing": null,
-   "detailFetchedAt": "2026-12-14T10:20:21.140Z",
+   "detailFetchedAt": "2026-11-26T11:36:34.555Z",
    "detailError": null,
    "missing": 0
   },
   {
    "id": 18,
-   "badge": "ΣΕ ΔΙΑΔΙΚΑΣΙΑ ΠΡΟΣΦΟΡΑΣ",
-   "code": "VG2-00023",
-   "title": "Ισόγεια κατοικία 115 τ.μ. στο Ηράκλειο Κρήτης",
-   "price": 144100,
-   "sqm": 198,
+   "badge": null,
+   "code": "PHO-00161",
+   "title": "Ισόγειο διαμέρισμα 111 τ.μ. στην Αγία Βαρβάρα Αττικής",
+   "price": 66500,
+   "sqm": 111,
    "floorLabel": "Ισόγειο",
    "priceOnRequest": false,
    "url": "https://marketplace.intrum.gr/el/listings/18",
@@ -97663,10 +97655,6 @@
     {
      "date": "2026-11-26",
      "price": 66500
-    },
-    {
-     "date": "2026-12-14",
-     "price": 144100
     }
    ],
    "removedAt": null,
@@ -97685,13 +97673,18 @@
    "address": "Ερεχθείου 13",
    "lat": 37.9698,
    "lng": 23.714332,
-   "image": "https://dqpc59ufwi0c0.cloudfront.net/eyJidWNrZXQiOiJpbnRydW0tY21yYy1hcGkyMDI0MTExODA5NTQ0MTI0MjQwMDAwMDAwMiIsImtleSI6Imxpc3RpbmdzXC8xOFwvaW1hZ2VzXC82OTkyNlwvNjdhYjFjOWYtZTdiZS00MDg0LWI2MTUtMDFjZjE2MzlkZWE2LkpQRyIsImVkaXRzIjp7Im5hbWUiOiJzbSIsInJlc2l6ZSI6eyJ3aWR0aCI6NjAwLCJmaXQiOiJjb250YWluIiwiYmFja2dyb3VuZCI6IiNGN0Y5RkEifSwidG9Gb3JtYXQiOiJqcGcifX0=",
+   "image": "https://dqpc59ufwi0c0.cloudfront.net/eyJidWNrZXQiOiJpbnRydW0tY21yYy1hcGkyMDI0MTExODA5NTQ0MTI0MjQwMDAwMDAwMiIsImtleSI6Imxpc3RpbmdzXC8xOFwvaW1hZ2VzXC82MTM0NlwvNjdhYjFjOWYtZTdiZS00MDg0LWI2MTUtMDFjZjE2MzlkZWE2LkpQRyIsImVkaXRzIjp7Im5hbWUiOiJzbSIsInJlc2l6ZSI6eyJ3aWR0aCI6NjAwLCJmaXQiOiJjb250YWluIiwiYmFja2dyb3VuZCI6IiNGN0Y5RkEifSwidG9Gb3JtYXQiOiJqcGcifX0=",
    "description": "Ισόγειο διαμέρισμα επιφάνειας 111 τ.μ., σε διώροφη οικοδομή επί της οδού Ερεχθείου 13, στην Αγία Βαρβάρα, Αττικής.\nΤο διαμέρισμα αποτελείται δύο ανεξάρτητες κατοικίες, μία επιφάνειας 75 τ.μ., και άλλη μία επιφάνειας 36 τ.μ.\nΣτο ακίνητο ανήκει η αποκλειστική χρήση αυλής 18 τ.μ.\nΒρίσκεται σε οικιστική περιοχή, αλλά κοντά στην Λεωφόρο Ελευθερίου Βενιζέλου όπου είναι η αγορά, και 500 μ. από τον σταθμό Μετρό Αγία Βαρβάρα.",
    "distances": [
     {
      "kind": "Σταθμός μετρό",
      "name": "Aghia Varvara",
      "meters": 433
+    },
+    {
+     "kind": "Αεροδρόμιο",
+     "name": "Athens International Airport \"Eleftherios Venizelos\"",
+     "meters": 26000
     },
     {
      "kind": "Λιμάνι",
@@ -97705,7 +97698,7 @@
     },
     {
      "kind": "Πάρκο",
-     "name": "Egaleo Metro Park",
+     "name": "Allou Fun Park",
      "meters": 2000
     }
    ],
@@ -97726,18 +97719,18 @@
    "stage": null,
    "heating": null,
    "glazing": null,
-   "detailFetchedAt": "2026-12-14T10:20:21.266Z",
+   "detailFetchedAt": "2026-11-26T11:36:35.439Z",
    "detailError": null,
    "missing": 0
   },
   {
    "id": 17,
    "badge": null,
-   "code": "VS-08",
-   "title": "Μονοκατοικία στο Κορωπί",
-   "price": 980000,
-   "sqm": 430,
-   "floorLabel": null,
+   "code": "SN1-00114",
+   "title": "Μονοκατοικία 146 τ.μ. στη Νέα Φώκαια, Χαλκιδική",
+   "price": 200000,
+   "sqm": 146,
+   "floorLabel": "Ισόγειο",
    "priceOnRequest": false,
    "url": "https://marketplace.intrum.gr/el/listings/17",
    "firstSeen": "2026-11-26",
@@ -97746,10 +97739,6 @@
     {
      "date": "2026-11-26",
      "price": 200000
-    },
-    {
-     "date": "2026-12-14",
-     "price": 980000
     }
    ],
    "removedAt": null,
@@ -97806,7 +97795,7 @@
    "stage": null,
    "heating": null,
    "glazing": null,
-   "detailFetchedAt": "2026-12-14T10:20:22.116Z",
+   "detailFetchedAt": "2026-11-26T11:36:35.836Z",
    "detailError": null,
    "missing": 0
   },
@@ -97815,19 +97804,14 @@
    "badge": "ΣΕ ΔΙΑΔΙΚΑΣΙΑ ΠΡΟΣΦΟΡΑΣ",
    "code": "PG-0061 (SN1-00489)",
    "title": "Κατοικία 153 τ.μ. στο Ελατοχώρι",
-   "price": 100000,
+   "price": null,
    "sqm": 80,
    "floorLabel": "Ισόγειο",
    "priceOnRequest": false,
    "url": "https://marketplace.intrum.gr/el/listings/15",
    "firstSeen": "2026-11-26",
    "lastSeen": "2026-12-14",
-   "priceHistory": [
-    {
-     "date": "2026-11-26",
-     "price": 100000
-    }
-   ],
+   "priceHistory": [],
    "removedAt": null,
    "region": {
     "name": "Ν. Κέρκυρας",
@@ -97895,10 +97879,10 @@
   {
    "id": 13,
    "badge": null,
-   "code": "VG1-0037174",
-   "title": "Μονοκατοικία τριών επιπέδων 374 τ.μ. στην Κοζάνη",
-   "price": 257000,
-   "sqm": 374,
+   "code": "PHO-00020",
+   "title": "Ισόγεια κατοικία 113 τ.μ. στην Ξάνθη",
+   "price": 78000,
+   "sqm": 113,
    "floorLabel": null,
    "priceOnRequest": false,
    "url": "https://marketplace.intrum.gr/el/listings/13",
@@ -97908,10 +97892,6 @@
     {
      "date": "2026-11-26",
      "price": 78000
-    },
-    {
-     "date": "2026-12-14",
-     "price": 257000
     }
    ],
    "removedAt": null,
@@ -97928,20 +97908,15 @@
     "slug": "xanthi-prefecture-xanthi-center"
    },
    "address": "ΘΗΒΩΝ 39",
-   "lat": 41.103792,
-   "lng": 24.924826,
-   "image": "https://dqpc59ufwi0c0.cloudfront.net/eyJidWNrZXQiOiJpbnRydW0tY21yYy1hcGkyMDI0MTExODA5NTQ0MTI0MjQwMDAwMDAwMiIsImtleSI6Imxpc3RpbmdzXC8xM1wvaW1hZ2VzXC82OTMwM1wvOTYxYTU0ODEtNWJmNS00MDE2LWJjODMtOTg2ZGRkMTkwYzBmLmpwZyIsImVkaXRzIjp7Im5hbWUiOiJzbSIsInJlc2l6ZSI6eyJ3aWR0aCI6NjAwLCJmaXQiOiJjb250YWluIiwiYmFja2dyb3VuZCI6IiNGN0Y5RkEifSwidG9Gb3JtYXQiOiJqcGcifX0=",
+   "lat": 41.103454,
+   "lng": 24.924778,
+   "image": "https://dqpc59ufwi0c0.cloudfront.net/eyJidWNrZXQiOiJpbnRydW0tY21yYy1hcGkyMDI0MTExODA5NTQ0MTI0MjQwMDAwMDAwMiIsImtleSI6Imxpc3RpbmdzXC8xM1wvaW1hZ2VzXC81MjIyN1wvOTYxYTU0ODEtNWJmNS00MDE2LWJjODMtOTg2ZGRkMTkwYzBmLmpwZyIsImVkaXRzIjp7Im5hbWUiOiJzbSIsInJlc2l6ZSI6eyJ3aWR0aCI6NjAwLCJmaXQiOiJjb250YWluIiwiYmFja2dyb3VuZCI6IiNGN0Y5RkEifSwidG9Gb3JtYXQiOiJqcGcifX0=",
    "description": "Μονοκατοικία 113 τ.μ. εντός οικοπέδου συνολικής έκτασης 660 τ.μ. στο Δροσερό Ξάνθης.\nΗ κατοικία αποτελείται από δύο ανεξάρτητους χώρους, την κυρίως κατοικία 86 τ.μ. και έναν ανεξάρτητο βοηθητικό χώρο 27 τ.μ.\nΗ κυρίως κατοικία περιλαμβάνει δύο υπνοδωμάτια, σαλόνι, κουζίνα και μπάνιο.\nΕξωτερικά υπάρχει πέργκολα 20 τ.μ., άνετος αύλειος χώρος και μία αποθήκη.\nΒρίσκονται σε απόσταση 7' οδικώς από το κέντρο της Ξάνθης και 3' από την Εθνική Οδό Ξάνθης-Κομοτηνής.",
    "distances": [
     {
      "kind": "Αεροδρόμιο",
-     "name": "Lemnos International Airport Hephaestus",
-     "meters": 138000
-    },
-    {
-     "kind": "Λιμάνι",
-     "name": "Gr Thassos Ferry Port",
-     "meters": 43000
+     "name": "Airport",
+     "meters": 3000
     },
     {
      "kind": "Παραλία",
@@ -97951,7 +97926,7 @@
     {
      "kind": "Πάρκο",
      "name": "Κεντρική Πλατεία Δροσερού",
-     "meters": 653
+     "meters": 657
     }
    ],
    "features": {
@@ -97972,7 +97947,7 @@
    "stage": null,
    "heating": null,
    "glazing": null,
-   "detailFetchedAt": "2026-12-14T10:20:23.725Z",
+   "detailFetchedAt": "2026-11-26T11:36:38.523Z",
    "detailError": null,
    "missing": 0
   },
@@ -97981,19 +97956,14 @@
    "badge": null,
    "code": "SN1-00521",
    "title": "Συγκρότημα κατοικιών 488 τ.μ. στο Ασβεστοχώρι, Θεσσαλονίκη",
-   "price": 206000,
+   "price": null,
    "sqm": 487,
    "floorLabel": null,
    "priceOnRequest": false,
    "url": "https://marketplace.intrum.gr/el/listings/4",
    "firstSeen": "2026-11-26",
    "lastSeen": "2026-12-14",
-   "priceHistory": [
-    {
-     "date": "2026-11-26",
-     "price": 206000
-    }
-   ],
+   "priceHistory": [],
    "removedAt": null,
    "region": {
     "name": "Ημαθία",

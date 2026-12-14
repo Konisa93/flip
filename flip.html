@@ -150,7 +150,7 @@ th{cursor:default}
 .maplegend{background:var(--panel);color:var(--ink);padding:8px 10px;border-radius:var(--r-m);border:1px solid var(--line);font-size:12px;line-height:1.6}
 .maplegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 #fclear[hidden]{display:none}
-@media (min-width:901px){#ftoggle{display:none}}
+@media (min-width:901px){body:not(.simple) #ftoggle{display:none}#ftoggle{order:-1}}
 #fclear:not([hidden]){display:inline-flex;align-items:center}
 @media (min-width:901px){.sheethead{display:none}}
 .empty{padding:40px 16px;color:var(--muted)}
@@ -163,9 +163,11 @@ th{cursor:default}
 .empty ul{margin:8px 0 12px;padding-left:18px}
 textarea{width:100%;min-height:76px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.45;resize:vertical}
 textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-/* Απλή προβολή: κάρτες με τα 4 νούμερα της απόφασης. Φίλτρα, στατιστικά και πίνακας είναι στις άλλες προβολές. */
-body.simple main{grid-template-columns:minmax(0,1fr)}
-body.map .picks,body.map .howto,body.simple aside,body.simple #stats,body.simple .picks,body.simple .howto,body.simple #ftoggle{display:none}
+/* Απλή προβολή: κάρτες με τα 4 νούμερα της απόφασης. Τα φίλτρα ανοίγουν με το κουμπί. */
+#simpleview,#listview,#mapview{scroll-margin-top:var(--tb,57px)}
+body.simple:not(.filters-open) main{grid-template-columns:minmax(0,1fr)}
+body.map .picks,body.map .howto,body.simple:not(.filters-open) aside,body.simple .picks,body.simple .howto{display:none}
+@media (min-width:641px){body.simple #stats{display:none}}
 body.simple .toolbar .btnrow{width:100%;justify-content:flex-end}
 #simpleview{width:100%;max-width:1360px;margin:0 auto;padding:26px 24px 40px;font-size:16px}
 #simpleview h2{font:700 28px/1.2 var(--sans);letter-spacing:-.025em;margin:0}
@@ -256,7 +258,7 @@ button[aria-pressed=true]{background:#101820;color:#fff;border-color:#101820}
   .toolbar{padding:8px 10px;gap:8px;flex-wrap:wrap}.toolbar .btnrow{display:contents!important}
   .seg{order:1}.seg button,#qopen{font-size:13px;padding:0 9px}#qopen{order:2;margin-left:auto;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .stats{order:3;flex:1 1 60%;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:16px}.stat{flex:none}.stat b{font-size:17px}
-  #ftoggle{order:4}#fclear{order:5}body:not(.simple) #fclear{display:none}
+  #ftoggle{order:4}#fclear{order:5}#fclear{display:none!important}
   .picks,.howto{margin:8px 0 0!important}.picks>summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
@@ -300,10 +302,11 @@ aside{background:linear-gradient(150deg,rgb(255 255 255/.12),rgb(255 255 255/.02
 .toolbar{top:10px;margin:10px 12px 0;border-radius:30px;padding:8px 10px 8px 20px;color:var(--ink);background:var(--sheen),rgb(226 238 247/.5);-webkit-backdrop-filter:blur(18px) saturate(1.9) brightness(1.06);backdrop-filter:blur(18px) saturate(1.9) brightness(1.06);box-shadow:var(--rim),0 12px 32px rgb(8 30 52/.24)}body.simple .toolbar{padding-left:10px;width:fit-content;margin-left:auto}
 .seg{padding:3px;background:rgb(255 255 255/.28);box-shadow:inset 0 1px 3px rgb(8 30 52/.16),inset 0 -1px 1px rgb(255 255 255/.7)}.seg button{background:none;box-shadow:none}
 .seg button[aria-pressed=true]{background:linear-gradient(180deg,rgb(255 255 255/.3),rgb(255 255 255/.02) 48%,rgb(255 255 255/.12)),rgb(10 22 34/.78);box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.8),inset -1px -1px 1px -.5px rgb(255 255 255/.45),0 4px 12px rgb(8 20 32/.3)}
+.toolbar #ftoggle[aria-expanded=true]{background:rgb(10 22 34/.78);color:#fff}
 #qopen{border-color:transparent;background:linear-gradient(180deg,rgb(255 255 255/.85),rgb(255 255 255/.45) 55%,rgb(255 255 255/.65));color:#0d161e;box-shadow:inset 1.5px 1.5px 1px -.5px #fff,inset -1.5px -1.5px 1px -.5px rgb(255 255 255/.85),0 4px 12px rgb(8 20 32/.14)}
 .card{background:var(--sheen),rgb(226 238 248/.36);box-shadow:var(--rim),0 10px 28px rgb(8 30 52/.2)}
 .cnums div{background:rgb(255 255 255/.36);box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.95),inset -1px -1px 1px -.5px rgb(255 255 255/.6)}
-.card button:not(.primary),#simpleview .sintro button,#drawer button:not(.primary),#quiz button:not(.primary),.toolbar #ftoggle,.toolbar #fclear{background:linear-gradient(180deg,rgb(255 255 255/.82),rgb(255 255 255/.4) 55%,rgb(255 255 255/.62));box-shadow:inset 1.5px 1.5px 1px -.5px #fff,inset -1.5px -1.5px 1px -.5px rgb(255 255 255/.85),0 4px 12px rgb(8 20 32/.14)}
+.card button:not(.primary),#simpleview .sintro button,#drawer button:not(.primary),#quiz button:not(.primary),.toolbar #ftoggle:not([aria-expanded=true]),.toolbar #fclear{background:linear-gradient(180deg,rgb(255 255 255/.82),rgb(255 255 255/.4) 55%,rgb(255 255 255/.62));box-shadow:inset 1.5px 1.5px 1px -.5px #fff,inset -1.5px -1.5px 1px -.5px rgb(255 255 255/.85),0 4px 12px rgb(8 20 32/.14)}
 .cverdict{background:linear-gradient(160deg,rgb(255 255 255/.3),rgb(255 255 255/.02) 45%,rgb(255 255 255/.12)),rgb(14 24 34/.6);-webkit-backdrop-filter:blur(10px) saturate(1.9);backdrop-filter:blur(10px) saturate(1.9);box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.85),inset -1px -1px 1px -.5px rgb(255 255 255/.45),0 4px 12px rgb(8 20 32/.25)}
 .picks,.howto{background:var(--sheen),rgb(226 238 248/.42)!important}.pick{background:rgb(255 255 255/.4)}
 #listview table{background:var(--sheen),rgb(226 238 248/.5)}#listview th{background:rgb(222 235 245/.66);-webkit-backdrop-filter:blur(16px) saturate(1.9);backdrop-filter:blur(16px) saturate(1.9)}
@@ -1427,7 +1430,7 @@ function fitToolbar() { document.documentElement.style.setProperty("--tb", docum
 function setView(v) {
   view = v;
   for (const x of ["simple", "list", "map"]) { $("v-" + x).setAttribute("aria-pressed", v === x); $(x + "view").hidden = v !== x; }
-  document.body.className = v;
+  document.body.classList.remove("simple", "list", "map"); document.body.classList.add(v);
   fitToolbar();
   renderView();
 }
@@ -1483,10 +1486,11 @@ for (const id of FILTER_IDS) {
 function setFilters(open) {
   document.body.classList.toggle("filters-open", open);
   $("ftoggle").setAttribute("aria-expanded", String(open));
-  if (open) requestAnimationFrame(() => $("fdone").focus()); else $("ftoggle").focus();
+  // Στον υπολογιστή τα φίλτρα ανοίγουν δίπλα στις κάρτες και δεν έχουν κουμπί «Εμφάνιση».
+  if (open) requestAnimationFrame(() => $(matchMedia("(max-width:900px)").matches ? "fdone" : "f-nomos").focus()); else $("ftoggle").focus();
 }
-$("ftoggle").addEventListener("click", () => setFilters(true));
-$("fdone").addEventListener("click", () => { setFilters(false); $("listview").scrollIntoView(); });
+$("ftoggle").addEventListener("click", () => setFilters(!document.body.classList.contains("filters-open")));
+$("fdone").addEventListener("click", () => { setFilters(false); $(view + "view").scrollIntoView(); });
 $("fclear").addEventListener("click", () => $("f-reset").click());
 // Οι 5 επιλογές ξεκινούν κλειστές, για να φαίνεται αμέσως ο πίνακας· μετά θυμόμαστε αν τις άνοιξες.
 const UI = "flip.ui";

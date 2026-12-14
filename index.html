@@ -3,560 +3,1580 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ευρετήριο Οικοπέδων</title>
+<title>Ευκαιρίες Flip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
 <style>
-/* Layout: εργαλείο δύο ζωνών — χάρτης (εργασία) αριστερά, «φύλλο οικοπέδου» (αποτέλεσμα) δεξιά· σε κινητό στοιβάζονται.
-   Ίδιο στυλ με το flip.html: σκούρο μπλε πλαίσιο, ανοιχτό φύλλο, στρογγυλά κουμπιά (ένα ζεύγος), ένας τρόπος συνδέσμου. Κίνηση: μόνο transform/opacity/clip-path. */
+/* Ίδιο σύστημα με το Ευρετήριο Οικοπέδων: φίλτρα & ρυθμίσεις αριστερά, αποτελέσματα δεξιά, λεπτομέρεια σε συρτάρι. */
+/* Σκούρο μπλε πλαίσιο (μενού, φίλτρα, μπάρα) και ανοιχτές επιφάνειες σε τιρκουάζ-μπλε φόντο για το περιεχόμενο.
+   Φανάρι μόνο στα νούμερα: πράσινο = καλό, κίτρινο = θέλει έλεγχο, κόκκινο = δεν βγαίνει. */
 :root{
   --bg:#18293a; --panel:#20384c; --ink:#f2f7fb; --muted:#b4c6d4; --line:#3b566b; --chip:#2c465b;
-  --accent:#8fdcf2; --parcel:#ff8a4c; --danger:#ff9c8f; --ok:#74e0a1; --warn:#f3cf78;
-  --r-s:10px; --r-m:14px; --r-l:22px;
-  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-in-out:cubic-bezier(0.77,0,0.175,1);
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:var(--sans);
+  --accent:#8fdcf2; --accent-ink:#0d161e;
+  --ok:#74e0a1; --warn:#f3cf78; --danger:#ff9c8f;
+  --ok-t:rgb(116 224 161/.16); --warn-t:rgb(243 207 120/.16); --danger-t:rgb(255 156 143/.16);
+  --r-s:6px; --r-m:14px; --r-l:22px;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
-aside,.leaflet-control{
+.toolbar,.card,#listview table,#drawer,#quiz,.picks,.howto,#simpleview,#listview .empty,.maplegend{
   --bg:#f4f8fb; --panel:#dbe6ef; --ink:#0d161e; --muted:#3d4d59; --line:#b3c3d0; --chip:#c8d7e3;
-  --accent:#0b4f73; --danger:#a82318; --ok:#0a6136; --warn:#744600;
+  --accent:#0b4f73; --accent-ink:#fff;
+  --ok:#0a6136; --warn:#744600; --danger:#a82318;
+  --ok-t:rgb(10 97 54/.12); --warn-t:rgb(190 120 0/.16); --danger-t:rgb(168 35 24/.12);
   color:var(--ink); color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;background:linear-gradient(120deg,#155469,#1b2c3e 38%,#22405a)fixed;color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
-header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
-h1{font:700 19px/1.15 var(--sans);margin:0;letter-spacing:-.01em;text-wrap:balance}
-h1 small{display:block;font:400 12.5px/1.3 var(--sans);color:var(--muted);margin-top:3px;letter-spacing:0}
-form{flex:1;display:flex;gap:8px;min-width:280px}
-input[type=text]{flex:1;min-width:0;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;transition:border-color 150ms ease}
-input[type=text]::placeholder{color:var(--muted)}
-input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-input:focus-visible{outline-offset:0;border-color:var(--accent)}
-
-/* Κουμπιά: ένα ζεύγος (κύριο / δευτερεύον). Πάτημα scale(.97) 160ms ease-out· hover μόνο με ποντίκι. */
-button{font:600 14.5px/1 var(--sans);cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid transparent;background:var(--chip);color:var(--ink);
-  transition:transform 160ms var(--ease-out),background-color 150ms ease,border-color 150ms ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button.primary{background:var(--ink);color:var(--bg)}
-aside button:not(.primary,.danger){background:var(--bg)}
-button:active{transform:scale(.97)}
-button.small{min-height:32px;padding:0 10px;font-size:13px}
-@media (hover:hover) and (pointer:fine){
-  button:hover{border-color:var(--muted)}
-}
-
-/* Σύνδεσμοι: μία εμφάνιση· η υπογράμμιση «σχεδιάζεται» στο hover. */
+body{display:flex;flex-direction:column}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+::placeholder{color:var(--muted);opacity:1}
+.skip{position:absolute;left:8px;top:-60px;z-index:2000;background:var(--panel);padding:8px 12px;border-radius:var(--r-m)}.skip:focus{top:8px}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:12px;padding-inline:max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font:650 19px/1.15 var(--sans);margin:0;letter-spacing:-.01em}
+h1 small{display:block;font:400 12.5px/1.3 var(--sans);color:var(--muted);margin-top:3px}
 a{color:var(--accent);text-decoration:none;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/0% 1px no-repeat;transition:background-size 200ms var(--ease-out)}
 @media (hover:hover) and (pointer:fine){a:hover{background-size:100% 1px}}
-@media (hover:none){a{background-size:100% 1px}}
+input,select,button,summary{font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,tr:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:500 14px/1 var(--sans);cursor:pointer;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:var(--chip);color:var(--ink);transition:transform 160ms var(--ease-out),border-color 150ms ease;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){button:hover{border-color:var(--muted)}}
 
-main{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:12px;flex:1;min-height:0;padding:0 12px 12px}
-#map{height:100%;min-height:320px;border-radius:var(--r-l)}
-aside{overflow:auto;scrollbar-width:thin;border-radius:var(--r-l);background:var(--panel);padding-block:18px 24px;padding-inline:20px;display:flex;flex-direction:column;gap:20px}
-@media (max-width:860px){body{display:block}main{grid-template-columns:1fr;gap:8px;padding:0 8px 8px}#map{height:55vh}aside{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+main{display:grid;grid-template-columns:330px minmax(0,1fr);flex:1;min-height:0}
+aside{overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:16px 18px 28px;display:flex;flex-direction:column;gap:14px}
+#content{overflow:auto;display:flex;flex-direction:column;min-width:0}
+@media (max-width:900px){
+  textarea{font-size:16px}
+  body{display:block}
+  main{grid-template-columns:1fr;height:auto}
+  #content{overflow:visible}
+  /* Στο κινητό τα φίλτρα ανοίγουν σαν φύλλο πάνω από τη λίστα. */
+  aside{display:none;position:fixed;inset:0;z-index:1001;border:0;padding-top:0}
+  body.filters-open aside{display:flex}
+  body.filters-open{overflow:hidden}
+  .sheethead{display:flex;position:sticky;top:0;z-index:2;background:var(--panel);padding:12px 0;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+  .sheethead b{font-size:16px}
+  #ftoggle{display:inline-flex;align-items:center}
+  input[type=text],input[type=number],select{font-size:16px}
+  .flag{white-space:normal}
+  td.title,th.c-title{position:sticky;left:0;z-index:1;background:var(--bg);box-shadow:1px 0 0 var(--line)}
+  th.c-title{z-index:5}
+}
+@media (pointer:coarse){button,input[type=text],input[type=number],select{min-height:44px}label.check{min-height:40px}#drawer .top button{min-width:44px}}
 
-#out{display:flex;flex-direction:column;gap:16px;scroll-margin-top:8px}
-/* Νέο αποτέλεσμα: σύντομη είσοδος (180ms ease-out, 4px) — αλλαγή κατάστασης, όχι διακόσμηση. */
-#out.enter > *{animation:rise 180ms var(--ease-out) both}
-@keyframes rise{from{opacity:0;transform:translateY(4px)}}
-.hint{color:var(--muted);margin:0;max-width:60ch}
-.results{display:flex;flex-direction:column;gap:6px}
-.results button{text-align:left;font:500 14px/1.35 var(--sans);padding:11px 16px;height:auto;border-radius:var(--r-m)}
+.eyebrow{font:600 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:4px}.field[hidden]{display:none}
+.field>span{font-size:12.5px;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+input[type=text],input[type=number],select{width:100%;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=number]{-moz-appearance:textfield}
+label.check{display:flex;gap:8px;align-items:center;font-size:13.5px;cursor:pointer;min-height:26px}
+label.check input{width:16px;height:16px;accent-color:var(--accent)}
+details.box{border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg)}
+details.box>summary{cursor:pointer;list-style:none;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform 200ms var(--ease-out)}
+details.box[open]>summary::after{transform:rotate(-135deg)}
+details.box>.inner{padding:2px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.45;margin:0}
+.regions{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:var(--r-m);padding:6px 8px;background:var(--panel)}
+.regions label.check{justify-content:space-between}
+.regions label.check span:first-of-type{flex:1}
+.regions .cnt{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap}
 
-/* Φόρτωση: λεπτή γραμμή με γραμμική συνεχή κίνηση. */
-.spinner{color:var(--muted);margin:0;display:flex;flex-direction:column;gap:10px}
-.spinner::before{content:"";display:block;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent) 0 0/40% 100% no-repeat,var(--chip);animation:scan 1s linear infinite}
-@keyframes scan{from{background-position:-40% 0,0 0}to{background-position:140% 0,0 0}}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.stats{display:flex;gap:18px;flex-wrap:wrap}
+.picks{margin:12px 16px 4px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel)}
+.picks>summary{cursor:pointer;font-weight:600;font-size:15px;padding:2px 0}
+.picks>.note{max-width:75ch;margin:6px 0 10px}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pick{border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pick .rank{font:600 12px var(--sans);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.pick h3{margin:0;font-size:14px;line-height:1.3}
+.pick .nums{display:flex;gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;font-size:13px}
+.pick .nums b{font-weight:600}
+.pick p{margin:0;font-size:13px;line-height:1.45}
+.pick .check{color:var(--warn);font-size:12.5px}
+@media (hover:hover){.pick:hover{border-color:var(--muted)}}
+.stat{display:flex;flex-direction:column}
+.stat b{font:600 20px/1.1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted)}
 
-.eyebrow,.label{font:600 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
-.kaek-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.kaek{font:800 27px/1.05 var(--sans);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.copy-label{display:inline-block;transition:filter 200ms ease,opacity 200ms ease}
-.copy-label.swap{filter:blur(2px);opacity:.6}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--chip)}
-.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--danger)}
-
-/* Σύνοψη πριν τη λεπτομέρεια: 4 κύρια μεγέθη. */
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.fact{padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0;border-radius:var(--r-m);background:rgb(255 255 255/.5)}
-.fact b{font:700 20px/1.15 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:anywhere}
-.fact span.sub{font-size:12px;color:var(--muted)}
-
-dl{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px 16px;margin:0}
-dt{color:var(--muted);font-size:13.5px}
-dd{margin:0;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
-dd .note{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:2px}
-section{display:flex;flex-direction:column;gap:10px}
-section+section{border-top:1px solid var(--line);padding-top:16px}
-details.more{font-size:13px;color:var(--muted)}
-details.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:500;min-height:32px}
-details.more summary::-webkit-details-marker{display:none}
-details.more summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform 200ms var(--ease-out)}
-details.more[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
-details.more p{margin:6px 0 0;line-height:1.5}
-.alert{padding:12px 14px;border-radius:var(--r-m);background:var(--chip);border-left:3px solid var(--warn);margin:0}
-.alert.bad{border-left-color:var(--danger)}
-.links{display:flex;flex-wrap:wrap;gap:6px 16px}
-.mono{font-family:var(--mono);font-size:13px}
+.tablewrap{padding:0 16px 24px}
+@media (max-width:900px){.tablewrap{overflow-x:auto}th{position:static!important}}
+/* Σε μεσαίες οθόνες κρύβονται δύο βοηθητικές στήλες· φαίνονται στο συρτάρι κάθε ακινήτου. */
+@media (max-width:1800px){.c-ppsm,.c-reno,.c-arv,.c-main{display:none}}
+.gap{color:var(--muted);font-size:12px}
+@media (max-width:1720px){.c-vsMarket{display:none}}
+@media (max-width:1300px){.c-liq{display:none}}
+@media (max-width:1240px){.c-safety,.c-maxOffer,.c-cash{display:none}}
+@media (max-width:640px){.c-cash,.c-main,.c-ppsm,.c-vsMarket,.c-arv,.c-reno,.c-profit,.c-maxOffer,.c-liq,.c-safety{display:none}#tbody td.title{min-width:0;width:35vw;max-width:35vw}#tbody .flag{white-space:normal}#thead th{letter-spacing:0}.thumb{display:none}#tbody .score::before{display:none}td.title small{display:none}.tablewrap{padding:0 8px 24px}th,td{padding:8px 4px;font-size:13px}.howto{margin:0 8px 10px}.picks{margin:10px 8px 4px}}
+.arv-t td{white-space:normal;padding:6px 4px}.arv-t td:last-child{width:96px}.arv-t .note{font-size:11.5px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-th{font:600 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-td.num{font-variant-numeric:tabular-nums;text-align:right}
-td .x{min-height:32px;width:32px;padding:0;color:var(--muted)}
-.row-actions{display:flex;gap:8px;flex-wrap:wrap}
-.saved-ok{color:var(--ok);font-size:13px;align-self:center}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}
+th{font:600 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);position:sticky;top:var(--tb,57px);z-index:4;background:var(--bg);user-select:none}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+th[aria-sort]::after{content:" ↓"}th[aria-sort=ascending]::after{content:" ↑"}
+tbody tr{cursor:pointer}
+@media (hover:hover){tbody tr:hover{background:var(--chip)}}
+td.title{white-space:normal;min-width:260px;max-width:400px}
+.tt{display:flex;gap:12px;align-items:center}.tt>div{min-width:0}
+.thumb{width:52px;height:40px;border-radius:6px;object-fit:cover;background:var(--chip);flex:none}
+td.title b{font-weight:500;display:block;line-height:1.3}
+td.title small{color:var(--muted);font-size:12px}
+.pos{color:var(--ok);font-weight:600}.mid{color:var(--warn);font-weight:600}.neg{color:var(--danger);font-weight:600}
+.flags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.flag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.flag.bad{color:var(--danger);background:var(--danger-t)}.flag.warn{color:var(--warn);background:var(--warn-t)}.flag.good{color:var(--ok);background:var(--ok-t)}
+.liq{display:inline-block;min-width:2.6em;text-align:center;padding:2px 8px;border-radius:999px;background:var(--chip);font-weight:600;font-variant-numeric:tabular-nums}.liq.high{color:var(--ok);background:var(--ok-t)}.liq.mid{color:var(--warn);background:var(--warn-t)}.liq.low{color:var(--danger);background:var(--danger-t)}
+.liqbox{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:8px;padding:10px 12px;margin:12px 0}.liqbox.high{border-left-color:var(--ok)}.liqbox.mid{border-left-color:var(--warn)}.liqbox.low{border-left-color:var(--danger)}.liqbox ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--muted)}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--muted)}
+.score::before{content:"";width:48px;height:5px;border-radius:3px;background:linear-gradient(currentColor,currentColor) 0 0/var(--w,0%) 100% no-repeat,var(--chip)}
+.score.hi{color:var(--ok)}.score.mid{color:var(--warn)}.score.lo{color:var(--danger)}
+th .sortbtn{all:unset;cursor:pointer;display:inline-flex;gap:3px;align-items:center;min-height:24px;border-radius:var(--r-s)}
+th .sortbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+th{cursor:default}
+.howto{margin:0 16px 10px}
+.howto dl{grid-template-columns:minmax(110px,24%) 1fr;font-size:13px}.howto dd{text-align:left}
+.maplegend{background:var(--panel);color:var(--ink);padding:8px 10px;border-radius:var(--r-m);border:1px solid var(--line);font-size:12px;line-height:1.6}
+.maplegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#fclear[hidden]{display:none}
+@media (min-width:901px){body:not(.simple) #ftoggle{display:none}#ftoggle{order:-1}}
+#fclear:not([hidden]){display:inline-flex;align-items:center}
+@media (min-width:901px){.sheethead{display:none}}
+.empty{padding:40px 16px;color:var(--muted)}
+.verdict{border-radius:var(--r-m);padding:10px 12px;font-size:13.5px;margin:0;background:var(--chip)}
+.verdict b{font-weight:650}.verdict.hi{background:var(--ok-t)}.verdict.hi b{color:var(--ok)}.verdict.mid{background:var(--warn-t)}.verdict.mid b{color:var(--warn)}.verdict.lo{background:var(--danger-t)}.verdict.lo b{color:var(--danger)}
+.wi{display:flex;flex-direction:column;gap:8px}.wi-row{display:grid;grid-template-columns:minmax(120px,40%) 1fr 64px 84px;gap:10px;align-items:center;font-size:13px}
+.wi-row>span:first-child{color:var(--muted)}.wi-row>span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.track{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}.track b{display:block;height:100%;border-radius:4px;background:currentColor}
+.legend{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.empty ul{margin:8px 0 12px;padding-left:18px}
+textarea{width:100%;min-height:76px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.45;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Απλή προβολή: κάρτες με τα 4 νούμερα της απόφασης. Τα φίλτρα ανοίγουν με το κουμπί. */
+#simpleview,#listview,#mapview{scroll-margin-top:var(--tb,57px)}
+body.simple:not(.filters-open) main{grid-template-columns:minmax(0,1fr)}
+body.map .picks,body.map .howto,body.simple:not(.filters-open) aside,body.simple .picks,body.simple .howto{display:none}
+@media (min-width:641px){body.simple #stats{display:none}}
+body.simple .toolbar .btnrow{width:100%;justify-content:flex-end}
+#simpleview{width:100%;max-width:1360px;margin:0 auto;padding:26px 24px 40px;font-size:16px}
+#simpleview h2{font:700 28px/1.2 var(--sans);letter-spacing:-.025em;margin:0}
+.sintro{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;margin-bottom:22px}.sintro p{margin:6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:18px}
+.card{display:flex;flex-direction:column;content-visibility:auto;contain-intrinsic-size:auto 510px;padding:8px;border-radius:var(--r-l);background:var(--panel);border:1px solid rgb(255 255 255/.55);cursor:pointer;transition:transform 220ms var(--ease-out),box-shadow 220ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgb(13 30 45/.28)}}
+.cimg{position:relative;flex:none;aspect-ratio:16/11;border-radius:16px;overflow:hidden;background:var(--chip)}.cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cverdict{position:absolute;left:9px;top:9px;display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-weight:600;font-size:13.5px;color:#fff;background:rgb(18 27 35/.82)}
+.cverdict::before{content:"";width:8px;height:8px;border-radius:50%;background:#5fe093}.cverdict.mid::before{background:#f5c451}
+.nophoto::after{content:"Χωρίς φωτογραφία";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--muted)}
+.cbody{display:flex;flex-direction:column;gap:8px;padding:14px 8px 6px;flex:1}
+.cprice{font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.025em}
+.card h3{margin:0;font:600 15.5px/1.35 var(--sans)}.cloc{color:var(--muted);font-size:14px}
+.card .flag{font-size:13px;padding:3px 10px}
+.cnums{display:grid;grid-template-columns:1.2fr 1.2fr .9fr;gap:6px;margin-top:auto;padding-top:4px}
+.cnums div{background:rgb(255 255 255/.5);border-radius:12px;padding:8px 9px;font-size:13px;color:var(--muted);min-width:0}
+.cnums b{display:block;font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--ink)}.cnums b.pos{color:var(--ok)}.cnums b.mid{color:var(--warn)}.cnums b.dim{color:var(--muted)}
+.cact{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:4px}.cact button{min-height:42px;padding:0 8px}
+#quiz{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel);color:var(--ink)}
+#quiz::backdrop{background:rgb(0 0 0/.6)}
+#qform{display:flex;flex-direction:column;gap:14px}#qform .row2{gap:12px}#qform .field{justify-content:space-between}
+.qhead{display:flex;justify-content:space-between;align-items:center}.qhead h2{font:600 18px/1.25 var(--sans);margin:0}
+#quiz fieldset{border:0;padding:0;margin:0}#quiz legend{font-size:12.5px;color:var(--muted);padding:0 0 4px}
+@media (max-width:520px){#qform .row2{grid-template-columns:1fr}}
+.mylist{border:1px solid var(--line);border-radius:var(--r-m);padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.whatif{width:100%;border-collapse:collapse;font-size:13px}
+.whatif th,.whatif td{padding:6px 4px;border-bottom:1px solid var(--line);white-space:normal;position:static;cursor:default}
+.whatif th{background:none;top:auto}
+.whatif td:first-child{color:var(--muted)}
+.whatif tr.base td{font-weight:600;color:var(--ink)}
+.dim{color:var(--muted)!important;font-weight:400!important}
+.facts.shaky b{color:var(--muted)}
+.stale{color:var(--warn)}
+.more-row td{text-align:center;cursor:default}
 
-button.danger{background:var(--danger);color:#fff}
-
-footer{font-size:12px;line-height:1.5;color:var(--muted)}
+#map{height:calc(100dvh - var(--tb,57px) - 108px);min-height:420px;margin:0 16px 16px;border:1px solid var(--line);border-radius:var(--r-m)}
 .leaflet-container{font:inherit;background:var(--chip)}
-.leaflet-container a:where(:not(.leaflet-control-layers-toggle)){background:none}
-.leaflet-control-layers-toggle{background-size:26px 26px;background-position:50% 50%}
-.leaflet-bar{overflow:hidden}
-.leaflet-bar a,.leaflet-control-layers{background-color:var(--panel);color:var(--ink);border-color:var(--line)}
-.leaflet-bar a:hover{background-color:var(--chip)}
-.leaflet-bar,.leaflet-control-layers{border:1px solid var(--line)!important;box-shadow:none!important;border-radius:var(--r-s)!important}
-.leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 85%,transparent)!important;color:var(--muted)}
 
-@media (max-width:560px){
-  form{min-width:0;flex-basis:100%;flex-wrap:wrap}
-  form input[type=text]{flex-basis:100%}
-  form button{flex:1}
-  dl{grid-template-columns:1fr;gap:2px}
-  dt{font-size:12.5px;margin-top:10px}
-  .kaek{font-size:24px}
+/* Συρτάρι λεπτομέρειας */
+#drawer{position:fixed;inset:0 0 0 auto;width:min(520px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-12px 0 32px rgb(0 0 0/.12);transform:translateX(100%);transition:transform 260ms var(--ease-out);z-index:1000;overflow:auto;padding:18px 20px 32px;display:flex;flex-direction:column;gap:16px}
+#drawer.open{transform:none}
+#drawer .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#drawer h2{font:600 18px/1.25 var(--sans);margin:0}
+#drawer img{width:100%;border-radius:var(--r-m);aspect-ratio:3/2;object-fit:cover;background:var(--chip)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
+.fact{padding:10px 12px;display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{font:600 17px/1.15 var(--sans);font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:minmax(140px,48%) 1fr;gap:6px 14px;margin:0;font-size:13.5px}
+dt{color:var(--muted)}dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+dd.total{font-weight:600;border-top:1px solid var(--line);padding-top:6px}dt.total{border-top:1px solid var(--line);padding-top:6px;color:var(--ink);font-weight:600}
+.dsum,.ovr{display:flex;flex-direction:column;gap:12px}
+.ovr{border:1px solid var(--line);border-radius:var(--r-m);padding:12px;background:var(--bg)}
+.desc{font-size:13.5px;line-height:1.55;white-space:pre-line;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.alert{padding:10px 12px;border-radius:var(--r-m);background:var(--chip);border-left:3px solid var(--warn);margin:0;font-size:13px}
+#scrim{position:fixed;inset:0;background:rgb(0 0 0/.25);opacity:0;pointer-events:none;transition:opacity 200ms ease;z-index:999}
+#scrim.open{opacity:1;pointer-events:auto}
+footer{font-size:12px;color:var(--muted);line-height:1.5}
+@media (prefers-reduced-motion:reduce){#drawer{transition:none}button:active{transform:none}}
+
+/* Πλαίσιο: σκούρο φόντο, στρογγυλεμένα πάνελ, διαβάθμιση πίσω από το περιεχόμενο */
+body{background:linear-gradient(120deg,#155469,#1b2c3e 38%,#22405a)fixed}
+header{background:none;border:0}h1{font-weight:700}
+main{gap:12px;padding:0 12px 12px}
+aside{border:1px solid rgb(255 255 255/.14);border-radius:var(--r-l);background:linear-gradient(165deg,#154b62,#1d3347 45%,#1a2b3c)}
+*{scrollbar-width:thin;scrollbar-color:rgb(140 165 185/.6) transparent}
+#content{border-radius:var(--r-l);background:linear-gradient(135deg,#62b4cf,#8aa9d2 42%,#7fa4bf 70%,#66b5bb)}
+.toolbar{background:#203347;border-bottom:0}
+input[type=text],input[type=number],select,textarea{border-radius:12px}
+details.box{background:rgb(0 0 0/.12)}.howto,.picks{background:var(--panel)!important;border-radius:var(--r-m)!important}
+.pick{border-radius:var(--r-m)!important}
+button{font-weight:600;background:var(--chip)}
+.card button:not(.primary),#simpleview .sintro button,#drawer button,#quiz button:not(.primary){background:var(--bg)}
+button.primary{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:#101820;color:#fff;border-color:#101820}
+.seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:#c8d7e3}.seg button{background:none;color:#0d161e;min-height:36px;padding:0 16px}.seg button[aria-pressed=true]{background:#101820;color:#fff}
+#listview{padding-top:8px}#listview table{background:var(--panel);border-radius:var(--r-m);border-collapse:separate;border-spacing:0}
+#listview th{background:var(--panel)}#listview th:first-child{border-top-left-radius:var(--r-m)}#listview th:last-child{border-top-right-radius:var(--r-m)}
+#listview th:first-child,#listview td:first-child{padding-left:14px}#listview th:last-child,#listview td:last-child{padding-right:14px}
+#drawer{border-radius:var(--r-l) 0 0 var(--r-l);border:0}#quiz{border-radius:var(--r-l);border:0}
+#map{border-radius:var(--r-m);margin-top:12px;border:0}
+@media (max-width:900px){main{padding:0 8px 8px}aside{border-radius:0;border:0}td.title,th.c-title{background:var(--panel)!important}#drawer{border-radius:0}#simpleview{padding:20px 12px 28px}#simpleview h2{font-size:24px}.toolbar{border-radius:var(--r-l) var(--r-l) 0 0}}
+@media (max-width:640px){#listview{padding:8px 0 24px}#listview th:first-child,#listview td:first-child{padding-left:10px}#listview th:last-child,#listview td:last-child{padding-right:10px}}
+@media (max-width:640px){
+  header{padding-block:10px}
+  .toolbar{padding:8px 10px;gap:8px;flex-wrap:wrap}.toolbar .btnrow{display:contents!important}
+  .seg{order:1}.seg button,#qopen{font-size:13px;padding:0 9px}#qopen{order:2;margin-left:auto;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .stats{order:3;flex:1 1 60%;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:16px}.stat{flex:none}.stat b{font-size:17px}
+  #ftoggle{order:4}#fclear{order:5}#fclear{display:none!important}
+  .picks,.howto{margin:8px 0 0!important}.picks>summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
-@media (prefers-reduced-motion:reduce){
-  #out.enter > *{animation:fade 150ms ease both}
-  @keyframes fade{from{opacity:0}}
-  button:active{transform:none}
-  .spinner::before{animation-duration:2.5s}
-}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 
 /* Υγρό γυαλί: κάθε επιφάνεια κρατά την απόχρωσή της, ημιδιάφανη, με φωτεινή άκρη πάνω και λάμψη. Θόλωμα (blur) μόνο όπου
    περνά κάτι από πίσω (μπάρα, συρτάρι, ετικέτες σε φωτογραφία, χειριστήρια χάρτη)· αλλού κοστίζει χωρίς να φαίνεται. */
-:root{--rim:inset 0 1px 0 rgb(255 255 255/.34),inset 0 0 0 1px rgb(255 255 255/.12);--sheen:linear-gradient(165deg,rgb(255 255 255/.14),rgb(255 255 255/.02) 40%,rgb(255 255 255/.07));--drop:0 10px 30px rgb(8 20 32/.22)}
-aside,.leaflet-control{--rim:inset 0 1.5px 0 rgb(255 255 255/.95),inset 0 0 0 1px rgb(255 255 255/.5),inset 0 -14px 22px -18px rgb(255 255 255/.9);--sheen:linear-gradient(165deg,rgb(255 255 255/.55),rgb(255 255 255/.1) 42%,rgb(255 255 255/.3))}
+:root{--rim:inset 0 1px 0 rgb(255 255 255/.34),inset 0 0 0 1px rgb(255 255 255/.12);--sheen:linear-gradient(165deg,rgb(255 255 255/.07),rgb(255 255 255/0) 40%,rgb(255 255 255/.04));--drop:0 10px 30px rgb(8 20 32/.22)}
+.toolbar,.card,#listview table,#drawer,#quiz,.picks,.howto,#simpleview,#listview .empty,.maplegend{--rim:inset 0 1.5px 0 rgb(255 255 255/.95),inset 0 0 0 1px rgb(255 255 255/.5),inset 0 -14px 22px -18px rgb(255 255 255/.9);--sheen:linear-gradient(165deg,rgb(255 255 255/.55),rgb(255 255 255/.1) 42%,rgb(255 255 255/.3))}
 button{background:var(--sheen),color-mix(in srgb,var(--chip) 78%,transparent);box-shadow:var(--rim)}
 button.primary{background:linear-gradient(180deg,rgb(255 255 255/.22),rgb(255 255 255/0) 55%),color-mix(in srgb,var(--ink) 90%,transparent);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 4px 14px rgb(8 20 32/.2)}
 @media (hover:hover) and (pointer:fine){button:hover{filter:brightness(1.07);box-shadow:var(--rim),0 6px 18px rgb(8 20 32/.22)}}
-aside{background:var(--sheen),rgb(219 230 239/.9);box-shadow:var(--rim),var(--drop)}
-input[type=text]{background:rgb(14 28 42/.5);box-shadow:inset 0 1px 0 rgb(255 255 255/.12)}
+#content{background:radial-gradient(48% 46% at 10% 12%,rgb(150 226 244/.75),transparent 70%),radial-gradient(44% 50% at 88% 18%,rgb(171 186 240/.8),transparent 70%),radial-gradient(52% 48% at 74% 92%,rgb(116 214 208/.7),transparent 70%),radial-gradient(46% 44% at 22% 88%,rgb(128 162 222/.75),transparent 70%),linear-gradient(135deg,#62b4cf,#8aa9d2 42%,#7fa4bf 70%,#66b5bb)}
+aside{background:var(--sheen),linear-gradient(165deg,rgb(21 75 98/.82),rgb(29 51 71/.8) 45%,rgb(26 43 60/.84));border:0;box-shadow:var(--rim),var(--drop)}
+.toolbar{background:var(--sheen),rgb(24 40 58/.88);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);box-shadow:inset 0 1px 0 rgb(255 255 255/.28),0 6px 18px rgb(8 20 32/.16)}
+.seg{background:var(--sheen),rgb(206 221 233/.9);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgb(255 255 255/.4)}.seg button{box-shadow:none}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,rgb(255 255 255/.24),rgb(255 255 255/0) 55%),rgb(16 24 32/.92);box-shadow:inset 0 1px 0 rgb(255 255 255/.45),0 3px 10px rgb(8 20 32/.28)}
+.card{background:var(--sheen),rgb(219 230 239/.6);border-color:transparent;box-shadow:var(--rim),0 8px 24px rgb(13 30 45/.16)}
+@media (hover:hover) and (pointer:fine){.card:hover{box-shadow:var(--rim),0 18px 36px rgb(13 30 45/.3)}}
+.cnums div{background:rgb(255 255 255/.4);box-shadow:inset 0 1px 0 rgb(255 255 255/.9),inset 0 0 0 1px rgb(255 255 255/.35)}
+.card button:not(.primary),#simpleview .sintro button,#drawer button,#quiz button:not(.primary){background:linear-gradient(180deg,rgb(255 255 255/.75),rgb(255 255 255/.35)),color-mix(in srgb,var(--bg) 55%,transparent)}
+.cverdict{background:linear-gradient(180deg,rgb(255 255 255/.2),rgb(255 255 255/0) 60%),rgb(16 26 36/.74);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 0 rgb(255 255 255/.45),inset 0 0 0 1px rgb(255 255 255/.14)}
+.flag,.liq,.verdict{box-shadow:inset 0 1px 0 rgb(255 255 255/.6),inset 0 0 0 1px color-mix(in srgb,currentColor 24%,transparent)}
+.verdict.hi{box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 0 0 1px color-mix(in srgb,var(--ok) 30%,transparent)}.verdict.mid{box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 0 0 1px color-mix(in srgb,var(--warn) 30%,transparent)}.verdict.lo{box-shadow:inset 0 1px 0 rgb(255 255 255/.7),inset 0 0 0 1px color-mix(in srgb,var(--danger) 30%,transparent)}
+.picks,.howto{background:var(--sheen),rgb(219 230 239/.66)!important;border-color:transparent;box-shadow:var(--rim)}
+.pick{background:rgb(255 255 255/.45);box-shadow:inset 0 1px 0 rgb(255 255 255/.9)}
+#listview table{background:var(--sheen),rgb(219 230 239/.72);box-shadow:var(--rim),var(--drop)}
+#listview th{background:rgb(219 230 239/.88);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
+#drawer{background:var(--sheen),rgb(219 230 239/.88);-webkit-backdrop-filter:blur(34px) saturate(1.7);backdrop-filter:blur(34px) saturate(1.7);box-shadow:var(--rim)}#drawer.open{box-shadow:var(--rim),-20px 0 50px rgb(8 20 32/.35)}
+#quiz{background:var(--sheen),rgb(219 230 239/.9);-webkit-backdrop-filter:blur(34px) saturate(1.7);backdrop-filter:blur(34px) saturate(1.7);box-shadow:var(--rim),0 30px 70px rgb(8 20 32/.45)}#quiz::backdrop{background:rgb(10 24 38/.5);-webkit-backdrop-filter:blur(8px) saturate(1.7);backdrop-filter:blur(8px) saturate(1.7)}
 .leaflet-control-attribution{background:rgb(240 245 250/.92)!important;color:#3d4d59}.leaflet-control-attribution a{color:#0b4f73!important}
-.fact{background:rgb(255 255 255/.45);box-shadow:inset 0 1px 0 rgb(255 255 255/.95),inset 0 0 0 1px rgb(255 255 255/.4)}
-aside button:not(.primary,.danger){background:linear-gradient(180deg,rgb(255 255 255/.8),rgb(255 255 255/.4)),color-mix(in srgb,var(--bg) 55%,transparent)}
-.pill{box-shadow:inset 0 1px 0 rgb(255 255 255/.6),inset 0 0 0 1px color-mix(in srgb,currentColor 24%,transparent)}
-.alert{box-shadow:inset 0 1px 0 rgb(255 255 255/.7)}
-.leaflet-bar,.leaflet-control-layers{-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);background-color:rgb(219 230 239/.72)!important;box-shadow:var(--rim),0 6px 18px rgb(8 20 32/.3)!important;border:0!important}.leaflet-bar a{background-color:transparent;border-color:rgb(255 255 255/.5)}
-/* Καθαρό γυαλί όπως στο iPhone: ο χάρτης πιάνει όλο τον χώρο και το φύλλο αιωρείται από πάνω του. */
-aside,.leaflet-control{--rim:inset 1.5px 1.5px 1px -.5px rgb(255 255 255/.95),inset -1.5px -1.5px 1px -.5px rgb(255 255 255/.7),inset 0 0 0 .5px rgb(255 255 255/.45),inset 0 0 18px rgb(255 255 255/.3);--sheen:linear-gradient(150deg,rgb(255 255 255/.5),rgb(255 255 255/.06) 34%,rgb(255 255 255/.02) 62%,rgb(255 255 255/.3));--muted:#2e3d49;--ok:#07502b;--warn:#5c3700;--danger:#8d1a10;--accent:#083f5d}
+.maplegend{background:var(--sheen),rgb(219 230 239/.84);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);border:0;box-shadow:var(--rim),var(--drop)}
+aside input[type=text],aside input[type=number],aside select{background-color:rgb(14 28 42/.5)}aside option{background:#18293a}
+#drawer input,#drawer select,#drawer textarea,#quiz input,#quiz select{background-color:rgb(255 255 255/.62)}
+@media (max-width:900px){aside{background:linear-gradient(165deg,#154b62,#1d3347 45%,#1a2b3c)}#listview table,#listview th{background:#dfe9f1}}
+/* Καθαρό γυαλί όπως στο iPhone: λιγότερο χρώμα, φως στις άκρες (πάνω αριστερά και κάτω δεξιά), πάνελ που αιωρούνται. */
+.toolbar,.card,#listview table,#drawer,#quiz,.picks,.howto,#simpleview,#listview .empty,.maplegend{--rim:inset 1.5px 1.5px 1px -.5px rgb(255 255 255/.95),inset -1.5px -1.5px 1px -.5px rgb(255 255 255/.7),inset 0 0 0 .5px rgb(255 255 255/.45),inset 0 0 18px rgb(255 255 255/.3);--sheen:linear-gradient(150deg,rgb(255 255 255/.5),rgb(255 255 255/.06) 34%,rgb(255 255 255/.02) 62%,rgb(255 255 255/.3));--muted:#2e3d49;--ok:#07502b;--warn:#5c3700;--danger:#8d1a10;--accent:#083f5d}
 button{background:linear-gradient(180deg,rgb(255 255 255/.16),rgb(255 255 255/.06));box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.6),inset -1px -1px 1px -.5px rgb(255 255 255/.35),0 3px 10px rgb(8 20 32/.16)}
 button.primary{background:linear-gradient(180deg,rgb(255 255 255/.26),rgb(255 255 255/.02) 48%,rgb(255 255 255/.1)),rgb(10 22 34/.74);color:#fff;box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.75),inset -1px -1px 1px -.5px rgb(255 255 255/.4),0 6px 16px rgb(8 20 32/.26)}
-input[type=text]{background:rgb(255 255 255/.1);box-shadow:inset 0 1px 3px rgb(8 20 32/.3),inset 0 -1px 1px rgb(255 255 255/.25);border-color:transparent}
-aside{border-radius:30px;background:var(--sheen),rgb(226 238 247/.68);-webkit-backdrop-filter:blur(26px) saturate(1.9) brightness(1.08);backdrop-filter:blur(26px) saturate(1.9) brightness(1.08);box-shadow:var(--rim),0 20px 50px rgb(8 20 32/.4)}
-aside button:not(.primary,.danger){background:linear-gradient(180deg,rgb(255 255 255/.82),rgb(255 255 255/.4) 55%,rgb(255 255 255/.62));box-shadow:inset 1.5px 1.5px 1px -.5px #fff,inset -1.5px -1.5px 1px -.5px rgb(255 255 255/.85),0 4px 12px rgb(8 20 32/.14)}
-.fact{background:rgb(255 255 255/.36);box-shadow:inset 1px 1px 1px -.5px #fff,inset -1px -1px 1px -.5px rgb(255 255 255/.7)}
-section+section{border-color:rgb(255 255 255/.6)}
-.leaflet-bar,.leaflet-control-layers{border-radius:14px!important;background-color:rgb(226 238 248/.55)!important}
-@media (max-width:860px){aside{background:var(--sheen),rgb(226 238 247/.86)}}
-@media (min-width:861px){main{position:relative;grid-template-columns:1fr}aside{position:absolute;right:24px;top:12px;bottom:24px;width:430px;z-index:1001}.leaflet-right{right:454px}}
-@media (prefers-reduced-transparency:reduce){*,*::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}aside{background:#dbe6ef}.leaflet-bar,.leaflet-control-layers{background-color:#dbe6ef!important}}
+#content{background:radial-gradient(42% 40% at 8% 10%,#9cecff,transparent 72%),radial-gradient(40% 46% at 92% 14%,#b3b6ff,transparent 72%),radial-gradient(50% 46% at 78% 94%,#6fe3d6,transparent 72%),radial-gradient(44% 42% at 18% 92%,#7ea4f2,transparent 72%),radial-gradient(34% 34% at 50% 48%,#a8d4f5,transparent 75%),linear-gradient(135deg,#5bb6d6,#86a8dc 45%,#63bcc4)}
+aside{background:linear-gradient(150deg,rgb(255 255 255/.12),rgb(255 255 255/.02) 40%,rgb(255 255 255/.07)),rgb(14 44 64/.46);box-shadow:inset 1.5px 1.5px 1px -.5px rgb(255 255 255/.55),inset -1.5px -1.5px 1px -.5px rgb(255 255 255/.25),var(--drop)}
+.toolbar{top:10px;margin:10px 12px 0;border-radius:30px;padding:8px 10px 8px 20px;color:var(--ink);background:var(--sheen),rgb(226 238 247/.5);-webkit-backdrop-filter:blur(18px) saturate(1.9) brightness(1.06);backdrop-filter:blur(18px) saturate(1.9) brightness(1.06);box-shadow:var(--rim),0 12px 32px rgb(8 30 52/.24)}body.simple .toolbar{padding-left:10px;width:fit-content;margin-left:auto}
+.seg{padding:3px;background:rgb(255 255 255/.28);box-shadow:inset 0 1px 3px rgb(8 30 52/.16),inset 0 -1px 1px rgb(255 255 255/.7)}.seg button{background:none;box-shadow:none}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,rgb(255 255 255/.3),rgb(255 255 255/.02) 48%,rgb(255 255 255/.12)),rgb(10 22 34/.78);box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.8),inset -1px -1px 1px -.5px rgb(255 255 255/.45),0 4px 12px rgb(8 20 32/.3)}
+.toolbar #ftoggle[aria-expanded=true]{background:rgb(10 22 34/.78);color:#fff}
+#qopen{border-color:transparent;background:linear-gradient(180deg,rgb(255 255 255/.85),rgb(255 255 255/.45) 55%,rgb(255 255 255/.65));color:#0d161e;box-shadow:inset 1.5px 1.5px 1px -.5px #fff,inset -1.5px -1.5px 1px -.5px rgb(255 255 255/.85),0 4px 12px rgb(8 20 32/.14)}
+.card{background:var(--sheen),rgb(226 238 248/.36);box-shadow:var(--rim),0 10px 28px rgb(8 30 52/.2)}
+.cnums div{background:rgb(255 255 255/.36);box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.95),inset -1px -1px 1px -.5px rgb(255 255 255/.6)}
+.card button:not(.primary),#simpleview .sintro button,#drawer button:not(.primary),#quiz button:not(.primary),.toolbar #ftoggle:not([aria-expanded=true]),.toolbar #fclear{background:linear-gradient(180deg,rgb(255 255 255/.82),rgb(255 255 255/.4) 55%,rgb(255 255 255/.62));box-shadow:inset 1.5px 1.5px 1px -.5px #fff,inset -1.5px -1.5px 1px -.5px rgb(255 255 255/.85),0 4px 12px rgb(8 20 32/.14)}
+.cverdict{background:linear-gradient(160deg,rgb(255 255 255/.3),rgb(255 255 255/.02) 45%,rgb(255 255 255/.12)),rgb(14 24 34/.6);-webkit-backdrop-filter:blur(10px) saturate(1.9);backdrop-filter:blur(10px) saturate(1.9);box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.85),inset -1px -1px 1px -.5px rgb(255 255 255/.45),0 4px 12px rgb(8 20 32/.25)}
+.picks,.howto{background:var(--sheen),rgb(226 238 248/.42)!important}.pick{background:rgb(255 255 255/.4)}
+#listview table{background:var(--sheen),rgb(226 238 248/.5)}#listview th{background:rgb(222 235 245/.66);-webkit-backdrop-filter:blur(16px) saturate(1.9);backdrop-filter:blur(16px) saturate(1.9)}
+tbody tr:hover{background:rgb(255 255 255/.3)!important}
+#scrim{background:rgb(8 24 40/.2)}
+#drawer{inset:10px 10px 10px auto;width:min(520px,calc(100% - 20px));border-radius:30px;transform:translateX(calc(100% + 24px));background:var(--sheen),rgb(226 238 247/.74);-webkit-backdrop-filter:blur(30px) saturate(1.9);backdrop-filter:blur(30px) saturate(1.9)}#drawer.open{box-shadow:var(--rim),0 24px 60px rgb(8 20 32/.4)}
+#quiz{border-radius:30px;background:var(--sheen),rgb(224 236 246/.7);-webkit-backdrop-filter:blur(30px) saturate(1.9);backdrop-filter:blur(30px) saturate(1.9)}#quiz::backdrop{background:rgb(8 24 40/.28);-webkit-backdrop-filter:blur(6px) saturate(1.9);backdrop-filter:blur(6px) saturate(1.9)}
+.facts,.liqbox,.mylist,.ovr,details.box{border-color:rgb(255 255 255/.55)}.mylist,.ovr{background:rgb(255 255 255/.3)}
+.maplegend{background:var(--sheen),rgb(226 238 248/.6);-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9)}
+.leaflet-bar{border:0!important;border-radius:14px!important;overflow:hidden;background:rgb(226 238 248/.6);-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9);box-shadow:inset 1px 1px 1px -.5px #fff,0 6px 18px rgb(8 20 32/.25)!important}.leaflet-bar a{background:none!important;color:#0d161e;border-color:rgb(255 255 255/.6)!important}
+@media (max-width:900px){aside{background:linear-gradient(160deg,rgb(255 255 255/.1),rgb(255 255 255/0) 40%),rgb(14 38 55/.88);-webkit-backdrop-filter:blur(30px) saturate(1.9);backdrop-filter:blur(30px) saturate(1.9)}.sheethead{background:rgb(18 46 66/.9)}#listview table{background:rgb(226 238 248/.9)}.toolbar,body.simple .toolbar{border-radius:26px;margin:8px 6px 0;top:8px;padding:6px 7px;width:auto}#drawer{inset:6px 6px 6px auto;width:calc(100% - 12px);border-radius:26px}}
+@media (prefers-reduced-transparency:reduce){*,*::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.card,.picks,.howto,#listview table,#listview th,#drawer,#quiz,.maplegend,.toolbar{background:#dbe6ef!important}.cverdict{background:#121b23}}
 </style>
 </head>
-<body>
+<body class="simple">
+<a class="skip" href="#content">Μετάβαση στα αποτελέσματα</a>
 <header>
-  <h1>Ευρετήριο Οικοπέδων<small>ΚΑΕΚ &amp; στοιχεία από τον δημόσιο χάρτη του Κτηματολογίου</small></h1>
-  <form id="f">
-    <input type="text" id="q" autocomplete="off" placeholder="Διεύθυνση ή συντεταγμένες (π.χ. 37.9807, 23.7326)" value="">
-    <button class="primary" type="submit">Αναζήτηση</button>
-    <button type="button" id="loc" title="Βρες το οικόπεδο όπου στέκεσαι">Από τη θέση μου</button>
-  </form>
-  <a href="flip.html">Ευκαιρίες flip →</a>
+  <h1>Ευκαιρίες Flip<small id="sub">Φόρτωση αγγελιών…</small></h1>
 </header>
 <main>
-  <div id="map"></div>
-  <aside>
-    <div id="out">
-      <p class="hint">Γράψε διεύθυνση ή συντεταγμένες (από Google Maps) και θα σου βγάλει το ΚΑΕΚ, ή <b>πάτησε απευθείας πάνω σε ένα οικόπεδο στον χάρτη</b>. Το κλικ στον χάρτη είναι το πιο ακριβές: οι διευθύνσεις συχνά πέφτουν πάνω στον δρόμο.</p>
+  <aside id="filters" aria-label="Φίλτρα και ρυθμίσεις">
+    <div class="sheethead"><b>Φίλτρα</b><button type="button" class="primary" id="fdone">Εμφάνιση αποτελεσμάτων</button></div>
+    <div class="eyebrow">Φίλτρα</div>
+    <label class="field"><span>Νομός</span>
+      <select autocomplete="off" id="f-nomos"><option value="">Όλη η Ελλάδα</option><option value="attica">Αττική</option><option value="thess">Θεσσαλονίκη</option><option value="other">Υπόλοιπη Ελλάδα</option></select>
+    </label>
+    <label class="field"><span>Αναζήτηση (τίτλος, περιοχή, διεύθυνση, κωδικός)</span><input type="text" autocomplete="off" id="f-q" placeholder="π.χ. Περιστέρι"></label>
+    <div class="field"><span>Περιοχές</span>
+      <input type="text" autocomplete="off" id="f-rq" placeholder="Φίλτρο περιοχών…">
+      <div class="regions" id="f-regions"></div>
+      <div class="btnrow"><button type="button" id="reg-all">Όλες</button><button type="button" id="reg-none">Καμία</button></div>
     </div>
-    <section id="saved-sec">
-      <div class="eyebrow">Τα οικόπεδά μου</div>
-      <div id="saved"></div>
-      <div class="row-actions">
-        <button type="button" id="csv">Εξαγωγή CSV</button>
-        <button type="button" id="clear">Διαγραφή λίστας</button>
+    <div class="row2">
+      <label class="field"><span>Τιμή από (€)</span><input type="number" autocomplete="off" id="f-pmin" min="0" step="5000"></label>
+      <label class="field"><span>έως (€)</span><input type="number" autocomplete="off" id="f-pmax" min="0" step="5000"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>m² από</span><input type="number" autocomplete="off" id="f-smin" min="0" step="5"></label>
+      <label class="field"><span>έως</span><input type="number" autocomplete="off" id="f-smax" min="0" step="5"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span>Ελάχ. ROI (%)</span><input type="number" autocomplete="off" id="f-roi" step="1"></label>
+      <label class="field"><span>Ελάχ. κέρδος (€)</span><input type="number" autocomplete="off" id="f-profit" step="1000"></label>
+      <label class="field"><span>Ελάχ. ρευστότητα (0–100)</span><input type="number" autocomplete="off" id="f-liq" step="5" min="0" max="100" placeholder="π.χ. 60"></label>
+      <label class="field"><span>Ελάχ. βαθμός ευκαιρίας (0–100)</span><input type="number" autocomplete="off" id="f-score" step="5" min="0" max="100"></label>
+      <label class="field"><span>Κεφάλαιο έως (€)</span><input type="number" autocomplete="off" id="f-cash" step="5000" min="0"></label>
+    </div>
+    <label class="field"><span>Τύπος</span>
+      <select autocomplete="off" id="f-type"><option value="">Όλοι</option><option value="apt">Διαμερίσματα</option><option value="house">Μονοκατοικίες / μεζονέτες</option><option value="building">Κτίρια / συγκροτήματα</option><option value="parking">Αποθήκες / θέσεις στάθμευσης</option></select>
+    </label>
+    <div>
+      <div class="field"><span>Να εμφανίζονται</span>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showground" checked> Ισόγεια</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showbasement"> Υπόγεια / ημιυπόγεια</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showparking"> Αποθήκες / θέσεις στάθμευσης</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showpor"> Ακίνητα με τιμή κατόπιν αιτήματος</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showoffer" checked> Σε διαδικασία προσφοράς</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-showrejected" checked> Όσα απέρριψα</label>
       </div>
-    </section>
-    <footer>Πηγή: Ελληνικό Κτηματολόγιο (maps.ktimatologio.gr) · Όροι δόμησης & ζώνες αξιών: Ενιαίος Ψηφιακός Χάρτης ΤΕΕ (sdigmap.tee.gov.gr) · Διευθύνσεις &amp; χάρτης: Esri · © OpenStreetMap contributors. Τα στοιχεία είναι ενδεικτικά και δεν υποκαθιστούν επίσημο απόσπασμα. Ιδιοκτήτες δεν δημοσιεύονται.</footer>
+      <div class="field"><span>Είδος δουλειάς</span>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-joblight" checked> Ελαφριά ανακαίνιση</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-jobmedium" checked> Μέτρια ανακαίνιση</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-jobheavy" checked> Πλήρης ανακαίνιση</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-jobunfinished" checked> Ημιτελή / σκελετοί</label>
+      </div>
+      <div class="field"><span>Μόνο</span>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-new"> Νέες αγγελίες</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-drop"> Με μείωση τιμής</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-fav"> Στη λίστα μου</label>
+        <label class="check"><input type="checkbox" autocomplete="off" id="f-mine"> Με δικές μου τιμές</label>
+      </div>
+    </div>
+    <button type="button" id="f-reset">Καθαρισμός φίλτρων</button>
+
+    <details class="box" id="assump">
+      <summary>Ρυθμίσεις</summary>
+      <div class="inner" id="assump-inner"></div>
+    </details>
+    <details class="box" id="advbox">
+      <summary>Περισσότερες ρυθμίσεις</summary>
+      <div class="inner">
+    <p class="note">Οι προεπιλογές είναι ήδη συμπληρωμένες. Άλλαξέ τες μόνο αν ξέρεις κάτι καλύτερο για την περίπτωσή σου.</p>
+    <div id="assump-adv" style="display:contents"></div>
+    <details class="box" id="arvbox">
+      <summary>Τιμή πώλησης ανά περιοχή</summary>
+      <div class="inner">
+        <p class="note">€/m² για <b>ανακαινισμένο</b> ακίνητο. Σειρά προτεραιότητας: η δική σου τιμή για τον δήμο → για την περιοχή → μέση τιμή spiti24 του δήμου (όλη η Ελλάδα) + προσαύξηση → τιμή Indomio του δήμου (Αττική) + προσαύξηση → δείκτης Spitogatos της περιοχής (Θεσσαλονίκη) + προσαύξηση → αυτόματη εκτίμηση από τον διάμεσο €/m² των αγγελιών Intrum της περιοχής + προσαύξηση. Βάλε δικές σου τιμές όπου ξέρεις την αγορά: είναι το πιο κρίσιμο νούμερο.</p>
+        <input type="text" id="arv-q" placeholder="Φίλτρο περιοχών…">
+        <div id="arv-table"></div>
+      </div>
+    </details>
+    <div class="btnrow">
+      <button type="button" id="cfg-export">Αποθήκευση ρυθμίσεων</button>
+      <label class="btnrow"><button type="button" id="cfg-import-btn">Φόρτωση ρυθμίσεων</button><input type="file" id="cfg-import" accept="application/json" hidden></label>
+    </div>
+      </div>
+    </details>
+    <div class="btnrow"><button type="button" id="export">Εξαγωγή CSV</button></div>
+    <div class="legend" aria-label="Υπόμνημα χρωμάτων">
+      <span><i style="background:var(--ok)"></i>Καλή ευκαιρία · βαθμός 60+ · ROI πάνω από τον στόχο</span>
+      <span><i style="background:var(--warn)"></i>Θέλει έλεγχο · βαθμός 35–59 · ROI θετικό</span>
+      <span><i style="background:var(--danger)"></i>Δεν βγαίνει · βαθμός κάτω από 35 · ζημιά</span>
+      <span><i style="background:var(--muted)"></i>Γκρι: αβέβαια νούμερα</span>
+    </div>
+    <footer>Πηγή αγγελιών: Intrum Marketplace (δημόσιες σελίδες). Η λίστα ανανεώνεται όταν ξεκινήσεις την ενημέρωση από το GitHub (Actions → «Ανανέωση αγγελιών Intrum»). Οι υπολογισμοί είναι ενδεικτικοί, βασίζονται σε ζητούμενες τιμές και στις δικές σου ρυθμίσεις κόστους. Πριν από προσφορά: αυτοψία, έλεγχος τίτλων, αυθαιρέτων και βαρών. Οι φωτογραφίες του Intrum μπορεί να είναι επεξεργασμένες.</footer>
   </aside>
+
+  <div id="content">
+    <div class="toolbar">
+      <div class="stats" id="stats"></div>
+      <div class="btnrow">
+        <div class="seg" role="group" aria-label="Προβολή">
+          <button type="button" id="v-simple" aria-pressed="true">Απλή</button>
+          <button type="button" id="v-list" aria-pressed="false">Πίνακας</button>
+          <button type="button" id="v-map" aria-pressed="false">Χάρτης</button>
+        </div>
+        <button type="button" class="primary" id="qopen"></button>
+        <button type="button" id="ftoggle" aria-controls="filters" aria-expanded="false">Φίλτρα</button>
+        <button type="button" id="fclear" hidden>Καθαρισμός φίλτρων</button>
+
+      </div>
+    </div>
+    <section id="simpleview" aria-label="Ακίνητα που αξίζουν"></section>
+    <details class="picks" id="picks">
+      <summary>Οι 5 επιλογές μου: πού θα έβαζα τα δικά μου χρήματα</summary>
+      <p class="note">Με τις τρέχουσες τιμές και ρυθμίσεις. Ταιριάζουν όλα στο ίδιο προφίλ: μικρό εισιτήριο, διαμέρισμα 60–80 m² σε αστική περιοχή με βαθιά αγορά, και ανακαίνιση που φαίνεται από πριν τι χρειάζεται. Δεν διάλεξα ό,τι έχει το μεγαλύτερο ROI στο χαρτί. Πριν από κάθε προσφορά: αυτοψία, έλεγχος μηχανικού για αυθαίρετα και τακτοποιήσεις, και νομικός έλεγχος τίτλων.</p>
+      <div class="pickgrid" id="pickgrid"></div>
+    </details>
+    <details class="box howto" id="howto">
+      <summary>Πώς διαβάζονται τα νούμερα</summary>
+      <div class="inner"><dl>
+        <dt>Βαθμός (0–100)</dt><dd>Η συνολική εκτίμηση της ευκαιρίας: ROI (γεμίζει στο 40%) × ρευστότητα. Ένα ακίνητο που δύσκολα πουλιέται δεν ξεπερνά το 30, όσο μεγάλο κι αν είναι το ROI. Είναι η προεπιλεγμένη ταξινόμηση.</dd>
+        <dt>ROI</dt><dd>Καθαρό κέρδος μετά από φόρο προς τα χρήματα που βάζεις. Με δάνειο, προς τα δικά σου χρήματα μόνο.</dd>
+        <dt>Μέγ. προσφορά</dt><dd>Η υψηλότερη τιμή αγοράς που πιάνει ακόμα τον στόχο ROI. «η ζητούμενη» σημαίνει ότι ο στόχος πιάνεται και στη ζητούμενη τιμή.</dd>
+        <dt>Αντοχή</dt><dd>Πόσο μπορεί να πέσει η τιμή πώλησης πριν το κέρδος γίνει μηδέν. Όσο μεγαλύτερη, τόσο πιο ασφαλής η επένδυση.</dd>
+        <dt>Ρευστότητα (0–100)</dt><dd>Πόσο εύκολα πουλιέται μετά την ανακαίνιση: τιμή, μέγεθος, τύπος, βάθος αγοράς της περιοχής και ρίσκα. Ορίζει και τους μήνες πώλησης.</dd>
+        <dt>vs αγορά</dt><dd>Η ζητούμενη τιμή ανά m² σε σχέση με τη μέση τιμή της περιοχής. Τα ακίνητα των τραπεζών είναι σχεδόν πάντα 30–60% κάτω, γιατί ο μέσος όρος περιλαμβάνει και ανακαινισμένα και νεόδμητα: αυτό είναι φυσιολογικό.</dd>
+        <dt>Check it</dt><dd>Μόνο όταν το ακίνητο κοστίζει λιγότερο από τη μισή τιμή ανά m² των άλλων ακινήτων τραπεζών στον ίδιο δήμο, ή πάνω από 75% κάτω από την αγορά. Συνήθως σημαίνει κρυφό πρόβλημα (κατάληψη, βάρη, ζημιές) ή λάθος στα στοιχεία της αγγελίας. Ο βαθμός του μειώνεται 25%.</dd>
+        <dt>Γκρι κέρδος / ROI</dt><dd>Το μοντέλο δεν εμπιστεύεται τα νούμερα: πολύ κάτω από την αγορά, δύσκολη πώληση ή αυτόματη τιμή πώλησης.</dd>
+      </dl></div>
+    </details>
+    <div class="tablewrap" id="listview" tabindex="-1" hidden>
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div id="mapview" hidden><div id="map"></div></div>
+  </div>
 </main>
+<dialog id="quiz" aria-labelledby="q-title">
+  <form id="qform" method="dialog">
+    <div class="qhead"><h2 id="q-title">Προφίλ κατασκευαστή</h2><button type="button" id="qclose" aria-label="Κλείσιμο">✕</button></div>
+    <p class="note">Απάντησε για τον τρόπο που δουλεύεις εσύ. Από τις απαντήσεις βγαίνουν τα κόστη, το ROI και τα ακίνητα που σου ταιριάζουν.</p>
+    <label class="field" id="q-savedwrap" hidden><span>Αποθηκευμένα προφίλ</span><select id="q-saved"></select></label>
+    <label class="field"><span>Όνομα ή εταιρεία</span><input type="text" name="name" required maxlength="60" autocomplete="organization"></label>
+    <div class="row2">
+      <label class="field"><span>Πώς αγοράζεις;</span><select name="tax"><option value="15">Ως ιδιώτης (φόρος 15%)</option><option value="0">Ως ιδιώτης (χωρίς φόρο)</option><option value="22">Με εταιρεία (φόρος 22%)</option></select></label>
+      <label class="field"><span>Πόσα δικά σου χρήματα βάζεις σε μία δουλειά; (€)</span><input type="number" name="cash" min="0" step="1000" placeholder="κενό = χωρίς όριο"></label>
+      <label class="field"><span>Δάνειο (% της τιμής αγοράς)</span><input type="number" name="loan" min="0" max="100" step="5" required></label>
+      <label class="field"><span>Τι σου κοστίζει η πλήρης ανακαίνιση; (€/m² με ΦΠΑ)</span><input type="number" name="reno" min="50" max="5000" step="10" required></label>
+      <label class="field"><span>Μήνες από την αγορά μέχρι να είναι έτοιμο</span><input type="number" name="months" min="1" max="60" required></label>
+      <label class="field"><span>Ελάχιστο ROI που θέλεις (%)</span><input type="number" name="roi" min="0" max="200" required></label>
+      <label class="field"><span>Ελάχιστο καθαρό κέρδος ανά δουλειά (€)</span><input type="number" name="profit" min="0" step="1000" placeholder="κενό = χωρίς όριο"></label>
+      <label class="field"><span>Πού δουλεύεις;</span><select name="nomos"><option value="">Όλη η Ελλάδα</option><option value="attica">Αττική</option><option value="thess">Θεσσαλονίκη</option><option value="other">Υπόλοιπη Ελλάδα</option></select></label>
+      <label class="field"><span>Τι ακίνητα ψάχνεις;</span><select name="type"><option value="">Όλα</option><option value="apt">Διαμερίσματα</option><option value="house">Μονοκατοικίες / μεζονέτες</option><option value="building">Κτίρια / συγκροτήματα</option></select></label>
+    </div>
+    <fieldset><legend>Τι δουλειές αναλαμβάνεις;</legend>
+      <label class="check"><input type="checkbox" name="jobs" value="light"> Ελαφριά ανακαίνιση</label>
+      <label class="check"><input type="checkbox" name="jobs" value="medium"> Μέτρια ανακαίνιση</label>
+      <label class="check"><input type="checkbox" name="jobs" value="heavy"> Πλήρης ανακαίνιση</label>
+      <label class="check"><input type="checkbox" name="jobs" value="unfinished"> Ημιτελή / σκελετοί</label>
+    </fieldset>
+    <div class="btnrow"><button type="submit" class="primary">Δες τα ακίνητά μου</button><button type="button" id="qshare">Αντιγραφή συνδέσμου προφίλ</button><button type="button" id="qdelete" hidden>Διαγραφή προφίλ</button></div>
+    <p class="note">Το προφίλ αποθηκεύεται μόνο σε αυτόν τον browser. Για να το στείλεις σε κάποιον, αντέγραψε τον σύνδεσμο.</p>
+  </form>
+</dialog>
+<div id="scrim"></div>
+<div id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" inert></div>
 
 <script>
 (() => {
-const SVC = "https://services-eu1.arcgis.com/40tFGWzosjaLJpmn/arcgis/rest/services";
-const PARCEL_LAYERS = [
-  {svc:"GEOTEMAXIA_LEITOURGOUN_ON_gdb",   status:"Λειτουργεί Κτηματολόγιο", cls:"ok"},
-  {svc:"GEOTEMAXIA_ANARTHSH_ON_gdb",      status:"Σε ανάρτηση",             cls:"warn"},
-  {svc:"GEOTEMAXIA_PROKATARKTIKA_ON_gdb", status:"Προκαταρκτικά στοιχεία",   cls:"warn"},
-  {svc:"GEOTEMAXIA_DOULEIES_ON_gdb",      status:"Σε εργασίες κτηματογράφησης", cls:"warn"},
-  {svc:"GEOTEMAXIA_APOKLEISTIKES_ON_gdb", status:"Αποκλειστικές περιοχές",   cls:"warn"},
-];
-const FOREST_LAYERS = [
-  {svc:"DASIKA_KYROSH_P_gdb",       label:"Κυρωμένος δασικός χάρτης", field:"KATHGORDX"},
-  {svc:"DASIKA_ANARTHSH_P_gdb",     label:"Δασικός χάρτης σε ανάρτηση", field:"KATHGORDX"},
-  {svc:"DASIKA_ANARTHSH_45_60_gdb", label:"Δασικός χάρτης (αεροφωτογραφίες 1945/60)", field:"KATHGOROLD"},
-];
-const NATURA_LAYERS = ["NATURA_SCI_P_gdb","NATURA_SPA_P_gdb","NATURA_SCISPA_P_gdb"];
-// Ενιαίος Ψηφιακός Χάρτης ΤΕΕ: πολεοδομική πληροφορία & ζώνες αντικειμενικών αξιών
-const TEE_UDM = "https://sdigmap.tee.gov.gr/mapping/rest/services/UDM/UDM_SERVICE_POLEODOMIKI_PLIROFORIA/MapServer";
-const TEE_APAA = "https://sdigmap.tee.gov.gr/portal/sharing/servers/42ee16d5686546c1928ce9709a73aaca/rest/services/APAA_PUBLIC/ENIAIOS_DIGITAL_MAP/MapServer";
-const UDM = {OIKISMOS:3, OT:6, EKTOS:9, YPSOS:16, ARTIO:17, KALYPSI:18, SYSTIMA:19, SD:20, XG_ERS:21, ARXAIO:23, APALLOTR:24, XG_GPS:26};
-const META_KEYS = new Set(["Έγκριση","Αρχείο ΦΕΚ","Ημ/νία Έναρξης Ισχύος","Τύπος Έγκρισης","Θέμα","Αριθμός Απόφασης","Ημ/νία Απόφασης","Καλλικρατικός Δήμος","KEY_FLAG","EIDIKH_CODED_DELIM_VALUES","OBJECTID","SHAPE","Shape","SHAPE.AREA","SHAPE.LEN","Γεωαναφ. Διαγρ. (ΕΓΣΑ87)","Πρωτότυπο Διάγραμμα"]);
-const FOREST_LETTER = {"Δ":"δασική","Χ":"χορτολιβαδική","Α":"άλλη (μη δασική)","Π":"ειδική κατηγορία"};
-const BAD_USES = /οδικ|αιγιαλ|θάλασσ|ρέμα|ποταμ|πλατε/i;
-proj4.defs("EPSG:2100","+proj=tmerc +lat_0=0 +lon_0=24 +k=0.9996 +x_0=500000 +y_0=0 +ellps=GRS80 +towgs84=-199.87,74.79,246.62,0,0,0,0 +units=m +no_defs");
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "class") e.className = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k instanceof Node ? k : String(k));
+  return e;
+};
+const nf = new Intl.NumberFormat("el-GR", { maximumFractionDigits: 0 });
+const nf2 = new Intl.NumberFormat("el-GR", { maximumFractionDigits: 2 });
+const pn = (v) => nf2.format(+v);
+// Αρνητικά με πραγματικό σύμβολο πλην, πριν από το €: «−€43.624».
+const eur = (v) => v == null || !isFinite(v) ? "—" : (Math.round(v) < 0 ? "−" : "") + "€" + nf.format(Math.abs(Math.round(v)));
+const pct = (v) => v == null || !isFinite(v) ? "—" : (v * 100).toFixed(1).replace(".", ",").replace("-", "−") + "%";
+const num = (v) => v == null || !isFinite(v) ? "—" : nf.format(Math.round(v));
+const median = (a) => { a = a.filter((x) => x > 0).sort((x, y) => x - y); return a.length ? a[a.length >> 1] : null; };
+const medianAny = (a) => { a = a.filter((x) => x != null && isFinite(x)).sort((x, y) => x - y); return a.length ? a[a.length >> 1] : null; };
+const LS = "flip.v1";
+const store = { get() { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch { return {}; } }, set(v) { try { localStorage.setItem(LS, JSON.stringify(v)); } catch {} } };
 
-const $ = id => document.getElementById(id);
-const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if(k==="class") e.className=v; else if(k.startsWith("on")) e.addEventListener(k.slice(2),v); else e.setAttribute(k,v);} for (const k of kids) if(k!=null) e.append(k instanceof Node?k:String(k)); return e; };
-const fmt = (n,d=0) => n==null||isNaN(n) ? "—" : Number(n).toLocaleString("el-GR",{maximumFractionDigits:d,minimumFractionDigits:d});
+// ---------- Κόστη & ρυθμίσεις ----------
+const ASSUMPTIONS = [
+  ["Αγορά", [
+    ["discount", "Έκπτωση διαπραγμάτευσης (%)", 0, "Πόσο κάτω από τη ζητούμενη πιστεύεις ότι κλείνει."],
+    ["buyPct", "Κόστη αγοράς (% τιμής)", 5.6, "Φόρος μεταβίβασης 3,09% (επί της μεγαλύτερης από τιμή και αντικειμενική αξία) + συμβολαιογράφος, κτηματολόγιο, δικηγόρος."],
+    ["buyFixed", "Κόστη αγοράς σταθερά (€)", 800, "Μηχανικός, βεβαιώσεις, ΠΕΑ."],
+  ]],
+  ["Ανακαίνιση (€/m² κύριων χώρων)", [
+    ["renoLight", "Ελαφριά: από 2005 με κλάση Α–Γ, ή ήδη ανακαινισμένο", 250, ""],
+    ["renoMedium", "Μέτρια: 2000–2004, ή από 2005 με κακή κλάση", 450, ""],
+    ["renoHeavy", "Πλήρης: πριν το 2000 ή χωρίς έτος (εκτός αν γράφει ότι ανακαινίστηκε), ημιτελές, ή «χρήζει ανακαίνισης»", 700, ""],
+    ["contingency", "Απρόβλεπτα (%)", 15, ""],
+  ]],
+  ["Κράτηση & πώληση", [
+    ["renoMonths", "Διάρκεια αγοράς & ανακαίνισης (μήνες)", 4, "Από την υπογραφή μέχρι να βγει προς πώληση. Ο χρόνος πώλησης προστίθεται ανάλογα με τη ρευστότητα."],
+    ["holdMonthly", "Κόστος κράτησης / μήνα (€)", 120, "ΕΝΦΙΑ, κοινόχρηστα, ρεύμα, ασφάλεια."],
+    ["sellPct", "Κόστη πώλησης (% τιμής)", 2.48, "Μεσίτης 2% + ΦΠΑ."],
+    ["sellFixed", "Κόστη πώλησης σταθερά (€)", 500, ""],
+    ["taxPct", "Φόρος επί του κέρδους (%)", 15, "Ιδιώτης: 15% υπεραξία (η αναστολή ισχύει έως 31/12/2026, ενώ ένα flip που ξεκινά τώρα πουλιέται το 2027). Εταιρεία: 22%. Αν βγάλεις τα κέρδη από την εταιρεία ως μέρισμα, πληρώνεις επιπλέον 5% σε αυτά. Επιβεβαίωσε με λογιστή."],
+  ]],
+  ["Χρηματοδότηση", [
+    ["loanPct", "Δάνειο (% της τιμής αγοράς)", 0, "0 = αγορά με μετρητά. Το ROI υπολογίζεται επί των δικών σου χρημάτων."],
+    ["loanRate", "Επιτόκιο δανείου (% τον χρόνο)", 4.5, "Τόκοι για όσους μήνες κρατάς το ακίνητο."],
+    ["loanFees", "Έξοδα δανείου (% του δανείου)", 1.5, "Εκτίμηση ακινήτου, φάκελος, προσημείωση."],
+  ]],
+  ["Τιμή πώλησης", [
+    ["spiPremium", "Προσαύξηση ανακαινισμένου έναντι μέσης τιμής αγοράς (%)", 5, "Οι τιμές spiti24/Indomio/Spitogatos είναι μέση ζητούμενη τιμή όλων των διαμερισμάτων του δήμου, όχι μόνο ανακαινισμένων."],
+    ["sellNeg", "Έκπτωση διαπραγμάτευσης στην πώληση (%)", 5, "Οι τιμές αγοράς (spiti24, Indomio, Spitogatos) είναι ζητούμενες· οι πωλήσεις κλείνουν συνήθως χαμηλότερα."],
+    ["s24Adj", "Διόρθωση μέσου όρου διαμερισμάτων spiti24 (%)", -10, "Ο μέσος όρος του spiti24 περιλαμβάνει νεόδμητα· σε 99 περιοχές της Αττικής βγαίνει κατά διάμεσο 10% πάνω από το Indomio."],
+    ["autoUplift", "Προσαύξηση αυτόματης εκτίμησης (%)", 25, "Ανακαινισμένο ακίνητο έναντι της ζητούμενης τιμής των REO της περιοχής."],
+    ["auxWeight", "Βάρος βοηθητικών χώρων (%)", 30, "Αποθήκες/υπόγεια μετράνε λιγότερο από τους κύριους χώρους."],
+    ["sizeAdj", "Διόρθωση μεγέθους: % ανά 10 m² πάνω από 110 m²", -2.5, "Τα μεγάλα ακίνητα πουλάνε φθηνότερα ανά m². Μέγιστη διόρθωση −30%."],
+    ["groundAdj", "Διόρθωση ισογείου (%)", -10, ""],
+    ["basementAdj", "Διόρθωση υπογείου/ημιυπογείου (%)", -35, ""],
+    ["highNoLiftAdj", "Διόρθωση 3ου+ ορόφου χωρίς ασανσέρ (%)", -10, "Εφαρμόζεται μόνο όταν η περιγραφή γράφει ότι δεν υπάρχει ασανσέρ."],
+    ["age70Adj", "Διόρθωση κτιρίου πριν το 1970 (%)", -12, "Ο μέσος όρος της περιοχής περιλαμβάνει και νεόδμητα· ένα ανακαινισμένο σε παλιό κτίριο πουλάει φθηνότερα (στατικά, κοινόχρηστα, ενεργειακή κλάση)."],
+    ["age85Adj", "Διόρθωση κτιρίου 1970–1984 (%)", -8, ""],
+    ["newAdj", "Διόρθωση κτιρίου από 2005 (%)", 5, ""],
+  ]],
+  ["Ρευστότητα (πόσο εύκολα πουλιέται)", [
+    ["liqEasyPrice", "Τιμή πώλησης που βρίσκει εύκολα αγοραστή, έως (€)", 250000, "Πάνω από αυτό οι αγοραστές λιγοστεύουν."],
+    ["liqHardPrice", "Τιμή πώλησης πολύ λίγων αγοραστών, από (€)", 600000, ""],
+    ["liqSizeMax", "Ιδανικό μέγεθος έως (m²)", 110, "Πάνω από αυτό μειώνεται η ρευστότητα· πάνω από +70 m² πολύ."],
+    ["sellEasy", "Μήνες πώλησης όταν η ρευστότητα είναι υψηλή (70+)", 3, ""],
+    ["sellMid", "Μήνες πώλησης όταν είναι μέτρια (40–69)", 6, ""],
+    ["sellHard", "Μήνες πώλησης όταν είναι χαμηλή (<40)", 12, ""],
+  ]],
+  ["Στόχος", [
+    ["targetRoi", "Στόχος ROI για μέγιστη προσφορά (%)", 20, "Η «μέγιστη προσφορά» είναι η τιμή αγοράς που δίνει αυτό το ROI."],
+  ]],
+];
+const DEFAULTS = Object.fromEntries(ASSUMPTIONS.flatMap(([, rows]) => rows.map(([k, , v]) => [k, v])));
+const FILTER_IDS = ["f-nomos", "f-q", "f-pmin", "f-pmax", "f-smin", "f-smax", "f-roi", "f-profit", "f-liq", "f-score", "f-cash", "f-type", "f-joblight", "f-jobmedium", "f-jobheavy", "f-jobunfinished", "f-showground", "f-showbasement", "f-showparking", "f-showpor", "f-showoffer", "f-showrejected", "f-new", "f-drop", "f-fav", "f-mine"];
+const DEFAULT_ON = new Set(["f-showground", "f-showoffer", "f-showrejected", "f-joblight", "f-jobmedium", "f-jobheavy", "f-jobunfinished"]);
+
+const saved = store.get();
+// Οι ρυθμίσεις αποθηκεύονται μόνο όσες διαφέρουν από τις προεπιλογές, ώστε οι αλλαγές στις προεπιλογές να φτάνουν σε όλους.
+// Παλιά αποθήκευση (χωρίς έκδοση) κρατούσε ολόκληρο το αντικείμενο: πετάμε όσες τιμές ήταν απλώς οι προεπιλογές της εποχής.
+const LEGACY_DEFAULTS = { age70Adj: -12, age85Adj: -8, autoUplift: 25, auxWeight: 30, basementAdj: -35, buyFixed: 800, buyPct: 5.6, contingency: 15, discount: 0, groundAdj: -10, highNoLiftAdj: -10, holdMonthly: 120, liqEasyPrice: 250000, liqHardPrice: 600000, liqSizeMax: 110, newAdj: 5, renoHeavy: 700, renoLight: 250, renoMedium: 450, renoMonths: 4, s24Adj: -10, sellEasy: 3, sellFixed: 500, sellHard: 12, sellMid: 6, sellNeg: 5, sellPct: 2.48, sizeAdj: -2.5, spiPremium: 5, targetRoi: 20, taxPct: 0 };
+const SETTINGS_VERSION = 2;
+const savedAssump = { ...(saved.assumptions || {}) };
+if (saved.v !== SETTINGS_VERSION) for (const k of Object.keys(savedAssump)) if (!(k in DEFAULTS) || savedAssump[k] === LEGACY_DEFAULTS[k]) delete savedAssump[k];
+if (savedAssump.taxPct === 25.9) savedAssump.taxPct = 22; // το παλιό κουμπί «Εταιρεία» έβαζε μέσα και τον φόρο μερίσματος
+const S = { ...DEFAULTS, ...savedAssump };
+const changedSettings = () => Object.fromEntries(Object.keys(DEFAULTS).filter((k) => S[k] !== DEFAULTS[k]).map((k) => [k, S[k]]));
+const ARV = { ...(saved.arv || {}) };          // περιοχή (slug) → €/m² ανακαινισμένου
+const OVR = { ...(saved.overrides || {}) };
+// Η λίστα μου: κωδικός Intrum → { status, note, at }. Με τον κωδικό, ώστε να μη χάνεται αν το ακίνητο ξαναμπεί με νέα αγγελία.
+const FAV = { ...(saved.favs || {}) };
+const FAV_STATUS = { watch: "Παρακολουθώ", visited: "Το είδα", offer: "Έκανα προσφορά", rejected: "Απέρριψα" };    // ακίνητο (id) → { buy, reno, arv } δικές σου τιμές σε €
+let excludedRegions = new Set(saved.excludedRegions || []);
+let sortKey = saved.sortKey || "score", sortDir = saved.sortDir || -1;
+let view = "simple";
+let SPI = {}, MARKET = {}, S24 = {}, BASELINE = null, DATA = [], ROWS = [], AUTO = {}, REGIONS = [], updatedAt = null, shown = 100;
+
+// Προφίλ κατασκευαστή: οι απαντήσεις του ερωτηματολογίου. Έρχονται και από σύνδεσμο ή αρχείο, οπότε περνούν όλες από έλεγχο.
+const JOBS = ["light", "medium", "heavy", "unfinished"];
+function cleanProfile(j) {
+  const n = (v, lo, hi, d) => { v = parseFloat(v); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  const one = (v, list) => list.includes(v) ? v : "";
+  const jobs = JOBS.filter((x) => Array.isArray(j?.jobs) && j.jobs.includes(x));
+  return { name: String(j?.name ?? "").trim().slice(0, 60), tax: [0, 15, 22].includes(+j?.tax) ? +j.tax : 15, cash: n(j?.cash, 0, 1e9, ""), loan: n(j?.loan, 0, 100, 0),
+    reno: n(j?.reno, 50, 5000, 700), months: n(j?.months, 1, 60, 4), roi: n(j?.roi, 0, 200, 20), profit: n(j?.profit, 0, 1e9, ""),
+    nomos: one(j?.nomos, ["attica", "thess", "other"]), type: one(j?.type, ["apt", "house", "building"]), jobs: jobs.length ? jobs : JOBS };
+}
+const cleanProfiles = (a) => (Array.isArray(a) ? a : []).map(cleanProfile).filter((x) => x.name);
+let PROFILES = cleanProfiles(saved.profiles), profileName = String(saved.profileName || "");
+
+function persist() {
+  const filters = Object.fromEntries(FILTER_IDS.map((id) => [id, $(id).type === "checkbox" ? $(id).checked : $(id).value]));
+  store.set({ v: SETTINGS_VERSION, assumptions: changedSettings(), arv: ARV, overrides: OVR, favs: FAV, profiles: PROFILES, profileName, excludedRegions: [...excludedRegions], filters, sortKey, sortDir });
+}
+
+// ---------- Υπολογισμοί ----------
+const titleSqm = (t) => { const m = (t || "").match(/(\d[\d.]*)\s*τ\.μ/); return m ? Number(m[1].replace(/\./g, "")) : null; };
+// Μερικοί τίτλοι του Intrum έχουν λατινικά γράμματα που μοιάζουν με ελληνικά (π.χ. «Aποθήκη» με λατινικό A).
+const GRK = { a: "α", b: "β", e: "ε", h: "η", i: "ι", k: "κ", m: "μ", n: "ν", o: "ο", p: "ρ", t: "τ", x: "χ", y: "υ", z: "ζ" };
+const grk = (s) => (s || "").toLowerCase().replace(/[abehikmnoptxyz]/g, (c) => GRK[c]);
+function kindOf(l) {
+  const t = grk(l.title);
+  if (/(θέσ[ηε]\S* στάθμευσ|χώρος στάθμευσ|πάρκινγκ|^αποθήκη)/.test(t) && !/(διαμέρισμα|κατοικία|μεζονέτα|βίλ)/.test(t)) return "parking";
+  if (/κτίριο|οικοδομή|πολυκατοικία|κτήριο|συγκρότημα/.test(t)) return "building";
+  if (/μονοκατοικία|μεζονέτα|βίλα|κατοικία\b|οικία/.test(t)) return "house";
+  return "apt";
+}
+function floorOf(l) {
+  const s = `${l.floorLabel || ""} ${l.floorText || ""} ${l.title || ""}`.toLowerCase();
+  // «υπογείου» γράφεται με τόνο στο ε· «αποθήκη υπογείου» δεν κάνει το διαμέρισμα υπόγειο.
+  const fs = `${l.floorLabel || ""} ${l.floorText || ""}`.toLowerCase();
+  if (/υπ[οό]γ/.test(fs) || /^\S+\s+(ημι)?υπ[οό]γ[εέ]/i.test(l.title || "") || (!fs.trim() && /ημιυπόγ|υπόγ/.test(s))) return { kind: "basement" };
+  if (/ισόγει|ισογεί/.test(s)) return { kind: "ground" };
+  if (/ημιόροφ|ημιορόφ/.test(s)) return { kind: "mezz", n: 0.5 };
+  const m = (l.floorText || l.floorLabel || "").match(/(\d+)/);
+  return m ? { kind: "floor", n: Number(m[1]) } : { kind: "unknown" };
+}
+// Επίπεδο ανακαίνισης και ο λόγος που επιλέχθηκε (φαίνεται στην ανάλυση κάθε ακινήτου).
+function conditionWhy(l) {
+  const t = (l.title || "").toLowerCase(), d = (l.description || "").toLowerCase();
+  if (/ημιτελ/.test(t) || (l.stage && !/ολοκληρωμ/i.test(l.stage))) return ["heavy", "ημιτελές"];
+  if (/στάδιο (του )?φέροντ(α|ος) οργανισμ|υπάρχοντα .{0,20}φέροντα οργανισμ|σκελετ[όο]|εκκρεμ(είς|ών) εργασ|στάδιο (της )?αποπεράτωσ|χωρίς (εσωτερικ|δάπεδ|κουφώμ)/.test(d)) return ["heavy", "η περιγραφή το περιγράφει ως σκελετό/ημιτελές"];
+  if (/(χρήζει|χρειάζεται|απαιτεί|προς|έργο)\s+(πλήρους\s+|ριζικής\s+|εκτεταμένης\s+)?ανακαίνισ/.test(d)) return ["heavy", "η περιγραφή γράφει ότι θέλει ανακαίνιση"];
+  if (/(πλήρως|πρόσφατα|ολικά)\s+ανακαινισμέν/.test(d)) return ["light", "η περιγραφή το αναφέρει ανακαινισμένο"];
+  if (!l.year) return ["heavy", "χωρίς έτος κατασκευής"];
+  const goodEnergy = /^(Α\+?|Β\+?|Γ|A\+?|B\+?)$/.test((l.energyClass || "").trim());
+  const noCert = !l.energyClass || /εκκρεμ|δεν απαιτ/i.test(l.energyClass);
+  if (l.year >= 2005 && (goodEnergy || noCert)) return ["light", `κτίριο ${l.year}` + (goodEnergy ? `, κλάση ${l.energyClass}` : "")];
+  if (l.year >= 2005) return ["medium", `κτίριο ${l.year} αλλά κλάση ${l.energyClass}`];
+  // Πριν το 2000 και χωρίς αναφορά σε ανακαίνιση (ελέγχθηκε πιο πάνω): πλήρης ανακαίνιση.
+  if (l.year >= 2000) return ["medium", `κτίριο ${l.year}`];
+  return ["heavy", `κτίριο ${l.year}`];
+}
+const condition = (l) => conditionWhy(l)[0];
+const COND_LABEL = { light: "Ελαφριά", medium: "Μέτρια", heavy: "Πλήρης" };
+
+const normName = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zα-ω0-9]+/g, " ").trim();
+let MARKET_IDX = {};
+function buildMarket() {
+  MARKET_IDX = {};
+  for (const [r, areas] of Object.entries(MARKET.areas || {})) {
+    const idx = {};
+    for (const [n, v] of Object.entries(areas)) idx[normName(n)] = { name: n, psm: v };
+    for (const [from, to] of Object.entries(MARKET.aliases?.[r] || {})) if (idx[normName(to)]) idx[normName(from)] = idx[normName(to)];
+    MARKET_IDX[r] = idx;
+  }
+}
+// Δήμος που γράφει ο τίτλος της αγγελίας, αν διαφέρει από αυτόν που δηλώνει το Intrum (π.χ. «στην Αργυρούπολη» με περιοχή Ελληνικό).
+let S24_NAMES = null;
+const nomosGroup = (r) => ATTICA.has(r) ? "attica" : (r || "").startsWith("thessaloniki") ? "thess" : r;
+function titleArea(l) {
+  // Ο τίτλος γράφει τον δήμο σε άλλη πτώση («στον Άγιο Δημήτριο»): ταιριάζουμε τη ρίζα κάθε λέξης.
+  if (!S24_NAMES) S24_NAMES = Object.entries(S24.areas || {}).map(([slug, a]) => {
+    const n = normName(a.name);
+    const re = new RegExp("(^| )" + n.split(" ").map((w) => w.length >= 5 ? w.slice(0, w.length - 2) + "[α-ω]{0,3}" : w).join(" ") + "( |$)");
+    return { slug, a, n, re };
+  }).filter((x) => x.n.length >= 5 && !/^κεντρο/.test(x.n)).sort((x, y) => y.n.length - x.n.length);
+  const t = normName(l.title), g = nomosGroup(l.region?.slug);
+  const m = S24_NAMES.find((x) => nomosGroup(x.a.region) === g && x.re.test(t));
+  return m && m.slug !== l.area?.slug ? m : null;
+}
+function areaPrice(s) {
+  if (!s || !s.psm || !(s.forced || (s.type !== "katoikies" && s.listings >= 5))) return null;
+  const k = s.forced ? 1 : 1 + S.s24Adj / 100;
+  return { psm: s.psm * k, raw: s.psm, k, n: s.listings, url: s.url };
+}
+// Τιμή αγοράς του δήμου: πρώτα spiti24 (μέσος όρος διαμερισμάτων του δήμου), αλλιώς Indomio (Αττική).
+function marketFor(l) {
+  // Η γειτονιά (Indomio, Αττική) είναι πιο ακριβής από τον μέσο όρο όλου του δήμου, π.χ. Πλατεία Βάθης έναντι «Κέντρου» Αθήνας.
+  const nb = MARKET_IDX[l.region?.slug]?.[normName(l.neighborhood?.name)];
+  if (nb && normName(l.neighborhood?.name) !== normName(l.area?.name)) return { ...nb, src: "Indomio", date: MARKET.retrieved, hood: true };
+  const h = l.area?.slug && S24.hoods?.[l.area.slug]?.[l.neighborhood?.name];
+  if (h) return { name: l.neighborhood.name, psm: h.psm, n: h.listings, src: "spiti24", url: h.url, date: S24.retrieved, hood: true };
+  const s = l.area?.slug && S24.areas?.[l.area.slug];
+  // Μόνο μέσος όρος διαμερισμάτων με τουλάχιστον 5 αγγελίες· ο μέσος όρος «κατοικιών» μικρών περιοχών τον αλλοιώνουν βίλες και μονοκατοικίες.
+  // Ο μέσος όρος διαμερισμάτων του spiti24 περιλαμβάνει νεόδμητα (~10% πάνω από το Indomio)· διορθώνεται με το s24Adj. Οι τιμές «όλων των κατοικιών» που έδωσες εσύ μένουν όπως είναι.
+  const ap = areaPrice(s);
+  if (ap) {
+    const ta = titleArea(l), tp = ta && areaPrice(ta.a);
+    // Όταν τίτλος και Intrum διαφωνούν για τον δήμο, κρατάμε τη χαμηλότερη τιμή (συντηρητικά).
+    if (tp && tp.psm < ap.psm) return { name: ta.a.name, ...tp, src: "spiti24", date: S24.retrieved, conflict: `ο τίτλος γράφει ${ta.a.name}, το Intrum ${l.area.name}: κρατήθηκε η χαμηλότερη τιμή` };
+    return { name: s.name || l.area.name, ...ap, src: "spiti24", date: S24.retrieved, conflict: tp ? `ο τίτλος γράφει ${ta.a.name}, το Intrum ${l.area.name}: κρατήθηκε η χαμηλότερη τιμή` : null };
+  }
+  const idx = MARKET_IDX[l.region?.slug];
+  if (!idx) return null;
+  const m = idx[normName(l.neighborhood?.name)] || idx[normName(l.area?.name)];
+  return m ? { ...m, src: "Indomio", date: MARKET.retrieved } : null;
+}
+function arvFor(l) {
+  const a = l.area?.slug, r = l.region?.slug;
+  if (a && ARV[a]) return { psm: +ARV[a], src: `δική σου τιμή (${l.area.name})` };
+  if (r && ARV[r]) return { psm: +ARV[r], src: `δική σου τιμή (${l.region.name})` };
+  const mk = marketFor(l);
+  if (mk) return { psm: mk.psm * (1 + S.spiPremium / 100), conflict: mk.conflict, src: `${mk.src} ${mk.name} €${nf.format(mk.raw ?? mk.psm)}/m²${mk.k && mk.k !== 1 ? ` ${S.s24Adj > 0 ? "+" : "−"}${pn(Math.abs(S.s24Adj))}% (νεόδμητα)` : ""}${mk.n ? ` (${nf.format(mk.n)} αγγελίες` + (mk.date ? `, ${mk.date})` : ")") : mk.date ? ` (${mk.date})` : ""} +${pn(S.spiPremium)}%`, market: true };
+  if (r && SPI.regions?.[r]) {
+    // Ο δείκτης είναι ανά μεγάλη περιοχή· τον διορθώνουμε με τη σχετική θέση του δήμου μέσα σε αυτήν (από τις αγγελίες Intrum).
+    const am = a && AUTO[a]?.n >= 3 ? AUTO[a] : null, rm = AUTO[r];
+    const ratio = am && rm ? Math.min(1.4, Math.max(0.6, am.med / rm.med)) : 1;
+    const rel = ratio !== 1 ? ` × ${ratio.toFixed(2).replace(".", ",")} (ο δήμος ${l.area.name} έναντι της περιοχής, από ${am.n} αγγελίες Intrum)` : "";
+    return { psm: SPI.regions[r] * ratio * (1 + S.spiPremium / 100), src: `Spitogatos ${l.region.name} €${nf.format(SPI.regions[r])}/m²${rel} +${pn(S.spiPremium)}%`, spi: true };
+  }
+  const auto = (a && AUTO[a]?.n >= 5 && AUTO[a]) || (r && AUTO[r]?.n >= 3 && AUTO[r]) || null;
+  if (!auto) return { psm: null, src: "χωρίς εκτίμηση" };
+  return { psm: auto.med * (1 + S.autoUplift / 100), src: `αυτόματη: διάμεσος Intrum ${auto.name} €${nf.format(auto.med)}/m² (${auto.n} αγγελίες) +${pn(S.autoUplift)}%`, auto: true };
+}
+
+// Κύριοι χώροι: από τη σελίδα του ακινήτου· αλλιώς από τον τίτλο αν δεν ξεπερνά το συνολικό εμβαδόν· αλλιώς το συνολικό.
+function mainSqmOf(l) {
+  if (l.mainSqm) return l.mainSqm;
+  const ts = titleSqm(l.title);
+  if (ts && (!l.sqm || ts <= l.sqm)) return ts;
+  return l.sqm || ts || 0;
+}
+// Ασανσέρ: το Intrum δεν το δίνει ως πεδίο· το βρίσκουμε μόνο αν το γράφει η περιγραφή.
+function liftOf(l) {
+  const t = `${l.description || ""} ${Object.keys(l.features || {}).join(" ")}`.toLowerCase();
+  if (/(χωρίς|δεν διαθέτει|δεν υπάρχει|δεν έχει)\s+(ανελκυστ|ασανσ)/.test(t)) return false;
+  if (/ανελκυστ|ασανσ/.test(t)) return true;
+  return null;
+}
+// Ρευστότητα 0–100: πόσο εύκολα και γρήγορα πουλιέται μετά την ανακαίνιση. Κάθε μείωση έχει τον λόγο της.
+function liquidityOf(l, main, arv, kind, fl, mk) {
+  const why = [];
+  const hit = (pts, text) => { pts = Math.round(pts); if (pts) why.push([pts, text]); };
+  if (arv > S.liqEasyPrice) {
+    const span = Math.max(1, S.liqHardPrice - S.liqEasyPrice);
+    const p = arv <= S.liqHardPrice ? 30 * (arv - S.liqEasyPrice) / span : 30 + Math.min(15, 15 * (arv - S.liqHardPrice) / S.liqHardPrice);
+    hit(-p, `τιμή πώλησης ${eur(arv)}: ${arv > S.liqHardPrice ? "πολύ λίγοι αγοραστές" : "λιγότεροι αγοραστές"}`);
+  }
+  if (main > S.liqSizeMax) hit(-Math.min(30, 15 * (main - S.liqSizeMax) / 70), `${Math.round(main)} m²: μεγάλο για την αγορά`);
+  else if (main && main < 30) hit(-5, `${Math.round(main)} m²: πολύ μικρό`);
+  if (kind === "house") hit(-10, /μεζονέτα/i.test(l.title) ? "μεζονέτα: στενότερο κοινό από διαμέρισμα" : "μονοκατοικία: στενότερο κοινό");
+  if (kind === "building") hit(-25, "ολόκληρο κτίριο/συγκρότημα: κυρίως επενδυτές");
+  if (kind === "parking") hit(-15, "θέση στάθμευσης/αποθήκη");
+  const depth = l.area?.slug && S24.areas?.[l.area.slug];
+  const n = depth && depth.type !== "katoikies" ? depth.listings : null;
+  if (n == null) hit(-10, "άγνωστο μέγεθος αγοράς στην περιοχή");
+  else if (n < 100) hit(-15, `μικρή αγορά: ${n} διαμερίσματα προς πώληση στο spiti24`);
+  else if (n < 300) hit(-10, `περιορισμένη αγορά: ${n} διαμερίσματα στο spiti24`);
+  else if (n < 1000) hit(-5, `μέτρια αγορά: ${nf.format(n)} διαμερίσματα στο spiti24`);
+  if (mk && arv) {
+    const typical = mk.psm * 85;  // τυπικό διαμέρισμα 85 m² της περιοχής
+    const r = arv / typical;
+    if (r > 4) hit(-15, `${r.toFixed(1).replace(".", ",")}× η τιμή τυπικού σπιτιού της περιοχής`);
+    else if (r > 2.5) hit(-10, `${r.toFixed(1).replace(".", ",")}× η τιμή τυπικού σπιτιού της περιοχής`);
+  }
+  const t = `${l.title || ""} ${l.description || ""}`;
+  if (/ημιτελ/i.test(l.title || "") || (l.stage && !/ολοκληρωμ/i.test(l.stage)) || /σκελετό/.test(conditionWhy(l)[1])) hit(-15, "ημιτελές: άδειες και αποπεράτωση");
+  if (fl.kind === "basement") hit(-15, "υπόγειο/ημιυπόγειο");
+  else if (fl.kind === "ground") hit(-5, "ισόγειο");
+  if (!l.year) hit(-5, "χωρίς έτος κατασκευής");
+  else if (l.year < 1970) hit(-5, `κτίριο ${l.year}`);
+  if (/εξ αδιαιρέτου|ποσοστ[οό] συνιδιοκτ|ψιλή κυριότητα|επικαρπ/i.test(t)) hit(-20, "ποσοστό/εξ αδιαιρέτου ή επικαρπία");
+  if (/αυθαίρετ/i.test(t)) hit(-10, "αναφέρει αυθαίρετο");
+  const score = Math.max(0, Math.min(100, 100 + why.reduce((a, [p]) => a + p, 0)));
+  const level = score >= 70 ? "high" : score >= 40 ? "mid" : "low";
+  const months = { high: S.sellEasy, mid: S.sellMid, low: S.sellHard }[level];
+  return { score: Math.round(score), level, months, why };
+}
+const LIQ_LABEL = { high: "Υψηλή", mid: "Μέτρια", low: "Χαμηλή" };
+
+// sc: σενάριο «τι γίνεται αν» { arvMul, renoMul, extraMonths }.
+function calc(l, sc = {}) {
+  const am = sc.arvMul ?? 1, rm = sc.renoMul ?? 1, xm = sc.extraMonths ?? 0;
+  const main = mainSqmOf(l);
+  // Βοηθητικοί χώροι το πολύ όσο οι κύριοι: σε μερικές αγγελίες το συνολικό εμβαδόν περιλαμβάνει αυλή ή οικόπεδο.
+  const aux = Math.min(main, Math.max(0, (l.sqm || 0) - main));
+  const effSqm = main + aux * S.auxWeight / 100;
+  const fl = floorOf(l);
+  const [cond, condWhy] = conditionWhy(l);
+  const arv0 = arvFor(l);
+  const adj = [];
+  if (fl.kind === "ground") adj.push(["Ισόγειο", S.groundAdj]);
+  if (fl.kind === "basement") adj.push(["Υπόγειο/ημιυπόγειο", S.basementAdj]);
+  const lift = liftOf(l);
+  if (fl.kind === "floor" && fl.n >= 3 && lift === false) adj.push(["3ος+ χωρίς ασανσέρ", S.highNoLiftAdj]);
+  if (main > 110 && S.sizeAdj) adj.push([`Μέγεθος ${Math.round(main)} m²`, Math.max(-30, Math.round(S.sizeAdj * (main - 110) / 10 * 10) / 10)]);
+  if (l.year && l.year < 1970) adj.push([`Κτίριο ${l.year}`, S.age70Adj]);
+  else if (l.year && l.year < 1985) adj.push([`Κτίριο ${l.year}`, S.age85Adj]);
+  if (l.year && l.year >= 2005) adj.push(["Κτίριο από 2005", S.newAdj]);
+  const adjPct = adj.reduce((s, [, v]) => s + +v, 0);
+  const arvPsm = arv0.psm ? arv0.psm * (1 + adjPct / 100) : null;
+  const arvAsk = arvPsm ? arvPsm * effSqm : null;
+  const o = OVR[l.id] || {};
+  // Δική σου τιμή πώλησης = αναμενόμενη τελική τιμή· δεν αφαιρείται διαπραγμάτευση.
+  const arvBase = o.arv != null ? o.arv : arvAsk != null ? arvAsk * (1 - S.sellNeg / 100) : null; // οι τιμές αγοράς είναι ζητούμενες· η πώληση κλείνει χαμηλότερα
+  const arv = arvBase != null ? arvBase * am : null;
+
+  const renoPsm = { light: S.renoLight, medium: S.renoMedium, heavy: S.renoHeavy }[cond];
+  const reno = renoPsm * (main + aux * 0.3);
+  const renoTot = (o.reno != null ? o.reno : reno * (1 + S.contingency / 100)) * rm;
+  const buy = o.buy != null ? o.buy : l.price ? l.price * (1 - S.discount / 100) : null;
+  const mk = marketFor(l);
+  const kind = kindOf(l);
+  const liq = liquidityOf(l, main, arvBase, kind, fl, mk);
+  const months = +S.renoMonths + liq.months + xm;
+  const hold = months * S.holdMonthly;
+  const sellCost = arv != null ? arv * S.sellPct / 100 + +S.sellFixed : null;
+  const fin = (b) => {
+    // Δάνειο ως ποσοστό της τιμής αγοράς· τόκοι για όλη την κράτηση, έξοδα δανείου μία φορά.
+    const bc = b * S.buyPct / 100 + +S.buyFixed;
+    const loan = b * Math.max(0, Math.min(100, S.loanPct)) / 100;
+    const interest = loan * S.loanRate / 100 * months / 12;
+    const loanFee = loan * S.loanFees / 100;
+    const cost = b + bc + renoTot + hold + interest + loanFee;
+    const own = cost - loan;
+    const pre = arv != null ? arv - sellCost - cost : null;
+    const tax = pre != null ? Math.max(0, pre) * S.taxPct / 100 : null;
+    const profit = pre != null ? pre - tax : null;
+    return { bc, loan, interest, loanFee, cost, own, pre, tax, profit, roi: profit != null && own > 0 ? profit / own : null };
+  };
+  const F = buy != null ? fin(buy) : null;
+  const invested = F ? F.own : null;
+  const pre = F ? F.pre : null;
+  const tax = F ? F.tax : null;
+  const profit = F ? F.profit : null;
+  const roi = F ? F.roi : null;
+  const annual = roi != null && months > 0 ? Math.pow(1 + roi, 12 / months) - 1 : null;
+  // Περιθώριο ασφαλείας: πόσο μπορεί να πέσει η τιμή πώλησης πριν το κέρδος γίνει μηδέν.
+  const safety = pre != null && arv ? pre / (arv * (1 - S.sellPct / 100)) : null;
+  const ppsmMain = l.price && main ? l.price / main : null;
+  const vsMarket = mk && ppsmMain ? ppsmMain / mk.psm - 1 : null;
+  // Βαθμός ευκαιρίας 0–100 = ROI (γεμίζει στο 40%) × ρευστότητα. Χωρίς ρευστότητα δεν ξεπερνά το 30, όσο μεγάλο κι αν είναι το ROI.
+  // Τα ακίνητα τραπεζών είναι κανονικά 30–60% κάτω από τον μέσο όρο της αγοράς. «Ύποπτα φθηνό» μόνο όταν κοστίζει λιγότερο
+  // από τη μισή τιμή ανά m² των άλλων αγγελιών Intrum του ίδιου δήμου (με 5+ αγγελίες), ή πάνω από 75% κάτω από την αγορά:
+  // συνήθως κρυφό πρόβλημα ή λάθος δεδομένων, ο βαθμός μειώνεται 25%.
+  const peers = AUTO[l.area?.slug];
+  const vsPeers = peers && peers.n >= 5 && ppsmMain ? ppsmMain / peers.med - 1 : null;
+  const doubt = (vsPeers != null && vsPeers < -0.5) || (vsMarket != null && vsMarket < -0.75);
+  const score = roi == null ? null : Math.round(100 * Math.max(0, Math.min(1, roi / 0.4)) * (0.3 + 0.7 * liq.score / 100) * (doubt ? 0.75 : 1));
+  const buyCost = F ? F.bc : null;
+  // Μέγιστη προσφορά: η τιμή αγοράς που δίνει ακριβώς τον στόχο ROI (το ROI πέφτει όσο ανεβαίνει η τιμή, άρα διχοτόμηση).
+  let maxOffer = null;
+  if (arv != null) {
+    const r = S.targetRoi / 100, ok = (b) => { const f = fin(b); return f.roi != null && f.roi >= r; };
+    if (ok(1)) { let lo = 1, hi = arv; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; } maxOffer = lo; }
+  }
+  const underOffer = /ΠΡΟΣΦΟΡ/i.test(l.badge || "");
+  // Νούμερα που το ίδιο το μοντέλο αμφισβητεί: πολύ κάτω από την αγορά, πολύ δύσκολη πώληση ή αυτόματη τιμή πώλησης.
+  const shaky = doubt || liq.level === "low" || (!!arv0.auto && o.arv == null);
+  const ph = l.priceHistory || [];
+  const drop = ph.length > 1 && ph[ph.length - 1].price < ph[0].price ? 1 - ph[ph.length - 1].price / ph[0].price : 0;
+  const isNew = /ΝΕΑ ΠΡΟΣΘΗΚΗ/i.test(l.badge || "") || (l.firstSeen && BASELINE && l.firstSeen > BASELINE && (Date.now() - Date.parse(l.firstSeen)) / 864e5 <= 7);
+  const flags = [];
+  const fv = FAV[l.code];
+  if (fv?.status) flags.push([FAV_STATUS[fv.status], fv.status === "rejected" ? "bad" : "good"]);
+  if (fv?.note) flags.push(["Σημείωση", ""]);
+  if (underOffer) flags.push(["Σε διαδικασία προσφοράς", "warn"]);
+  if (Object.keys(o).length) flags.push(["Δικές σου τιμές", "good"]);
+  if (fl.kind === "basement") flags.push(["Υπόγειο", "bad"]);
+  if (fl.kind === "ground") flags.push(["Ισόγειο", "warn"]);
+  if (cond === "heavy" && (/ημιτελ/i.test(l.title || "") || /σκελετό/.test(condWhy))) flags.push(["Ημιτελές", "warn"]);
+  if (l.year && l.year < 1985) flags.push([`${l.year}`, "warn"]);
+  if (l.priceOnRequest) flags.push(["Τιμή κατ' αίτηση", "warn"]);
+  if (arv0.auto) flags.push(["Αυτόματη τιμή πώλησης", ""]);
+  if (mk?.conflict) flags.push(["Ασάφεια περιοχής", "warn"]);
+  if (!arv0.psm) flags.push(["Χωρίς τιμή πώλησης", "bad"]);
+  if (main > 150) flags.push(["Μεγάλο", ""]);
+  if (doubt) flags.push(["Check it", "bad", "Ύποπτα φθηνό: κάτω από τη μισή τιμή ανά m² των άλλων ακινήτων τραπεζών του δήμου ή πάνω από 75% κάτω από την αγορά. Έλεγξε γιατί πριν από προσφορά· ο βαθμός μειώθηκε 25%."]);
+  if (drop > 0) flags.push([`−${(drop * 100).toFixed(0)}% τιμή`, "good"]);
+  if (isNew) flags.push(["Νέα", "good"]);
+  if (liq.level === "low") flags.push(["Δύσκολη πώληση", "bad"]);
+  return { l, o, mk, vsMarket, main, aux, effSqm, fl, cond, condWhy, arv0, adj, adjPct, arvPsm, arvAsk, arv, renoPsm, reno, renoTot, buy, buyCost, hold, sellCost, invested, F, pre, tax, profit, roi, underOffer, shaky, annual, maxOffer, drop, isNew, flags, kind, liq, months, score, safety, doubt, ppsm: l.price && main ? l.price / main : null };
+}
+
+function buildAuto() {
+  AUTO = {};
+  const add = (slug, name, v) => { if (!slug) return; (AUTO[slug] = AUTO[slug] || { name, vals: [] }).vals.push(v); };
+  for (const l of DATA) {
+    const main = mainSqmOf(l);
+    const f = floorOf(l);
+    if (!l.price || !main || f.kind === "basement" || kindOf(l) === "parking") continue;
+    const v = l.price / main;
+    add(l.area?.slug, l.area?.name, v);
+    add(l.region?.slug, l.region?.name, v);
+  }
+  for (const k in AUTO) { AUTO[k].med = Math.round(median(AUTO[k].vals)); AUTO[k].n = AUTO[k].vals.length; delete AUTO[k].vals; }
+}
+
+// ---------- Φίλτρα ----------
+const ATTICA = new Set(["athens-center", "athens-north", "athens-south", "athens-west", "athens-east", "piraeus", "piraeus-suburbs", "rest-of-attica", "argosaronikos-islands"]);
+function nomosOf(l) {
+  const r = l.region?.slug || "";
+  if (ATTICA.has(r)) return "attica";
+  if (r.startsWith("thessaloniki")) return "thess";
+  return "other";
+}
+function passes(c) {
+  const l = c.l, v = (id) => $(id).value, chk = (id) => $(id).checked;
+  const q = v("f-q").trim().toLowerCase();
+  if (q && ![l.title, l.code, l.address, l.region?.name, l.area?.name, l.neighborhood?.name].join(" ").toLowerCase().includes(q)) return false;
+  if (excludedRegions.has(l.region?.slug || "_")) return false;
+  if (v("f-nomos") && nomosOf(l) !== v("f-nomos")) return false;
+  if (v("f-pmin") && !(l.price >= +v("f-pmin"))) return false;
+  if (v("f-pmax") && !(l.price <= +v("f-pmax"))) return false;
+  if (v("f-smin") && !(c.main >= +v("f-smin"))) return false;
+  if (v("f-smax") && !(c.main <= +v("f-smax"))) return false;
+  if (v("f-roi") !== "" && (c.roi == null || !(c.roi * 100 >= +v("f-roi")))) return false;
+  if (v("f-profit") !== "" && (c.profit == null || !(c.profit >= +v("f-profit")))) return false;
+  if (v("f-liq") !== "" && !(c.liq.score >= +v("f-liq"))) return false;
+  if (v("f-score") !== "" && (c.score == null || !(c.score >= +v("f-score")))) return false;
+  if (v("f-type") && c.kind !== v("f-type")) return false;
+  if (!chk("f-showparking") && c.kind === "parking" && v("f-type") !== "parking") return false;
+  if (!chk("f-showoffer") && c.underOffer) return false;
+  if (!chk("f-showground") && c.fl.kind === "ground") return false;
+  if (!chk("f-showbasement") && c.fl.kind === "basement") return false;
+  if (!chk("f-showpor") && !l.price) return false;
+  if (chk("f-new") && !c.isNew) return false;
+  if (chk("f-drop") && !(c.drop > 0)) return false;
+  if (v("f-cash") && !(c.invested != null && c.invested <= +v("f-cash"))) return false;
+  if (!chk("f-job" + (c.cond === "heavy" && /ημιτελ|σκελετ/.test(c.condWhy) ? "unfinished" : c.cond))) return false;
+  if (chk("f-mine") && !OVR[l.id]) return false;
+  if (chk("f-fav") && !FAV[l.code]?.status) return false;
+  if (!chk("f-showrejected") && FAV[l.code]?.status === "rejected") return false;
+  return true;
+}
+
+// ---------- Οι 5 επιλογές μου ----------
+// Κωδικοί Intrum· τα νούμερα υπολογίζονται ζωντανά με τις τρέχουσες ρυθμίσεις.
+const PICKS = [
+  { code: "PHO-00249", label: "Η πιο ισορροπημένη",
+    why: "Άγιος Δημήτριος, 1ος όροφος σε μικρή τριώροφη πολυκατοικία, διαμπερές 2 υπνοδωματίων, στα €1.314/m² σε αγορά με 2.000+ αγγελίες. Η περιγραφή λέει ακριβώς τι θέλει (κουζίνα, μπάνιο, κουφώματα, θέρμανση, μόνωση), άρα το κόστος ανακαίνισης είναι προβλέψιμο. Το τελικό προϊόν (70 m², ανακαινισμένο) είναι ό,τι ψάχνει το μεγαλύτερο κοινό των νοτίων προαστίων.",
+    check: "Χωρίς ασανσέρ (ο 1ος δεν πειράζει). Κοινόχρηστα και κεντρική θέρμανση: ρώτα αν μπορεί να γίνει αυτονομία." },
+  { code: "SN1-01331", label: "Το μικρότερο ρίσκο κεφαλαίου",
+    why: "Περιστέρι, Άσπρα Χώματα: 61 m², γωνιακό και διαμπερές, με 2 μπαλκόνια, στα €75.000. Με συνολικό κεφάλαιο κάτω από €115.000 μπαίνεις σε μία από τις πιο ρευστές αγορές της Αθήνας (χιλιάδες αγγελίες διαμερισμάτων, μετρό). Ακόμα κι αν η τιμή πώλησης βγει 25% χαμηλότερα, δεν χάνεις.",
+    check: "Δεν δίνει έτος κατασκευής: ζήτα οικοδομική άδεια και δες αν είναι πριν το 1985 (στατικά, μόνωση)." },
+  { code: "SN1-00149", label: "Η μεγαλύτερη απόσταση από την αγορά",
+    why: "Πεύκη, 78 m², 2 υπνοδωμάτια, 7 λεπτά με τα πόδια από το μετρό ΚΑΤ, στα €1.551/m², σε δήμο όπου τα διαμερίσματα ζητούν πάνω από διπλάσια (δες «vs αγορά»). Τα βόρεια προάστια έχουν σταθερή ζήτηση από οικογένειες. Εδώ το περιθώριο αντέχει ακόμα και αν η ανακαίνιση βγει πλήρης.",
+    check: "Λεωφόρος Ειρήνης (θόρυβος, πρόσοψη ή πίσω πλευρά;), ενεργειακή κλάση Η και χωρίς έτος: πιθανότατα κτίριο του '70. Υπολόγισε πλήρη ανακαίνιση και δες αν έχει ασανσέρ (4ος όροφος)." },
+  { code: "SN1-0034388", label: "Η «σίγουρη» της Θεσσαλονίκης",
+    why: "Εύοσμος, 79 m², κτίριο 2007 με διπλά τζάμια και διπλή πρόσοψη, στα €1.127/m². Θέλει μόνο ελαφριά ανακαίνιση (βάψιμο, δάπεδα, κουζίνα), άρα ο χρόνος είναι μικρός και το ρίσκο κατασκευής σχεδόν μηδενικό. Το ROI είναι χαμηλότερο, αλλά είναι το πιο προβλέψιμο της λίστας και διασπείρει τον κίνδυνο εκτός Αθήνας.",
+    check: "Ο Εύοσμος είναι αγορά πρώτης κατοικίας με χαμηλές τιμές: μην ξεπεράσεις τα ~€2.000/m² στην πώληση." },
+  { code: "PG-0500 (PHO-00292)", label: "Το μεγαλύτερο upside, με προϋποθέσεις",
+    why: "Γλυφάδα, Τερψιθέα: οροφοδιαμέρισμα 75 m² στον 3ο, διαμπερές, με 2 μπαλκόνια, κτίριο 1983, στα €1.867/m², σε περιοχή που ανακαινισμένα πουλάνε €4.500+. Η Γλυφάδα πουλιέται πάντα και το τελικό εισιτήριο είναι ακόμα σε λογικό εύρος.",
+    check: "Είναι 66% κάτω από την αγορά, που είναι συνήθως σημάδι κάποιου προβλήματος. Πριν από οτιδήποτε: νομικός έλεγχος (βάρη, συνιδιοκτησία, κατάληψη), αυτοψία για υγρασία και στατικά στο δώμα." },
+];
+function renderPicks() {
+  const byCode = new Map(DATA.map((l) => [l.code, l]));
+  const cards = PICKS.map((p, i) => {
+    const l = byCode.get(p.code);
+    if (!l) return el("div", { class: "pick" }, el("span", { class: "rank" }, `${i + 1} · ${p.label}`), el("p", { class: "note" }, `Η αγγελία ${p.code} δεν είναι πια διαθέσιμη στο Intrum.`));
+    const c = calc(l);
+    return el("div", { class: "pick", tabindex: "0", role: "button", onclick: () => openDrawer(c), onkeydown: (e) => { if (e.key === "Enter") openDrawer(c); } },
+      el("span", { class: "rank" }, `${i + 1} · ${p.label}`),
+      el("h3", {}, l.title),
+      el("div", { class: "nums" },
+        el("span", {}, "Βαθμός ", scoreEl(c.score)),
+        el("span", {}, "Τιμή ", el("b", {}, eur(l.price))),
+        el("span", {}, "ROI ", el("b", { class: roiClass(c) }, pct(c.roi))),
+        el("span", {}, "Κέρδος ", el("b", { class: c.profit > 0 ? (c.shaky ? "dim" : "pos") : "neg" }, eur(c.profit))),
+        el("span", {}, "Αντοχή ", el("b", { class: safetyClass(c.safety) }, safetyText(c.safety)))),
+      c.underOffer ? el("p", { class: "check" }, "Προσοχή: η αγγελία είναι «σε διαδικασία προσφοράς», άρα μπορεί να κλείσει σύντομα.") : null,
+      el("p", {}, p.why),
+      el("p", { class: "check" }, "Έλεγξε: " + p.check));
+  });
+  $("pickgrid").replaceChildren(...cards);
+}
+
+// ---------- Πίνακας ----------
+// Οι στήλες της απόφασης πρώτα (βαθμός, ROI, κέρδος, προσφορά, αντοχή), οι βοηθητικές μετά.
+const COLS = [
+  ["title", "Ακίνητο", null],
+  ["price", "Τιμή", (c) => c.l.price ?? -1, "Ζητούμενη τιμή στο Intrum"],
+  ["score", "Βαθμός", (c) => c.score ?? -1, "Βαθμός ευκαιρίας 0–100 = ROI × ρευστότητα"],
+  ["roi", "ROI", (c) => c.roi ?? -1e12, "Καθαρό κέρδος προς τα χρήματα που βάζεις"],
+  ["profit", "Κέρδος", (c) => c.profit ?? -1e12, "Καθαρό κέρδος μετά από φόρο"],
+  ["cash", "Κεφάλαιο", (c) => c.invested ?? -1, "Πόσα χρήματα βάζεις εσύ: αγορά, κόστη αγοράς, ανακαίνιση και κράτηση, μείον το δάνειο"],
+  ["maxOffer", "Μέγ. προσφορά", (c) => c.maxOffer ?? -1e12, "Η υψηλότερη τιμή αγοράς που πιάνει τον στόχο ROI"],
+  ["safety", "Αντοχή", (c) => c.safety ?? -9, "Πόσο μπορεί να πέσει η τιμή πώλησης πριν μηδενιστεί το κέρδος"],
+  ["liq", "Ρευστότητα", (c) => c.liq.score, "Πόσο εύκολα πουλιέται μετά την ανακαίνιση, 0–100"],
+  ["main", "m²", (c) => c.main, "Κύριοι χώροι"],
+  ["ppsm", "€/m²", (c) => c.ppsm ?? -1, "Ζητούμενη τιμή ανά m² κύριων χώρων"],
+  ["vsMarket", "vs αγορά", (c) => c.vsMarket ?? 9, "Ζητούμενη τιμή ανά m² σε σχέση με τη μέση τιμή της περιοχής"],
+  ["arv", "Τιμή πώλησης", (c) => c.arv ?? -1, "Εκτιμώμενη τιμή πώλησης μετά την ανακαίνιση"],
+  ["reno", "Ανακαίνιση", (c) => c.renoTot, "Κόστος ανακαίνισης με απρόβλεπτα"],
+];
+const scoreLevel = (v) => v == null ? "" : v >= 60 ? "hi" : v >= 35 ? "mid" : "lo";
+// Φανάρι: πράσινο = πιάνει τον στόχο, κίτρινο = θετικό αλλά κάτω από τον στόχο, κόκκινο = ζημιά.
+const roiClass = (c) => c.roi == null ? "" : c.shaky && c.roi > 0 ? "dim" : c.roi >= S.targetRoi / 100 ? "pos" : c.roi >= 0 ? "mid" : "neg";
+const safetyClass = (v) => v == null ? "" : v >= 0.2 ? "pos" : v >= 0.1 ? "mid" : "neg";
+const scoreEl = (v) => el("span", { class: "score " + scoreLevel(v), style: `--w:${v ?? 0}%` }, v ?? "—");
+const VERDICT = { hi: "Καλή ευκαιρία", mid: "Θέλει έλεγχο", lo: "Δεν βγαίνει" };
+const safetyText = (v) => v == null ? "—" : v <= 0 ? "0%" : Math.round(v * 100) + "%";
+// Η μέγιστη προσφορά δεν εμφανίζεται ποτέ πάνω από τη ζητούμενη τιμή: πάνω από αυτήν δεν έχει νόημα να προσφέρεις.
+// Κάτω από τη ζητούμενη δείχνει και πόση έκπτωση πρέπει να πετύχεις στη διαπραγμάτευση.
+const offerText = (c) => !(c.maxOffer > 0) ? "—" : !c.l.price ? eur(c.maxOffer) : c.maxOffer >= c.l.price ? "η ζητούμενη"
+  : el("span", { title: "Έκπτωση που χρειάζεται από τη ζητούμενη τιμή" }, eur(c.maxOffer), el("small", { class: "gap" }, ` −${Math.round((1 - c.maxOffer / c.l.price) * 100)}%`));
+function renderHead() {
+  $("thead").replaceChildren(...COLS.map(([k, label, get, help]) => {
+    const th = el("th", { class: (k === "title" ? "" : "num ") + "c-" + k, scope: "col" });
+    if (!get) { th.append(label); return th; }
+    if (sortKey === k) th.setAttribute("aria-sort", sortDir < 0 ? "descending" : "ascending");
+    th.append(el("button", { type: "button", class: "sortbtn", title: help || null,
+      onclick: () => { sortDir = sortKey === k ? -sortDir : (k === "vsMarket" ? 1 : -1); sortKey = k; persist(); render(); $("thead").querySelector(".c-" + k + " button").focus(); } }, label));
+    return th;
+  }));
+}
+function row(c) {
+  const l = c.l;
+  const loc = [l.neighborhood?.name, l.area?.name, l.region?.name].filter(Boolean).join(", ");
+  const dimmed = (good) => good ? (c.shaky ? "dim" : "pos") : "";
+  const cell = {
+    title: () => el("td", { class: "title c-title" }, el("div", { class: "tt" },
+      l.image ? el("img", { class: "thumb", src: l.image, alt: "", loading: "lazy", onerror: (e) => e.target.replaceWith(el("span", { class: "thumb" })) }) : el("span", { class: "thumb" }),
+      el("div", {}, el("b", {}, l.title), el("small", {}, loc || "—", " · ", l.code),
+        el("div", { class: "flags" }, c.flags.map(([t, k, tip]) => el("span", { class: "flag " + k, title: tip || null }, t)))))),
+    price: () => el("td", { class: "num c-price" }, l.price ? eur(l.price) : "κατ' αίτηση"),
+    main: () => el("td", { class: "num c-main" }, num(c.main)),
+    ppsm: () => el("td", { class: "num c-ppsm" }, num(c.ppsm)),
+    vsMarket: () => el("td", { class: "num c-vsMarket " + (c.vsMarket < -0.5 ? "" : c.vsMarket < -0.2 ? "pos" : c.vsMarket > 0 ? "neg" : ""), title: c.mk ? `Αγορά ${c.mk.name} (${c.mk.src}): €${nf.format(c.mk.psm)}/m²` : null }, c.vsMarket == null ? "—" : (c.vsMarket > 0 ? "+" : "−") + Math.abs(c.vsMarket * 100).toFixed(0) + "%"),
+    arv: () => el("td", { class: "num c-arv" }, eur(c.arv)),
+    reno: () => el("td", { class: "num c-reno" }, eur(c.renoTot)),
+    profit: () => el("td", { class: "num c-profit " + (c.profit > 0 ? dimmed(true) : c.profit < 0 ? "neg" : ""), title: c.shaky && c.profit > 0 ? "Αβέβαιο: δες τις ετικέτες" : null }, eur(c.profit)),
+    roi: () => el("td", { class: "num c-roi " + roiClass(c) }, pct(c.roi)),
+    cash: () => el("td", { class: "num c-cash" }, eur(c.invested)),
+    liq: () => el("td", { class: "num c-liq", title: `${LIQ_LABEL[c.liq.level]} ρευστότητα · πώληση σε ~${c.liq.months} μήνες` + (c.liq.why.length ? "\n" + c.liq.why.map(([p, t]) => `${p} ${t}`).join("\n") : "") }, el("span", { class: "liq " + c.liq.level }, c.liq.score)),
+    score: () => el("td", { class: "num c-score" }, scoreEl(c.score)),
+    maxOffer: () => el("td", { class: "num c-maxOffer" }, offerText(c)),
+    safety: () => el("td", { class: "num c-safety " + safetyClass(c.safety) }, safetyText(c.safety)),
+  };
+  const tr = el("tr", { tabindex: "0", onclick: () => openDrawer(c), onkeydown: (e) => { if (e.key === "Enter") openDrawer(c); } },
+    COLS.map(([k]) => cell[k]()));
+  return tr;
+}
+function render() {
+  const all = DATA.map(calc);
+  ROWS = all.filter(passes);
+  const get = COLS.find(([k]) => k === sortKey)?.[2] || ((c) => c.roi);
+  ROWS.sort((a, b) => (get(a) - get(b)) * sortDir);
+  const good = ROWS.filter((c) => c.roi >= S.targetRoi / 100);
+  const byLevel = { hi: 0, mid: 0, lo: 0 };
+  for (const c of ROWS) if (c.score != null) byLevel[scoreLevel(c.score)]++;
+  const noScore = ROWS.length - byLevel.hi - byLevel.mid - byLevel.lo;
+  $("stats").replaceChildren(...[
+    el("div", { class: "stat" }, el("b", {}, nf.format(ROWS.length)), el("span", {}, `από ${nf.format(DATA.length)} αγγελίες`)),
+    el("div", { class: "stat" }, el("b", { class: "pos" }, nf.format(byLevel.hi)), el("span", {}, "καλές ευκαιρίες (60+)")),
+    el("div", { class: "stat" }, el("b", { class: "mid" }, nf.format(byLevel.mid)), el("span", {}, "θέλουν έλεγχο")),
+    el("div", { class: "stat" }, el("b", { class: "neg" }, nf.format(byLevel.lo)), el("span", {}, "δεν βγαίνουν")),
+    noScore ? el("div", { class: "stat" }, el("b", {}, nf.format(noScore)), el("span", {}, "χωρίς τιμή")) : null,
+    el("div", { class: "stat" }, el("b", { class: good.length ? "pos" : "" }, nf.format(good.length)), el("span", {}, `με ROI ≥ ${pn(S.targetRoi)}%`)),
+    (() => { const m = medianAny(ROWS.map((c) => c.roi)); return el("div", { class: "stat" }, el("b", { class: m == null ? "" : m >= S.targetRoi / 100 ? "pos" : m >= 0 ? "mid" : "neg" }, pct(m)), el("span", {}, "διάμεσο ROI")); })(),
+  ].filter(Boolean));
+  const nAct = activeFilters().length;
+  $("fclear").hidden = !nAct;
+  $("fclear").textContent = `Καθαρισμός φίλτρων (${nAct})`;
+  $("ftoggle").textContent = nAct ? `Φίλτρα (${nAct})` : "Φίλτρα";
+  $("fdone").textContent = `Εμφάνιση ${nf.format(ROWS.length)} αποτελεσμάτων`;
+  $("qopen").replaceChildren(...(profileName ? [`Προφίλ: ${profileName}`] : ["Ερωτηματολόγιο"]));
+  fitToolbar();
+  renderView();
+  renderRegions();
+}
+// Μόνο η προβολή που φαίνεται: ο πίνακας και ο χάρτης πάγωναν το κινητό χωρίς να τους βλέπει κανείς.
+function renderView() { ({ simple: renderSimple, list: renderTable, map: drawMap })[view](); }
+function renderTable() {
+  renderHead();
+  renderPicks();
+  const body = ROWS.slice(0, shown).map(row);
+  if (!ROWS.length) body.push(el("tr", {}, el("td", { colspan: COLS.length, class: "empty" }, emptyState())));
+  if (ROWS.length > shown) body.push(el("tr", { class: "more-row" }, el("td", { colspan: COLS.length },
+    el("button", { type: "button", onclick: () => { shown += 200; render(); } }, `Εμφάνιση περισσότερων (${nf.format(ROWS.length - shown)} ακόμα)`))));
+  $("tbody").replaceChildren(...body);
+}
+
+// Απλή προβολή: μόνο όσα αξίζουν (βαθμός 35+), καλύτερα πρώτα, ανεξάρτητα από την ταξινόμηση του πίνακα.
+function card(c) {
+  const l = c.l, lvl = scoreLevel(c.score), st = FAV[l.code]?.status;
+  const tags = [c.underOffer && ["Σε διαδικασία προσφοράς", "warn"], c.doubt && ["Check it", "bad"], c.shaky && ["Αβέβαια νούμερα", ""]].filter(Boolean);
+  const fig = (label, value, cls) => el("div", {}, label, el("b", { class: cls || null }, value));
+  // Το μαύρο κουμπί βάζει ή βγάζει το «Παρακολουθώ»· αν το ακίνητο έχει προχωρήσει (είδα, προσφορά), ανοίγει την καρτέλα του.
+  const follow = (e) => {
+    e.stopPropagation();
+    if (st && st !== "watch") return openDrawer(c);
+    setFav(l.code, { status: st ? undefined : "watch" });
+    document.querySelector(`[data-follow="${CSS.escape(l.code)}"]`)?.focus();
+  };
+  return el("article", { class: "card", onclick: () => openDrawer(c) },
+    el("div", { class: l.image ? "cimg" : "cimg nophoto" }, l.image ? el("img", { src: l.image, alt: "", loading: "lazy", onerror: (e) => { e.target.parentNode.classList.add("nophoto"); e.target.remove(); } }) : null, el("span", { class: "cverdict " + lvl }, VERDICT[lvl])),
+    el("div", { class: "cbody" },
+      el("div", { class: "cprice" }, eur(l.price)),
+      el("h3", {}, l.title),
+      el("div", { class: "cloc" }, [l.neighborhood?.name, l.area?.name].filter(Boolean).join(", ") || "—"),
+      tags.length ? el("div", { class: "flags" }, tags.map(([t, k]) => el("span", { class: "flag " + k }, t))) : null,
+      el("div", { class: "cnums" }, fig("Κέρδος", eur(c.profit), c.shaky ? "dim" : "pos"), fig("Κεφάλαιο", eur(c.invested)), fig("Βαθμός", c.score, lvl === "hi" ? "pos" : "mid")),
+      el("div", { class: "cact" },
+        el("button", { type: "button", "aria-label": `Ανάλυση: ${l.title}` }, "Ανάλυση"),
+        el("button", { type: "button", class: "primary", "data-follow": l.code, "aria-pressed": st ? "true" : null, onclick: follow }, st ? "✓ " + FAV_STATUS[st] : "Παρακολούθηση"))));
+}
+function renderSimple() {
+  const best = ROWS.filter((c) => c.score >= 35 && FAV[c.l.code]?.status !== "rejected").sort((a, b) => b.score - a.score);
+  const rest = ROWS.length - best.length, good = best.filter((c) => c.score >= 60).length, check = best.length - good;
+  const split = best.length ? `${nf.format(good)} ${good === 1 ? "καλή ευκαιρία" : "καλές ευκαιρίες"} και ${nf.format(check)} που ${check === 1 ? "θέλει" : "θέλουν"} έλεγχο. ` : "";
+  $("simpleview").replaceChildren(
+    el("div", { class: "sintro" },
+      el("div", {}, el("h2", {}, best.length === 1 ? "1 ακίνητο αξίζει να το δεις" : `${nf.format(best.length)} ακίνητα αξίζουν να τα δεις`),
+        el("p", {}, split + (profileName ? `Με τα κόστη και τα κριτήρια του προφίλ «${profileName}».` : "Με τις γενικές ρυθμίσεις. Συμπλήρωσε το ερωτηματολόγιο για να βγουν με τα δικά σου κόστη."))),
+      rest ? el("button", { type: "button", onclick: () => setView("list") }, `Δες και τα άλλα ${nf.format(rest)} στον πίνακα`) : null),
+    best.length ? el("div", { class: "cards" }, best.slice(0, shown).map(card)) : el("div", { class: "empty" }, ROWS.length ? "Κανένα ακίνητο δεν βγαίνει με αυτά τα κριτήρια. Δοκίμασε χαμηλότερο ROI ή μεγαλύτερο κεφάλαιο στο ερωτηματολόγιο." : emptyState()));
+}
+
+// Άδειο αποτέλεσμα: δείξε ποια φίλτρα είναι ενεργά, για να φαίνεται τι τα απέκλεισε όλα.
+function activeFilters() {
+  const active = [];
+  for (const id of FILTER_IDS) {
+    const f = $(id);
+    if (f.type === "checkbox") {
+      const lab = f.closest("label").textContent.trim();
+      if (f.checked !== (DEFAULT_ON.has(id))) active.push(f.checked ? `Μόνο: ${lab}` : `Κρυμμένα: ${lab}`);
+    } else if (f.value) {
+      const lab = f.closest("label").querySelector("span").textContent;
+      active.push(`${lab}: ${f.tagName === "SELECT" ? f.selectedOptions[0].textContent : f.value}`);
+    }
+  }
+  if (excludedRegions.size) active.push(`${excludedRegions.size} περιοχές εκτός`);
+  return active;
+}
+function emptyState() {
+  const active = activeFilters();
+  return [el("b", {}, "Κανένα ακίνητο με αυτά τα φίλτρα."), active.length ? el("ul", {}, active.map((t) => el("li", {}, t))) : null,
+    el("button", { type: "button", onclick: () => $("f-reset").click() }, "Καθαρισμός φίλτρων")];
+}
+
+// Οι ρυθμίσεις εφαρμόζονται καθώς πληκτρολογείς (με μικρή καθυστέρηση), ώστε ένα κλικ σε ακίνητο αμέσως μετά να μη χάνεται.
+let rerenderTimer = null;
+function rerenderSoon() { clearTimeout(rerenderTimer); rerenderTimer = setTimeout(render, 250); }
+
+// ---------- Περιοχές ----------
+function buildRegions() {
+  const m = new Map();
+  for (const l of DATA) { const k = l.region?.slug || "_"; const r = m.get(k) || { slug: k, name: l.region?.name || "Χωρίς περιοχή", n: 0 }; r.n++; m.set(k, r); }
+  REGIONS = [...m.values()].sort((a, b) => b.n - a.n);
+}
+function renderRegions() {
+  const q = $("f-rq").value.trim().toLowerCase();
+  const nm = $("f-nomos").value;
+  $("f-regions").replaceChildren(...REGIONS.filter((r) => (!q || r.name.toLowerCase().includes(q)) && (!nm || nomosOf({ region: { slug: r.slug } }) === nm)).map((r) =>
+    el("label", { class: "check" }, el("input", { type: "checkbox", autocomplete: "off", checked: !excludedRegions.has(r.slug), onchange: (e) => { e.target.checked ? excludedRegions.delete(r.slug) : excludedRegions.add(r.slug); shown = 100; persist(); render(); } }),
+      el("span", {}, r.name), el("span", { class: "cnt" }, r.n))));
+}
+$("f-rq").addEventListener("input", renderRegions);
+$("reg-all").addEventListener("click", () => { excludedRegions.clear(); persist(); render(); });
+$("reg-none").addEventListener("click", () => { excludedRegions = new Set(REGIONS.map((r) => r.slug)); persist(); render(); });
+
+// ---------- Πίνακας τιμών πώλησης ----------
+function renderArv() {
+  if (!$("arvbox").open) return; // 354 πεδία: μόνο όταν ανοίξει ο πίνακας
+  const q = $("arv-q").value.trim().toLowerCase();
+  const groups = new Map();
+  for (const l of DATA) {
+    if (!l.region?.slug) continue;
+    const g = groups.get(l.region.slug) || { region: l.region, areas: new Map() };
+    if (l.area?.slug) g.areas.set(l.area.slug, l.area);
+    groups.set(l.region.slug, g);
+  }
+  const input = (slug, placeholder, name) => el("input", { type: "number", step: "50", min: "0", "aria-label": `Τιμή πώλησης €/m² για ${name}`, value: ARV[slug] ?? "", placeholder: placeholder ? nf.format(placeholder) : "",
+    oninput: (e) => { const v = e.target.value; if (v === "") delete ARV[slug]; else if (isFinite(+v)) ARV[slug] = +v; else return; persist(); rerenderSoon(); } });
+  const t = el("table", { class: "arv-t" });
+  const tb = el("tbody");
+  const sorted = [...groups.values()].sort((a, b) => (AUTO[b.region.slug]?.n || 0) - (AUTO[a.region.slug]?.n || 0));
+  const info = (st) => st ? `Intrum €${nf.format(st.med)} (${st.n})` : null;
+  for (const g of sorted) {
+    const areas = [...g.areas.values()].sort((a, b) => (AUTO[b.slug]?.n || 0) - (AUTO[a.slug]?.n || 0));
+    const match = (n) => !q || n.toLowerCase().includes(q);
+    const visAreas = areas.filter((a) => match(a.name) || match(g.region.name));
+    if (!match(g.region.name) && !visAreas.length) continue;
+    const ra = AUTO[g.region.slug], spi = SPI.regions?.[g.region.slug];
+    tb.append(el("tr", {}, el("td", {}, el("b", {}, g.region.name), el("div", { class: "note" }, [info(ra), spi ? `Spitogatos €${nf.format(spi)}` : null].filter(Boolean).join(" · "))),
+      el("td", {}, input(g.region.slug, spi ? spi * (1 + S.spiPremium / 100) : ra ? ra.med * (1 + S.autoUplift / 100) : null, g.region.name))));
+    for (const a of visAreas) {
+      const mk = marketFor({ region: g.region, area: a });
+      tb.append(el("tr", {}, el("td", { style: "padding-left:14px" }, a.name, el("div", { class: "note" }, [info(AUTO[a.slug]), mk ? `${mk.src} €${nf.format(mk.psm)}` : null].filter(Boolean).join(" · "))), el("td", {}, input(a.slug, mk ? mk.psm * (1 + S.spiPremium / 100) : null, a.name))));
+    }
+  }
+  t.append(tb);
+  t.querySelectorAll("input").forEach((i) => { i.style.minHeight = "30px"; });
+  $("arv-table").replaceChildren(t);
+}
+$("arv-q").setAttribute("aria-label", "Φίλτρο περιοχών στον πίνακα τιμών πώλησης");
+$("arv-q").addEventListener("input", renderArv);
+$("arvbox").addEventListener("toggle", renderArv);
+
+// Μπροστά μόνο όσα αλλάζουν από επενδυτή σε επενδυτή· όλα τα άλλα στις «Περισσότερες ρυθμίσεις».
+const BASIC = new Set(["discount", "loanPct", "renoLight", "renoMedium", "renoHeavy", "targetRoi"]);
+function renderAssumptions() {
+  const field = (k, label, help) => el("label", { class: "field" }, el("span", { title: help || "" }, label + (help ? " ⓘ" : "")),
+    el("input", { type: "number", step: "any", id: "s-" + k, value: S[k], oninput: (e) => { const v = e.target.value === "" ? DEFAULTS[k] : +e.target.value; if (v === S[k] || !isFinite(v)) return; S[k] = v; persist(); rerenderSoon(); } }));
+  $("assump-inner").replaceChildren(
+    el("div", { class: "field" }, el("span", {}, "Αγοράζω ως (φόρος στο κέρδος)"),
+      el("div", { class: "btnrow", role: "group", "aria-label": "Αγοράζω ως" },
+        ...[["Ιδιώτης 15%", 15], ["Ιδιώτης 0%", 0], ["Εταιρεία 22%", 22]].map(([t, v]) => el("button", { type: "button", "aria-pressed": String(S.taxPct === v),
+          onclick: () => { S.taxPct = v; persist(); renderAssumptions(); render(); } }, t)))),
+    field("loanPct", "Δάνειο (% της τιμής, 0 = μετρητά)"),
+    field("discount", "Έκπτωση που θα πετύχεις στην αγορά (%)"),
+    el("div", { class: "field" }, el("span", {}, "Ανακαίνιση (€/m²)"),
+      el("div", { class: "row3" }, field("renoLight", "Ελαφριά"), field("renoMedium", "Μέτρια"), field("renoHeavy", "Πλήρης"))),
+    field("targetRoi", "Στόχος ROI (%)"),
+    el("button", { type: "button", onclick: () => { Object.assign(S, DEFAULTS); persist(); renderAssumptions(); render(); } }, "Επαναφορά όλων των ρυθμίσεων"));
+  $("assump-adv").replaceChildren(...ASSUMPTIONS.map(([group, rows]) => [group, rows.filter(([k]) => !BASIC.has(k))]).filter(([, rows]) => rows.length)
+    .map(([group, rows]) => el("div", { class: "field" }, el("div", { class: "eyebrow" }, group), ...rows.map(([k, label, , help]) => field(k, label, help)))));
+}
+
+// ---------- Συρτάρι ----------
+// Το συρτάρι είναι inert όταν είναι κλειστό· όταν κλείνει, η εστίαση γυρνά εκεί που ήταν.
+let lastFocus = null;
+function closeDrawer() {
+  const d = $("drawer");
+  if (!d.classList.contains("open")) return;
+  d.classList.remove("open"); $("scrim").classList.remove("open"); d.inert = true;
+  history.replaceState(null, "", location.pathname);
+  if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+}
+$("scrim").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { if ($("drawer").classList.contains("open")) closeDrawer(); else if (document.body.classList.contains("filters-open")) setFilters(false); }
+});
+$("drawer").addEventListener("keydown", (e) => {
+  if (e.key !== "Tab") return;
+  const f = [...$("drawer").querySelectorAll("button, a[href], input, summary, [tabindex]:not([tabindex='-1'])")].filter((x) => x.offsetParent !== null);
+  if (!f.length) return;
+  if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+  else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+});
+// Σύνοψη & ανάλυση ενός ακινήτου· ξαναχτίζεται όταν αλλάζεις τις δικές σου τιμές.
+function summaryNodes(c) {
+  const l = c.l, o = c.o;
+  const pairs = (rows) => el("dl", {}, rows.filter(Boolean).flatMap(([k, v, total]) => [el("dt", { class: total ? "total" : "" }, k), el("dd", { class: total ? "total" : "" }, v)]));
+  const why = [c.doubt ? "είναι ύποπτα φθηνό (κάτω από τη μισή τιμή ανά m² των άλλων ακινήτων τραπεζών του δήμου ή πάνω από 75% κάτω από την αγορά), που συνήθως σημαίνει κρυφό πρόβλημα ή λάθος στα στοιχεία· γι' αυτό ο βαθμός μειώθηκε 25%" : null,
+    c.liq.level === "low" ? "η πώληση μετά την ανακαίνιση θα είναι δύσκολη" : null,
+    c.arv0.auto && o.arv == null ? "η τιμή πώλησης είναι αυτόματη εκτίμηση" : null].filter(Boolean);
+  return [
+    c.underOffer ? el("p", { class: "alert" }, "Η αγγελία είναι «σε διαδικασία προσφοράς» στο Intrum: κάποιος έχει ήδη κάνει προσφορά και μπορεί να κλείσει σύντομα.") : null,
+    c.shaky ? el("p", { class: "alert" }, `Αβέβαια νούμερα: ${why.join("· ")}. Μην τα εμπιστευτείς πριν το ελέγξεις.`) : null,
+    c.score != null ? el("p", { class: "verdict " + scoreLevel(c.score) }, el("b", {}, `${VERDICT[scoreLevel(c.score)]} · βαθμός ${c.score}. `),
+      c.safety > 0 ? `Η τιμή πώλησης μπορεί να πέσει έως ${Math.round(c.safety * 100)}% (στα ${eur(c.arv * (1 - c.safety))}) πριν έχεις ζημιά.` : "Με αυτές τις τιμές έχεις ήδη ζημιά.") : null,
+    el("div", { class: "facts" + (c.shaky ? " shaky" : "") },
+      el("div", { class: "fact" }, el("span", { class: "eyebrow" }, "Κέρδος"), el("b", { class: c.profit > 0 ? "pos" : "neg" }, eur(c.profit))),
+      el("div", { class: "fact" }, el("span", { class: "eyebrow" }, S.loanPct > 0 ? "ROI ιδίων" : "ROI"), el("b", { class: roiClass(c) }, pct(c.roi)), c.shaky ? null : el("span", { class: "note" }, `${pct(c.annual)} ετήσιο`)),
+      el("div", { class: "fact" }, el("span", { class: "eyebrow" }, "Μέγ. προσφορά"), el("b", {}, offerText(c)), el("span", { class: "note" }, `για ROI ${pn(S.targetRoi)}%`))),
+    el("div", { class: "liqbox " + c.liq.level },
+      el("div", {}, el("span", { class: "eyebrow" }, "Ρευστότητα"), " ", el("b", {}, `${c.liq.score}/100 · ${LIQ_LABEL[c.liq.level]}`), el("span", { class: "note" }, ` · πώληση σε ~${c.liq.months} μήνες · βαθμός ευκαιρίας ${c.score ?? "—"}/100`)),
+      c.liq.why.length ? el("ul", {}, c.liq.why.map(([p, t]) => el("li", {}, `${p} · ${t}`))) : el("p", { class: "note" }, "Κανένας παράγοντας που δυσκολεύει την πώληση.")),
+    c.arv0.auto && o.arv == null ? el("p", { class: "alert" }, "Η τιμή πώλησης είναι αυτόματη εκτίμηση από τις αγγελίες Intrum. Βάλε δική σου τιμή πώλησης παρακάτω ή για την περιοχή στις «Περισσότερες ρυθμίσεις → Τιμή πώλησης ανά περιοχή».") : null,
+    !c.arv0.psm && o.arv == null ? el("p", { class: "alert" }, "Δεν υπάρχει τιμή πώλησης για την περιοχή. Βάλε δική σου τιμή πώλησης παρακάτω.") : null,
+    el("div", { class: "eyebrow" }, "Ανάλυση"),
+    pairs([
+      ["Ζητούμενη τιμή", l.price ? eur(l.price) : "κατόπιν αιτήματος"],
+      o.buy != null ? ["Τιμή αγοράς (δική σου)", eur(c.buy)] : S.discount ? [`Τιμή αγοράς (${S.discount > 0 ? "−" : "+"}${pn(Math.abs(S.discount))}%)`, eur(c.buy)] : null,
+      [`Κόστη αγοράς (${pn(S.buyPct)}% + €${nf.format(S.buyFixed)})`, eur(c.buyCost)],
+      o.reno != null ? ["Ανακαίνιση (δική σου τιμή)", eur(c.renoTot)] : [`Ανακαίνιση: ${COND_LABEL[c.cond]} (${c.condWhy}) €${nf.format(c.renoPsm)}/m² + ${pn(S.contingency)}% απρόβλεπτα`, eur(c.renoTot)],
+      [`Κράτηση ${pn(c.months)} μήνες (${pn(S.renoMonths)} έργο + ${pn(c.liq.months)} πώληση)`, eur(c.hold)],
+      c.F && c.F.loan ? [`Τόκοι δανείου ${eur(c.F.loan)} (${pn(S.loanRate)}% για ${pn(c.months)} μήνες) + έξοδα ${pn(S.loanFees)}%`, eur(c.F.interest + c.F.loanFee)] : null,
+      c.F && c.F.loan ? ["Συνολικό κόστος", eur(c.F.cost)] : null,
+      c.F && c.F.loan ? ["Μείον δάνειο", "−" + eur(c.F.loan)] : null,
+      [c.F && c.F.loan ? "Δικά σου χρήματα" : "Συνολική επένδυση", eur(c.invested), true],
+      o.arv != null ? ["Τιμή πώλησης (δική σου)", eur(c.arv)] : [`Τιμή πώλησης: €${num(c.arvPsm)}/m² × ${num(c.effSqm)} m²`, eur(c.arvAsk)],
+      o.arv == null && S.sellNeg ? [`Διαπραγμάτευση στην πώληση −${pn(S.sellNeg)}%`, "−" + eur(c.arvAsk - c.arv)] : null,
+      [`Κόστη πώλησης`, "−" + eur(c.sellCost)],
+      S.taxPct ? [`Φόρος ${pn(S.taxPct)}%`, "−" + eur(c.tax)] : null,
+      ["Καθαρό κέρδος", eur(c.profit), true],
+    ]),
+    ...whatIfNodes(c),
+    o.arv == null ? el("p", { class: "note" }, `Βάση τιμής πώλησης: ${c.arv0.src}. ` + (c.mk?.conflict ? `Προσοχή: ${c.mk.conflict}. ` : "") + (c.adj.length ? `Διορθώσεις: ${c.adj.map(([k, v]) => `${k} ${v > 0 ? "+" : ""}${v}%`).join(", ")}.` : "Χωρίς διορθώσεις.") +
+      (c.aux ? ` Κύριοι χώροι ${num(c.main)} m² + βοηθητικοί ${num(c.aux)} m² (με βάρος ${S.auxWeight}%).` : "")) : null,
+  ].filter(Boolean);
+}
+
+// «Τι γίνεται αν»: πόσο αντέχει το κέρδος όταν τα πράγματα πάνε χειρότερα από την εκτίμηση.
+function whatIfNodes(c) {
+  if (c.profit == null) return [];
+  const SC = [["Όπως εκτιμάται", {}], ["Πώληση −10%", { arvMul: 0.9 }], ["Πώληση −20%", { arvMul: 0.8 }],
+    ["Ανακαίνιση +30%", { renoMul: 1.3 }], ["+6 μήνες καθυστέρηση", { extraMonths: 6 }],
+    ["Όλα μαζί: −10%, +30%, +6 μήνες", { arvMul: 0.9, renoMul: 1.3, extraMonths: 6 }]];
+  const res = SC.map(([name, sc], i) => [name, i ? calc(c.l, sc) : c]);
+  const top = Math.max(0.0001, ...res.map(([, r]) => r.roi ?? 0));
+  const t = el("div", { class: "wi" }, res.map(([name, r]) => {
+    const cls = roiClass({ roi: r.roi, shaky: false });
+    return el("div", { class: "wi-row " + cls }, el("span", {}, name),
+      el("div", { class: "track" }, el("b", { style: `width:${Math.max(0, (r.roi ?? 0) / top) * 100}%` })),
+      el("span", {}, pct(r.roi)), el("span", {}, eur(r.profit)));
+  }));
+  return [el("div", { class: "eyebrow" }, "Τι γίνεται αν"), t];
+}
+
+// Η λίστα μου: κατάσταση και σημειώσεις ανά ακίνητο, αποθηκεύονται στον browser και στο αρχείο ρυθμίσεων.
+function setFav(code, patch, quiet) {
+  const f = { ...(FAV[code] || {}), ...patch };
+  if (!f.status && !f.note) delete FAV[code];
+  else { f.at = new Date().toISOString().slice(0, 10); FAV[code] = f; }
+  persist();
+  if (quiet) rerenderSoon(); else render();
+}
+function listNodes(c) {
+  const code = c.l.code, f = FAV[code] || {};
+  return [
+    el("div", { class: "eyebrow" }, "Η λίστα μου"),
+    el("label", { class: "field" }, el("span", {}, "Κατάσταση"),
+      el("select", { id: "fav-status", onchange: (e) => setFav(code, { status: e.target.value || undefined }) },
+        el("option", { value: "" }, "Όχι στη λίστα μου"),
+        ...Object.entries(FAV_STATUS).map(([k, t]) => el("option", { value: k, selected: f.status === k }, t)))),
+    el("label", { class: "field" }, el("span", {}, "Σημειώσεις"),
+      el("textarea", { id: "fav-note", rows: "3", placeholder: "π.χ. αυτοψία, τι είπε ο μεσίτης, προσφορά συνεργείου", oninput: (e) => setFav(code, { note: e.target.value || undefined }, true) }, f.note || "")),
+    f.at ? el("p", { class: "note" }, `Τελευταία αλλαγή ${f.at}`) : null,
+  ].filter(Boolean);
+}
+
+// Οι δικές σου τιμές για ένα ακίνητο (σε €). Κενό πεδίο = αυτόματη εκτίμηση.
+function overrideNodes(c) {
+  const l = c.l;
+  // Αυτόματες τιμές χωρίς τις δικές σου, για να φαίνονται ως υπόδειγμα στα πεδία.
+  const saved = OVR[l.id]; delete OVR[l.id]; const base = calc(l); if (saved) OVR[l.id] = saved;
+  const update = (key, value) => {
+    const o = { ...(OVR[l.id] || {}) };
+    if (value === "" || !isFinite(+value)) delete o[key]; else o[key] = +value;
+    if (Object.keys(o).length) OVR[l.id] = o; else delete OVR[l.id];
+    persist();
+    $("d-sum").replaceChildren(...summaryNodes(calc(l)));
+    rerenderSoon();
+  };
+  const field = (key, label, auto) => el("label", { class: "field" }, el("span", {}, label),
+    el("input", { type: "number", id: `ovr-${key}`, min: "0", step: "500", inputmode: "numeric", value: OVR[l.id]?.[key] ?? "", placeholder: auto > 0 ? `αυτόματα ${nf.format(Math.round(auto))}` : "—",
+      oninput: (e) => update(key, e.target.value) }));
+  return [
+    el("div", { class: "eyebrow" }, "Οι δικές σου τιμές"),
+    el("p", { class: "note" }, "Π.χ. μετά από αυτοψία, προσφορά συνεργείου ή γνώμη μεσίτη. Άφησε κενό για αυτόματη εκτίμηση. Αποθηκεύονται στον browser σου."),
+    el("div", { class: "row2" },
+      field("buy", "Τιμή αγοράς / προσφορά (€)", base.buy),
+      field("reno", "Ανακαίνιση συνολικά (€)", base.renoTot)),
+    field("arv", "Τιμή πώλησης μετά την ανακαίνιση (€)", base.arv),
+    el("div", { class: "btnrow" }, el("button", { type: "button", onclick: () => {
+      delete OVR[l.id]; persist();
+      $("drawer").querySelectorAll('input[id^="ovr-"]').forEach((i) => { i.value = ""; });
+      $("d-sum").replaceChildren(...summaryNodes(calc(l))); rerenderSoon();
+    } }, "Επαναφορά στις αυτόματες τιμές")),
+  ];
+}
+
+function copyLink(btn, tail) {
+  const url = location.origin + location.pathname + tail;
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { btn.textContent = "Ο σύνδεσμος αντιγράφηκε"; }, () => { prompt("Σύνδεσμος:", url); });
+}
+function openDrawer(c) {
+  const l = c.l;
+  const kq = l.address && l.area ? `${l.address}, ${l.area.name}` : (l.geo?.lat != null ? `${l.geo.lat}, ${l.geo.lng}` : null);
+  const pairs = (rows) => el("dl", {}, rows.filter(Boolean).flatMap(([k, v, total]) => [el("dt", { class: total ? "total" : "" }, k), el("dd", { class: total ? "total" : "" }, v)]));
+  const featRows = Object.entries(l.features || {}).map(([k, v]) => [k, v]);
+  const ph = (l.priceHistory || []).map((p) => `${p.date}: ${eur(p.price)}`).join(" → ");
+  $("drawer").replaceChildren(...[
+    el("div", { class: "top" }, el("div", {}, el("div", { class: "eyebrow" }, [l.neighborhood?.name, l.area?.name, l.region?.name].filter(Boolean).join(" · ")), el("h2", { id: "d-title" }, l.title)),
+      el("button", { type: "button", onclick: closeDrawer, "aria-label": "Κλείσιμο" }, "✕")),
+    l.image ? el("img", { src: l.image, alt: `Φωτογραφία: ${l.title}`, loading: "lazy", onerror: (e) => e.target.remove() }) : null,
+    el("div", { id: "d-sum", class: "dsum" }, ...summaryNodes(c)),
+    el("section", { class: "mylist" }, ...listNodes(c)),
+    el("section", { class: "ovr" }, ...overrideNodes(c)),
+    el("div", { class: "links" },
+      el("a", { href: l.url, target: "_blank", rel: "noopener" }, "Αγγελία στο Intrum ↗"),
+      el("button", { type: "button", onclick: (e) => copyLink(e.target, "?code=" + encodeURIComponent(l.code)) }, "Αντιγραφή συνδέσμου"),
+      kq ? el("a", { href: "https://konisa93.github.io/oikopeda/?q=" + encodeURIComponent(kq), target: "_blank" }, "Κτηματολόγιο & όροι δόμησης ↗") : null,
+      kq ? el("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(kq), target: "_blank", rel: "noopener" }, "Google Maps ↗") : null),
+    el("div", { class: "eyebrow" }, "Στοιχεία"),
+    pairs([
+      ["Κωδικός", l.code], ["Διεύθυνση", l.address || "—"],
+      c.mk ? [`Αγορά ${c.mk.name} (${c.mk.src})`, `€${nf.format(c.mk.psm)}/m² · αγγελία ${c.vsMarket > 0 ? "+" : "−"}${Math.abs(c.vsMarket * 100).toFixed(0)}%`] : null, ["Έτος κατασκευής", l.year || "—"], ["Ενεργειακή κλάση", l.energyClass || "—"],
+      ["Όροφος", l.floorText || l.floorLabel || "—"], ["Υπνοδωμάτια / μπάνια", `${l.bedrooms ?? "—"} / ${l.bathrooms ?? "—"}`],
+      ["Πρώτη εμφάνιση", l.firstSeen || "—"], ph && (l.priceHistory || []).length > 1 ? ["Ιστορικό τιμής", ph] : null,
+      ...(l.distances || []).map((d) => [d.kind, `${d.name} · ${d.meters >= 1000 ? (d.meters / 1000).toFixed(1).replace(".", ",") + " km" : d.meters + " m"}`]),
+    ]),
+    featRows.length ? el("details", { class: "box" }, el("summary", {}, "Όλα τα χαρακτηριστικά"), el("div", { class: "inner" }, pairs(featRows))) : null,
+    l.description ? el("details", { class: "box" }, el("summary", {}, "Περιγραφή"), el("div", { class: "inner desc" }, l.description)) : null,
+    !l.detailFetchedAt ? el("p", { class: "note" }, "Τα αναλυτικά στοιχεία αυτού του ακινήτου δεν έχουν διαβαστεί ακόμα· θα συμπληρωθούν στην επόμενη ενημέρωση.") : null,
+  ].filter(Boolean));
+  if (!$("drawer").classList.contains("open")) lastFocus = document.activeElement;
+  history.replaceState(null, "", "?code=" + encodeURIComponent(l.code));
+  $("drawer").inert = false;
+  $("drawer").classList.add("open"); $("scrim").classList.add("open");
+  $("drawer").scrollTop = 0; $("drawer").querySelector("button").focus();
+}
 
 // ---------- Χάρτης ----------
-// Στον υπολογιστή το φύλλο σκεπάζει το δεξί μέρος του χάρτη· ό,τι κεντράρουμε μπαίνει στο ορατό κομμάτι.
-const sheetWidth = () => matchMedia("(min-width:861px)").matches ? 454 : 0;
-const map = L.map("map",{zoomControl:true}).setView([38.0,23.75], 7);
-map.panBy([sheetWidth()/2,0],{animate:false});
-const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
-const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:20,maxNativeZoom:19,attribution:"Esri World Imagery"});
-// Ονόματα δρόμων/περιοχών πάνω στη δορυφορική εικόνα (διαφανή επίπεδα Esri)
-const REF = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/";
-const roads = L.tileLayer(REF+"World_Transportation/MapServer/tile/{z}/{y}/{x}",{maxZoom:20,maxNativeZoom:19,pane:"overlayPane"});
-const places = L.tileLayer(REF+"World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:20,maxNativeZoom:19,pane:"overlayPane"});
-const hybrid = L.layerGroup([sat, roads, places]);
-hybrid.addTo(map);
-L.control.layers({"Δορυφόρος με δρόμους":hybrid,"Μόνο δορυφόρος":sat,"Χάρτης δρόμων (ελληνικά ονόματα)":osm}).addTo(map);
-let marker=null, shape=null;
-map.on("click", e => lookupPoint(e.latlng.lat, e.latlng.lng, "Σημείο στον χάρτη"));
-
-// ---------- Υπηρεσίες ----------
-async function getJSON(url){ let r; try{ r = await fetch(url); }catch(e){ await new Promise(ok=>setTimeout(ok,500)); r = await fetch(url); } if(!r.ok) throw new Error("HTTP "+r.status); const j = await r.json(); if(j.error) throw new Error(j.error.message||"Σφάλμα υπηρεσίας"); return j; }
-function queryUrl(svc, params){ return `${SVC}/${svc}/FeatureServer/0/query?` + new URLSearchParams({f:"json", ...params}); }
-const pointParams = (lat,lon,geom) => ({geometry:`${lon},${lat}`, geometryType:"esriGeometryPoint", inSR:"4326", spatialRel:"esriSpatialRelIntersects", outFields:"*", returnGeometry:String(!!geom), outSR:"4326"});
-
-// Γεωκωδικοποίηση: 1) Esri (ξέρει αριθμούς κτιρίων στην Ελλάδα), 2) OpenStreetMap ως εναλλακτική.
-const ESRI_GEOCODE = "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates";
-const PRECISE = new Set(["PointAddress","Subaddress","StreetAddress","StreetInt","BuildingName"]);
-async function geocode(q){
-  try{
-    const j = await getJSON(ESRI_GEOCODE+"?"+new URLSearchParams({SingleLine:q, sourceCountry:"GRC", langCode:"EL", maxLocations:"5", outFields:"Addr_type", f:"json"}));
-    const c = (j.candidates||[]).filter(c=>c.score>=80).map(c=>({lat:c.location.y, lon:c.location.x, label:c.address, type:c.attributes?.Addr_type||"", score:c.score, precise:PRECISE.has(c.attributes?.Addr_type)}));
-    if(c.length) return c;
-  }catch(e){ /* πέφτουμε στο OSM */ }
-  const r = await getJSON("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({q, format:"json", limit:"5", countrycodes:"gr", "accept-language":"el"}));
-  return r.map(x=>({lat:+x.lat, lon:+x.lon, label:x.display_name, type:x.addresstype, score:null, precise:x.addresstype==="building"||x.addresstype==="house"}));
-}
-
-// Το σημείο διεύθυνσης πέφτει συνήθως στην πρόσοψη (πεζοδρόμιο/δρόμος).
-// Βρίσκουμε το πλησιέστερο γεωτεμάχιο (όχι δρόμο/αιγιαλό) σε ακτίνα 30 m και παίρνουμε σημείο μέσα του.
-function toLocal(lat0){ const kx=111320*Math.cos(lat0*Math.PI/180), ky=110540; return ([x,y])=>[x*kx, y*ky]; }
-function inRing(pt, ring){ let inside=false; for(let i=0,j=ring.length-1;i<ring.length;j=i++){ const [xi,yi]=ring[i],[xj,yj]=ring[j]; if(((yi>pt[1])!==(yj>pt[1])) && pt[0] < (xj-xi)*(pt[1]-yi)/(yj-yi)+xi) inside=!inside; } return inside; }
-function inPoly(pt, rings){ let c=false; for(const r of rings) if(inRing(pt,r)) c=!c; return c; }
-function segDist(p,a,b){ const dx=b[0]-a[0], dy=b[1]-a[1], L2=dx*dx+dy*dy; let t=L2?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2:0; t=Math.max(0,Math.min(1,t)); const q=[a[0]+t*dx,a[1]+t*dy]; return [Math.hypot(p[0]-q[0],p[1]-q[1]), q]; }
-async function snapToParcel(lat, lon){
-  const P = toLocal(lat), p = P([lon,lat]);
-  let best=null;
-  for (const L0 of PARCEL_LAYERS){
-    let j; try{ j = await getJSON(queryUrl(L0.svc, {...pointParams(lat,lon,true), distance:"30", units:"esriSRUnit_Meter", returnCentroid:"true"})); }catch{ continue; }
-    for (const f of j.features||[]){
-      if (BAD_USES.test(f.attributes?.DESCR||"") || !f.geometry?.rings) continue;
-      const rings = f.geometry.rings.map(r=>r.map(P));
-      let d = inPoly(p, rings) ? 0 : Math.min(...rings.flatMap(r=>r.slice(1).map((v,i)=>segDist(p,r[i],v)[0])));
-      if (!best || d<best.d) best={d, f, rings};
-    }
-    if (best) break; // κράτα το πρώτο επίπεδο κτηματολογίου που έχει γεωτεμάχια εδώ
+let map, layer;
+function drawMap() {
+  if (typeof L === "undefined") { $("map").textContent = "Ο χάρτης δεν φόρτωσε (το Leaflet δεν είναι διαθέσιμο). Δοκίμασε ανανέωση της σελίδας."; return; }
+  if (!map) {
+    map = L.map("map", { preferCanvas: true }).setView([38.3, 23.8], 7);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+    layer = L.layerGroup().addTo(map);
   }
-  if (!best) return null;
-  if (best.d===0) return {lat, lon, d:0};
-  // σημείο μέσα στο γεωτεμάχιο: το κεντροειδές αν είναι μέσα, αλλιώς λίγο μέσα από το πλησιέστερο σημείο του ορίου
-  const c = best.f.centroid; if (c && inPoly(P([c.x,c.y]), best.rings)) return {lat:c.y, lon:c.x, d:best.d};
-  const kx=111320*Math.cos(lat*Math.PI/180), ky=110540;
-  let q=null, md=Infinity; for(const r of best.rings) r.slice(1).forEach((v,i)=>{ const [dd,qq]=segDist(p,r[i],v); if(dd<md){md=dd;q=qq;} });
-  const ux=(q[0]-p[0])/md, uy=(q[1]-p[1])/md, inside=[q[0]+ux*1.5, q[1]+uy*1.5];
-  return {lat:inside[1]/ky, lon:inside[0]/kx, d:best.d};
-}
-
-async function lookupAddress(r){
-  setOut(el("p",{class:"spinner"},"Εντοπισμός οικοπέδου στη διεύθυνση…"));
-  let note = null, lat=r.lat, lon=r.lon;
-  if (!r.precise) note = "Βρέθηκε μόνο ο δρόμος ή η περιοχή, όχι ο αριθμός. Πάτησε πάνω στο οικόπεδο στον χάρτη για ακριβές αποτέλεσμα.";
-  else {
-    let s = await snapToParcel(r.lat, r.lon).catch(()=>undefined);
-    if (s===undefined) s = await snapToParcel(r.lat, r.lon).catch(()=>undefined);
-    if (s===undefined) note = "Δεν ήταν δυνατή η αναζήτηση του πλησιέστερου οικοπέδου. Αν δείχνει δρόμο, πάτησε πάνω στο οικόπεδο στον χάρτη.";
-    if (s){ lat=s.lat; lon=s.lon; if (s.d>0.5) note = `Το σημείο της διεύθυνσης ήταν στην πρόσοψη· επιλέχθηκε το πλησιέστερο οικόπεδο (${fmt(s.d,0)} m). Έλεγξε στον χάρτη ότι είναι το σωστό.`; }
+  layer.clearLayers();
+  // Ίδιο φανάρι με τις κάρτες, πιο έντονο για να ξεχωρίζει πάνω στον ανοιχτό χάρτη.
+  const COLORS = { hi: "#0a8f4b", mid: "#e08e00", lo: "#c9372c", "": "#5b6b77" };
+  const color = (v) => COLORS[scoreLevel(v)];
+  if (!map._legend) {
+    map._legend = L.control({ position: "bottomright" });
+    map._legend.onAdd = () => el("div", { class: "maplegend" }, el("b", {}, "Βαθμός"), el("br"),
+      el("i", { style: `background:${COLORS.hi}` }), "καλή ευκαιρία (60+)", el("br"),
+      el("i", { style: `background:${COLORS.mid}` }), "θέλει έλεγχο (35–59)", el("br"),
+      el("i", { style: `background:${COLORS.lo}` }), "δεν βγαίνει (κάτω από 35)", el("br"),
+      el("i", { style: "border:2px solid #5b6b77" }), "κενός: κατά προσέγγιση");
+    map._legend.addTo(map);
   }
-  return lookupPoint(lat, lon, r.label, note);
+  // Θέση από τη διεύθυνση (scraper/geocode.js)· τα lat/lng του Intrum είναι μετατοπισμένα κατά χιλιόμετρα.
+  // Τα καλύτερα ζωγραφίζονται τελευταία, ώστε να μένουν από πάνω. Όσα πέφτουν στο ίδιο σημείο ανοίγουν σε σπείρα.
+  const pts = [], used = new Map();
+  for (const c of [...ROWS].sort((a, b) => (a.score ?? -1) - (b.score ?? -1))) {
+    const g = c.l.geo;
+    if (g?.lat == null) continue;
+    const k = `${g.lat},${g.lng}`, n = used.get(k) || 0, r = 0.00035 * Math.sqrt(n), at = [g.lat + r * Math.sin(n * 2.4), g.lng + r * 1.27 * Math.cos(n * 2.4)];
+    used.set(k, n + 1); pts.push(at);
+    const exact = g.acc === "address", col = color(c.score);
+    L.circleMarker(at, { radius: scoreLevel(c.score) === "lo" ? 6 : 8, weight: exact ? 1.5 : 2.5, color: exact ? "#fff" : col, fillColor: exact ? col : "#fff", fillOpacity: exact ? 0.95 : 0.6 })
+      .bindTooltip(el("span", {}, c.l.title, el("br"), `${eur(c.l.price)} · βαθμός ${c.score ?? "—"} · ROI ${pct(c.roi)}`, exact ? null : el("br"), exact ? null : "Η θέση είναι κατά προσέγγιση")).on("click", () => openDrawer(c)).addTo(layer);
+  }
+  setTimeout(() => { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [30, 30], maxZoom: 13 }); }, 50);
 }
+// Το ύψος της μπάρας αλλάζει ανά προβολή· από αυτό βγαίνουν το ύψος του χάρτη και η θέση των τίτλων του πίνακα.
+function fitToolbar() { document.documentElement.style.setProperty("--tb", document.querySelector(".toolbar").offsetHeight + 18 + "px"); }
+function setView(v) {
+  view = v;
+  for (const x of ["simple", "list", "map"]) { $("v-" + x).setAttribute("aria-pressed", v === x); $(x + "view").hidden = v !== x; }
+  document.body.classList.remove("simple", "list", "map"); document.body.classList.add(v);
+  fitToolbar();
+  renderView();
+}
+$("v-simple").addEventListener("click", () => setView("simple"));
+$("v-list").addEventListener("click", () => setView("list"));
+$("v-map").addEventListener("click", () => setView("map"));
 
-$("f").addEventListener("submit", async ev => {
-  ev.preventDefault();
-  const q = $("q").value.trim(); if(!q) return;
-  const coord = q.match(/^\s*(-?\d+(?:[.,]\d+)?)\s*[, ]\s*(-?\d+(?:[.,]\d+)?)\s*$/);
-  if (coord) { let a=+coord[1].replace(",","."), b=+coord[2].replace(",","."); if (a<32 && b>33) [a,b]=[b,a]; /* δόθηκε ως μήκος, πλάτος: στην Ελλάδα πλάτος 34–42, μήκος 19–30 */ return lookupPoint(a,b,`Αναζήτηση: ${a.toFixed(5)}, ${b.toFixed(5)}`); }
-  setOut(el("p",{class:"spinner"},"Αναζήτηση διεύθυνσης…"));
-  try{
-    const res = await geocode(q);
-    if(!res.length) return setOut(el("div",{class:"alert bad"},"Δεν βρέθηκε η διεύθυνση. Δοκίμασε «Οδός Αριθμός, Περιοχή» (π.χ. Διός 6, Βούλα) ή πάτησε πάνω στο οικόπεδο στον χάρτη."));
-    const top = res[0];
-    if(res.length===1 || (top.precise && top.score>=95 && !(res[1]?.precise && res[1].score>=95))) return lookupAddress(top);
-    setOut(el("div",{class:"eyebrow"},"Διάλεξε αποτέλεσμα"), el("div",{class:"results"}, ...res.map(r => el("button",{type:"button",onclick:()=>lookupAddress(r)}, r.label + (r.precise?"":" · μόνο δρόμος/περιοχή")))));
-  }catch(e){ setOut(errBox(e)); }
+// ---------- Εξαγωγές ----------
+function download(name, text, type) {
+  const a = el("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  document.body.append(a); a.click(); a.remove();
+}
+$("export").addEventListener("click", () => {
+  const cols = [["Κωδικός", (c) => c.l.code], ["Τίτλος", (c) => c.l.title], ["Περιοχή", (c) => c.l.region?.name], ["Δήμος", (c) => c.l.area?.name], ["Διεύθυνση", (c) => c.l.address],
+    ["Τιμή", (c) => c.l.price], ["m²", (c) => c.main], ["Έτος", (c) => c.l.year], ["Ενεργ. κλάση", (c) => c.l.energyClass], ["Τιμή πώλησης", (c) => Math.round(c.arv || 0)],
+    ["Ανακαίνιση", (c) => Math.round(c.renoTot)], ["Επένδυση", (c) => Math.round(c.invested || 0)], ["Κέρδος", (c) => Math.round(c.profit || 0)], ["ROI %", (c) => dec(c.roi)],
+    ["Βαθμός", (c) => c.score ?? ""], ["Ρευστότητα", (c) => c.liq.score], ["Αντοχή %", (c) => dec(c.safety)], ["vs αγορά %", (c) => dec(c.vsMarket)],
+    ["Μέγ. προσφορά", (c) => c.maxOffer > 0 ? Math.round(Math.min(c.maxOffer, c.l.price || Infinity)) : ""], ["Σε προσφορά", (c) => c.underOffer ? "ναι" : ""],
+    ["Αβέβαιο", (c) => c.shaky ? "ναι" : ""], ["Κατάσταση", (c) => FAV_STATUS[FAV[c.l.code]?.status] || ""], ["Σημειώσεις", (c) => FAV[c.l.code]?.note || ""],
+    ["Βάση τιμής πώλησης", (c) => c.arv0.src], ["URL", (c) => c.l.url]];
+  // Ελληνικό Excel: ερωτηματικό ως διαχωριστικό και κόμμα στα δεκαδικά.
+  function dec(v) { return v == null || !isFinite(v) ? "" : (v * 100).toFixed(1).replace(".", ","); }
+  const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  download(`flip-${new Date().toISOString().slice(0, 10)}.csv`, "﻿" + cols.map(([h]) => esc(h)).join(";") + "\n" + ROWS.map((c) => cols.map(([, f]) => esc(f(c))).join(";")).join("\n"), "text/csv;charset=utf-8");
+});
+$("cfg-export").addEventListener("click", () => download("flip-ρυθμίσεις.json", JSON.stringify({ v: SETTINGS_VERSION, assumptions: changedSettings(), arv: ARV, overrides: OVR, favs: FAV, profiles: PROFILES }, null, 1), "application/json"));
+$("cfg-import-btn").addEventListener("click", () => $("cfg-import").click());
+$("cfg-import").addEventListener("change", async (e) => {
+  try {
+    const j = JSON.parse(await e.target.files[0].text());
+    if (!j || typeof j !== "object" || Array.isArray(j)) throw new Error("bad");
+    const ja = { ...(j.assumptions || {}) };
+    for (const k of Object.keys(ja)) if (!(k in DEFAULTS) || !isFinite(+ja[k]) || (j.v !== SETTINGS_VERSION && ja[k] === LEGACY_DEFAULTS[k])) delete ja[k]; else ja[k] = +ja[k];
+    Object.assign(S, DEFAULTS, ja);
+    for (const k of Object.keys(ARV)) delete ARV[k];
+    Object.assign(ARV, j.arv || {});
+    for (const k of Object.keys(OVR)) delete OVR[k];
+    Object.assign(OVR, j.overrides || {});
+    if (j.profiles) { PROFILES = cleanProfiles(j.profiles); profileName = ""; }
+    if (j.favs && typeof j.favs === "object") { for (const k of Object.keys(FAV)) delete FAV[k]; Object.assign(FAV, j.favs); }
+    persist(); renderAssumptions(); renderArv(); render();
+  } catch { alert("Το αρχείο δεν είναι έγκυρο αρχείο ρυθμίσεων."); }
+  e.target.value = "";
 });
 
-async function lookupPoint(lat, lon, sourceLabel, note){
-  setOut(el("p",{class:"spinner"},"Ανάκτηση στοιχείων από το Κτηματολόγιο…"));
-  if(marker) marker.remove(); marker = L.circleMarker([lat,lon],{radius:6,color:"#fff",weight:2,fillColor:"#111",fillOpacity:1}).addTo(map);
-  try{
-    const parcelP = Promise.all(PARCEL_LAYERS.map(L0 => getJSON(queryUrl(L0.svc, pointParams(lat,lon,true))).then(j=>({L0, feats:j.features||[]})).catch(()=>({L0,feats:[]}))));
-    const otaP = getJSON(queryUrl("OTA_P_gdb", pointParams(lat,lon,false))).then(j=>j.features?.[0]?.attributes||null).catch(()=>null);
-    const forestP = Promise.all(FOREST_LAYERS.map(F => getJSON(queryUrl(F.svc, pointParams(lat,lon,false))).then(j=>({F, a:j.features?.[0]?.attributes||null})).catch(()=>({F,a:null}))));
-    const naturaP = Promise.all(NATURA_LAYERS.map(s => getJSON(queryUrl(s, pointParams(lat,lon,false))).then(j=>(j.features||[]).map(f=>f.attributes)).catch(()=>[])));
-    const udmP = teeIdentify(TEE_UDM, lat, lon, Object.values(UDM)).catch(()=>null);
-    const apaaP = teeIdentify(TEE_APAA, lat, lon, [1]).catch(()=>null);
-    const [parcels, ota, forest, natura, udm, apaa] = await Promise.all([parcelP, otaP, forestP, naturaP, udmP, apaaP]);
-    const hit = parcels.find(p => p.feats.length);
-    const rec = { lat, lon, source:sourceLabel, note, ota, forest, natura:natura.flat(), udm, zone: apaa?.[1]?.[0] || null, parcel: hit ? {...hit.feats[0].attributes, _status:hit.L0.status, _cls:hit.L0.cls} : null, geom: hit ? hit.feats[0].geometry : null };
-    drawShape(rec.geom, lat, lon);
-    render(rec);
-  }catch(e){ setOut(errBox(e)); }
+// ---------- Εκκίνηση ----------
+for (const id of FILTER_IDS) {
+  // Πάντα ρητή τιμή: με το «Πίσω» ο browser αλλιώς βάζει μόνος του παλιές επιλογές, και σε λάθος κουτάκια.
+  const f = saved.filters?.[id], box = $(id).type === "checkbox";
+  $(id)[box ? "checked" : "value"] = f ?? (box ? DEFAULT_ON.has(id) : "");
+  $(id).addEventListener($(id).type === "checkbox" || $(id).tagName === "SELECT" ? "change" : "input", () => { shown = 100; persist(); render(); });
 }
+function setFilters(open) {
+  document.body.classList.toggle("filters-open", open);
+  $("ftoggle").setAttribute("aria-expanded", String(open));
+  // Στον υπολογιστή τα φίλτρα ανοίγουν δίπλα στις κάρτες και δεν έχουν κουμπί «Εμφάνιση».
+  if (open) requestAnimationFrame(() => $(matchMedia("(max-width:900px)").matches ? "fdone" : "f-nomos").focus()); else $("ftoggle").focus();
+}
+$("ftoggle").addEventListener("click", () => setFilters(!document.body.classList.contains("filters-open")));
+$("fdone").addEventListener("click", () => { setFilters(false); $(view + "view").scrollIntoView(); });
+$("fclear").addEventListener("click", () => $("f-reset").click());
+// Οι 5 επιλογές ξεκινούν κλειστές, για να φαίνεται αμέσως ο πίνακας· μετά θυμόμαστε αν τις άνοιξες.
+const UI = "flip.ui";
+const ui = (() => { try { return JSON.parse(localStorage.getItem(UI) || "{}"); } catch { return {}; } })();
+$("picks").open = !!ui.picksOpen;
+$("picks").querySelector("summary").addEventListener("click", () => setTimeout(() => {
+  try { localStorage.setItem(UI, JSON.stringify({ ...ui, picksOpen: $("picks").open })); } catch {}
+}, 0));
+function clearFilters() {
+  for (const id of FILTER_IDS) { if ($(id).type === "checkbox") $(id).checked = DEFAULT_ON.has(id); else $(id).value = ""; }
+  excludedRegions.clear(); shown = 100; profileName = "";
+}
+$("f-reset").addEventListener("click", () => { clearFilters(); persist(); render(); });
 
-// identify σε MapServer του ΤΕΕ· επιστρέφει {layerId: [attributes,...]}
-async function teeIdentify(base, lat, lon, layers){
-  const d = 0.0005;
-  const u = base + "/identify?" + new URLSearchParams({geometry:`${lon},${lat}`, geometryType:"esriGeometryPoint", sr:"4326",
-    layers:"all:"+layers.join(","), tolerance:"0", mapExtent:`${lon-d},${lat-d},${lon+d},${lat+d}`, imageDisplay:"400,400,96", returnGeometry:"false", f:"json"});
-  const j = await getJSON(u), out = {};
-  for (const r of j.results||[]) { const a = {}; for (const [k,v] of Object.entries(r.attributes||{})) if (v!=="Null" && v!=="" && v!=null) a[k]=v; (out[r.layerId] ||= []).push(a); }
-  return out;
+// ---------- Ερωτηματολόγιο κατασκευαστή ----------
+const qf = $("qform").elements;
+function fillQuiz(p) {
+  for (const k of ["name", "tax", "cash", "loan", "reno", "months", "roi", "profit", "nomos", "type"]) qf[k].value = p[k];
+  for (const b of qf.jobs) b.checked = p.jobs.includes(b.value);
+  $("q-savedwrap").hidden = !PROFILES.length;
+  $("q-saved").replaceChildren(el("option", { value: "" }, "Νέο προφίλ"), ...PROFILES.map((x) => el("option", { value: x.name, selected: x.name === p.name }, x.name)));
+  $("qdelete").hidden = !PROFILES.some((x) => x.name === p.name);
+  $("qshare").textContent = "Αντιγραφή συνδέσμου προφίλ";
 }
-// Κλιμακωτός συντελεστής: «έως 200 τ.μ. : Σ.Δ.=0.40, ... άνω των 2000 τ.μ. : Σ.Δ.=0.20» → εμβαδόν δόμησης για δεδομένο εμβαδόν οικοπέδου
-function tieredTotal(text, keyRe, area){
-  if(!text || !area) return null;
-  const parts = text.split(/(?:^|[,;]\s*)[α-ω]\.\s+/).filter(s=>keyRe.test(s));
-  if(parts.length<2) return null;
-  let prev=0, total=0;
-  for(const s of parts){
-    const v = parseFloat(s.match(keyRe)[1].replace(",","."));
-    const up = s.match(/έως\s+([\d.,]+)\s*τ\.?\s*μ/);
-    const hi = up ? parseFloat(up[1].replace(/\.(?=\d{3})/g,"").replace(",",".")) : Infinity;
-    if(isNaN(v)) return null;
-    if(area>prev) total += (Math.min(area,hi)-prev)*v;
-    prev = hi; if(hi===Infinity) break;
-  }
-  return total;
+const findProfile = (name) => PROFILES.find((x) => x.name === name);
+const readQuiz = () => { const d = new FormData($("qform")); return cleanProfile({ ...Object.fromEntries(d), jobs: d.getAll("jobs") }); };
+function openQuiz(p) { fillQuiz(p || findProfile(profileName) || cleanProfile({})); if (!$("quiz").open) $("quiz").showModal(); }
+// Οι απαντήσεις γίνονται κόστη (ρυθμίσεις) και φίλτρα. Οι δικές σου τιμές ανά ακίνητο και περιοχή δεν αλλάζουν.
+function applyProfile(p) {
+  PROFILES = [...PROFILES.filter((x) => x.name !== p.name), p];
+  // Ρωτάμε μόνο την πλήρη ανακαίνιση· η μέτρια και η ελαφριά κρατούν την αναλογία των προεπιλογών.
+  const share = (k) => Math.round(p.reno * DEFAULTS[k] / DEFAULTS.renoHeavy);
+  Object.assign(S, { taxPct: p.tax, loanPct: p.loan, renoHeavy: p.reno, renoMedium: share("renoMedium"), renoLight: share("renoLight"), renoMonths: p.months, targetRoi: p.roi });
+  clearFilters();
+  profileName = p.name;
+  for (const [id, v] of [["f-cash", p.cash], ["f-profit", p.profit], ["f-roi", p.roi], ["f-nomos", p.nomos], ["f-type", p.type]]) $(id).value = v;
+  for (const x of JOBS) $("f-job" + x).checked = p.jobs.includes(x);
+  persist(); renderAssumptions(); render();
 }
-function fekLink(a){ return a && a["Αρχείο ΦΕΚ"] && /^https:\/\//.test(a["Αρχείο ΦΕΚ"]) ? el("a",{href:a["Αρχείο ΦΕΚ"],target:"_blank",rel:"noopener"},"ΦΕΚ "+(a["Έγκριση"]||"")) : (a?.["Έγκριση"] ? "ΦΕΚ "+a["Έγκριση"] : null); }
-function withFek(text, a){ const s=el("span",{}, text); const f=fekLink(a); if(f){ s.append(" · "); s.append(f); } return s; }
-
-function ringsToLatLngs(rings){ return (rings||[]).map(r => r.map(([x,y]) => [y,x])); }
-function drawShape(geom, lat, lon){
-  if(shape) shape.remove(); shape=null;
-  if(geom && geom.rings){ shape = L.polygon(ringsToLatLngs(geom.rings),{color:getComputedStyle(document.documentElement).getPropertyValue("--parcel").trim()||"#d9480f",weight:3,fillOpacity:.18}).addTo(map); map.fitBounds(shape.getBounds(),{maxZoom:19,paddingTopLeft:[40,40],paddingBottomRight:[40+sheetWidth(),40]}); }
-  else { map.setView([lat,lon], Math.max(map.getZoom(),17),{animate:false}); map.panBy([sheetWidth()/2,0],{animate:false}); }
-}
-
-// ---------- Προβολή ----------
-function setOut(...nodes){
-  const o=$("out"); o.replaceChildren(...nodes);
-  const isResult = !(nodes.length===1 && nodes[0].classList?.contains("spinner"));
-  o.classList.remove("enter"); if(isResult){ void o.offsetWidth; o.classList.add("enter"); }
-}
-// Σχόλια ΦΕΚ: κρυμμένα πίσω από «Λεπτομέρειες», για να διαβάζεται πρώτα η τιμή.
-function withMore(node, text){ if(!text) return node; const w=el("span",{}, node); w.append(el("details",{class:"more"}, el("summary",{},"Λεπτομέρειες"), el("p",{},text))); return w; }
-function fact(label, value, sub){ return el("div",{class:"fact"}, el("span",{class:"eyebrow"},label), el("b",{},value), sub?el("span",{class:"sub"},sub):null); }
-function errBox(e){ return el("div",{class:"alert bad"},"Η υπηρεσία δεν απάντησε: "+(e.message||e)+". Δοκίμασε ξανά σε λίγο."); }
-function dl(pairs){ const d=el("dl"); for(const [k,v] of pairs){ d.append(el("dt",{},k), el("dd",{},v)); } return d; }
-function forestText(code){ if(!code||!code.trim()) return "—"; const s=code.trim(); if(s.length===2) return `${s} · παλαιές αεροφωτ.: ${FOREST_LETTER[s[0]]||s[0]}, πρόσφατες: ${FOREST_LETTER[s[1]]||s[1]}`; return `${s} · ${FOREST_LETTER[s]||""}`; }
-
-function render(rec){
-  const p = rec.parcel, [x,y] = proj4("EPSG:4326","EPSG:2100",[rec.lon,rec.lat]);
-  const nodes = [];
-  const terms = buildingTerms(rec);
-  nodes.push(el("div",{class:"eyebrow"}, rec.source));
-  if(rec.note) nodes.push(el("div",{class:"alert"}, rec.note));
-  if(p){
-    const lbl = el("span",{class:"copy-label"},"Αντιγραφή");
-    const kaekEl = el("span",{class:"kaek"}, p.KAEK);
-    const swap = t => { lbl.classList.add("swap"); setTimeout(()=>{ lbl.textContent=t; lbl.classList.remove("swap"); },120); };
-    const copyBtn = el("button",{type:"button",class:"small",onclick:async()=>{
-      try{ await navigator.clipboard.writeText(p.KAEK); swap("Αντιγράφηκε"); }
-      catch{ const r=document.createRange(); r.selectNodeContents(kaekEl); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); swap("Επιλέχθηκε"); }
-      clearTimeout(copyBtn._t); copyBtn._t=setTimeout(()=>swap("Αντιγραφή"),1600);
-    }}, lbl);
-    nodes.push(el("div",{class:"kaek-row"}, kaekEl, copyBtn));
-    nodes.push(el("div",{}, el("span",{class:"pill "+p._cls}, p._status)));
-    if(p.DESCR && BAD_USES.test(p.DESCR)) nodes.push(el("div",{class:"alert"},`Το σημείο πέφτει σε «${p.DESCR}». Μάλλον δεν είναι το οικόπεδο που ψάχνεις: κάνε ζουμ και πάτησε πάνω στο ίδιο το οικόπεδο.`));
-    const area = p.AREA, zp = parseFloat(rec.zone?.["ΤΙΜΗ"]);
-    nodes.push(el("div",{class:"facts"},
-      fact("Εμβαδόν", area?`${fmt(area,2)} m²`:"—", area?`${fmt(area/1000,3)} στρέμματα`:null),
-      fact("Συντ. δόμησης", rec._sd ? String(rec._sd).replace(".",",") : "—", rec._sd ? "ΤΕΕ" : "δεν καταχωρίζεται"),
-      fact("Μέγ. δόμηση", rec._built?`≈ ${fmt(rec._built,0)} m²`:"—", rec._built?"εκτίμηση*":null),
-      fact("Τιμή ζώνης", isNaN(zp)?"—":`${fmt(zp)} €/m²`, rec.zone?.["ΟΝΟΜΑ"]?`ζώνη ${rec.zone["ΟΝΟΜΑ"]}`:null)));
-    nodes.push(el("section",{}, dl([
-      ["Χρήση", p.DESCR || "—"],
-      ["Περίμετρος", p.PERIMETER ? `${fmt(p.PERIMETER,2)} m` : "—"],
-      ["Ποσοστό χρήσης", p.PERCENTAGE!=null ? p.PERCENTAGE+"%" : "—"],
-      ["Οριζόντιες ιδιοκτησίες", p.PROP_HOR ?? "—"],
-      ["Κάθετες ιδιοκτησίες", p.PROP_VERT ?? "—"],
-    ])));
-  } else {
-    nodes.push(el("div",{class:"alert bad"},"Δεν βρέθηκε γεωτεμάχιο σε αυτό το σημείο στα δημόσια επίπεδα. Η περιοχή ίσως δεν έχει ακόμη κτηματογραφηθεί ή το σημείο είναι εκτός οικοπέδου."));
-  }
-  nodes.push(terms);
-  if(rec.zone){
-    const z=rec.zone, price=parseFloat(z["ΤΙΜΗ"]);
-    const zl=el("span",{}, `${z["ΟΝΟΜΑ"]||"—"}`);
-    if(/^https:\/\//.test(z["ΠΙΝΑΚΑΣ_ΑΝΤΙΚΕΙΜΕΝΙΚΟΥ"]||"")){ zl.append(" · "); zl.append(el("a",{href:z["ΠΙΝΑΚΑΣ_ΑΝΤΙΚΕΙΜΕΝΙΚΟΥ"],target:"_blank",rel:"noopener"},"Πίνακας")); }
-    nodes.push(el("section",{}, el("div",{class:"eyebrow"},"Αντικειμενική αξία"), dl([
-      ["Ζώνη", zl],
-      ["Περιγραφή", z["ΠΕΡΙΓΡΑΦΗ"]||"—"],
-      ["Ισχύς", `${z["ΙΣΧΥΣ ΑΠΟ"]||"?"} – ${z["ΙΣΧΥΣ ΕΩΣ"]||"?"}`],
-    ]), el("p",{class:"hint"},"Η τιμή ζώνης είναι η βάση· η τελική αντικειμενική αξία προκύπτει με συντελεστές (πρόσοψη, όροφος, παλαιότητα κ.λπ.).")));
-  }
-  const o = rec.ota;
-  nodes.push(el("section",{}, el("div",{class:"eyebrow"},"Περιοχή"), dl([
-    ["Δήμος / ΟΤΑ", o ? `${o.OTA_NAME} (${o.CODE_OKXE})` : "—"],
-    ["Νομός", o?.NOMOS_NAME || "—"],
-    ["Κατάσταση", o?.STATUS || "—"],
-    ["Στον ΟΤΑ", o ? `${fmt(o.PARCELS)} γεωτεμάχια · ${fmt(o.HOR)} οριζ. · ${fmt(o.VERT)} κάθ.` : "—"],
-  ])));
-  const forestRows = rec.forest.filter(f=>f.a).map(f => [f.F.label, forestText(f.a[f.F.field])]);
-  const nat = rec.natura.map(n => `${n.SITECODE} (${n.SITETYPE})`);
-  nodes.push(el("section",{}, el("div",{class:"eyebrow"},"Περιορισμοί"), dl([
-    ...(forestRows.length ? forestRows : [["Δασικός χάρτης","Δεν εμπίπτει σε δασικό πολύγωνο"]]),
-    ["Natura 2000", nat.length ? nat.join(", ") : "Όχι"],
-  ]), forestRows.length ? el("p",{class:"hint"},"Η ερμηνεία των κωδικών είναι ενδεικτική. Δες το επίσημο υπόμνημα στο maps.ktimatologio.gr.") : null));
-  nodes.push(el("section",{}, el("div",{class:"eyebrow"},"Συντεταγμένες"), dl([
-    ["WGS84", el("span",{class:"mono"}, `${rec.lat.toFixed(6)}, ${rec.lon.toFixed(6)}`)],
-    ["ΕΓΣΑ87", el("span",{class:"mono"}, `X ${fmt(x,2)} · Y ${fmt(y,2)}`)],
-  ])));
-  const links = el("div",{class:"links"},
-    el("a",{href:`https://www.google.com/maps?q=${rec.lat},${rec.lon}`,target:"_blank",rel:"noopener"},"Google Maps"),
-    el("a",{href:"https://maps.ktimatologio.gr/?locale=el",target:"_blank",rel:"noopener"},"Χάρτης Κτηματολογίου"));
-  if(p?.LINK && /^https:\/\//.test(p.LINK)) links.append(el("a",{href:p.LINK,target:"_blank",rel:"noopener"},"Σελίδα ΟΤΑ"));
-  nodes.push(el("section",{}, el("div",{class:"eyebrow"},"Σύνδεσμοι"), links,
-    el("p",{class:"hint"},"Ιδιοκτήτης: δεν δημοσιεύεται. Για στοιχεία ιδιοκτησίας χρειάζεται απόσπασμα κτηματολογικού φύλλου (e-υπηρεσίες Κτηματολογίου) ή δικηγόρος/συμβολαιογράφος, με το παραπάνω ΚΑΕΚ.")));
-  if(p) nodes.push(el("div",{class:"row-actions"}, el("button",{class:"primary",type:"button",onclick:e=>{ save(rec,x,y); const b=e.currentTarget; b.textContent="Αποθηκεύτηκε στη λίστα"; b.disabled=true; }},"Αποθήκευση στη λίστα")));
-  setOut(...nodes);
-  if (window.matchMedia("(max-width:860px)").matches) $("out").scrollIntoView({behavior:"smooth", block:"start"});
-}
-
-function buildingTerms(rec){
-  const U = rec.udm, sec = el("section",{}, el("div",{class:"eyebrow"},"Όροι δόμησης (Ενιαίος Ψηφιακός Χάρτης ΤΕΕ)"));
-  if(!U){ sec.append(el("div",{class:"alert"},"Η υπηρεσία του ΤΕΕ δεν απάντησε. Δοκίμασε ξανά σε λίγο.")); return sec; }
-  const one = id => (U[id]||[])[0], area = rec.parcel?.AREA, rows = [];
-  const sd = one(UDM.SD);
-  if(sd){
-    const v = sd["Τιμή Σ.Δ"], tiered = sd["Κλιμακωτός Σ.Δ"]==="ΝΑΙ";
-    rows.push(["Συντελεστής δόμησης", withMore(withFek(`${v!=null ? String(v).replace(".",",") : "—"}${tiered?" (κλιμακωτός)":""}${sd["Τομέας Σ.Δ"]?" · τομέας "+sd["Τομέας Σ.Δ"]:""}`, sd), sd["Σχόλια"])]);
-    let built = tiered ? tieredTotal(sd["Σχόλια"], /Σ\.?\s?Δ\.?\s*=\s*([\d.,]+)/, area) : (area && v ? area*parseFloat(String(v).replace(",",".")) : null);
-    if(built) rec._built = built;
-  }
-  const k = one(UDM.KALYPSI);
-  if(k){
-    const pct = k["Συντελεστής Κάλυψης Οικοπέδου (%)"];
-    const kc = k["Παρατηρήσεις - Σχόλια"];
-    rows.push(["Κάλυψη", withMore(withFek(pct ? pct+"%" : (kc ? "κλιμακωτή" : (k["Περιγραφή Συνθήκης - Κριτηρίου"]||"—")), k), kc)]);
-    const kt = pct ? null : tieredTotal(kc, /Σ\.?\s?Κ\.?\s*=\s*([\d.,]+)/, area);
-    const kb = pct ? (area ? area*parseFloat(pct)/100 : null) : (kt ? kt/100 : null);
-    if(kb) rows.push(["Μέγ. κάλυψη*", `≈ ${fmt(kb,1)} m²`]);
-  }
-  const h = one(UDM.YPSOS);
-  if(h){
-    const parts=[]; if(h["Μέγιστο Υψος (m)"]) parts.push(`${String(h["Μέγιστο Υψος (m)"]).replace(".",",")} m`); if(h["Αριθμός Ορόφων"]) parts.push(`${h["Αριθμός Ορόφων"]} όροφοι`);
-    const hc=[h["Σχόλια Μέγιστου Ύψους"],h["Σχόλια Αριθμών Ορόφων"]].filter(Boolean).join(" ");
-    rows.push(["Ύψος / όροφοι", withMore(withFek(parts.join(" · ") || h["Σχόλια Μέγιστου Ύψους"] || "—", h), parts.length ? hc : null)]);
-  }
-  for(const a of (U[UDM.ARTIO]||[])){
-    const min = parseFloat(a["Ελάχιστο Εμβαδό (τ.μ.)"]), face = a["Ελάχιστο Μήκος Προσώπου (μ)"];
-    let txt = `${isNaN(min)?"—":fmt(min,1)+" m²"}${face?", πρόσωπο "+face+" m":""} (${(a["Τύπος Παρέκκλισης"]||"").toLowerCase()})`;
-    if(area && !isNaN(min)) txt += area>=min ? " ✓ το εμβαδόν καλύπτει" : " ✗ το εμβαδόν είναι μικρότερο";
-    rows.push(["Αρτιότητα", withFek(txt, a)]);
-  }
-  const sys = one(UDM.SYSTIMA);
-  if(sys){ const v = Object.entries(sys).filter(([kk])=>!META_KEYS.has(kk)).map(([,vv])=>vv).join(" · "); if(v) rows.push(["Οικοδομικό σύστημα", withFek(v, sys)]); }
-  for(const [id,lbl] of [[UDM.XG_GPS,"Χρήσεις γης (ΓΠΣ)"],[UDM.XG_ERS,"Χρήσεις γης (Ρυμοτομικό)"]]){
-    const x = one(id); if(!x) continue;
-    const c=[x["Σχόλια Χρήσης"],x["Παρατηρήσεις - Σχόλια"]].filter(Boolean).join(" ");
-    rows.push([lbl, withMore(withFek(x["Κατηγορία Γενικών Χρήσεων Γης"]||"—", x), c)]);
-  }
-  const ot = one(UDM.OT); if(ot) rows.push(["Οικοδομικό τετράγωνο", withFek(`ΟΤ ${ot["Αρίθμηση ΟΤ"]||"—"}`, ot)]);
-  if(one(UDM.EKTOS)) rows.push(["Θέση", "Περιοχή εκτός σχεδίου"]);
-  const oik = one(UDM.OIKISMOS); if(oik) rows.push(["Οικισμός", withFek("Εντός καθορισμένου ορίου οικισμού", oik)]);
-  if(one(UDM.ARXAIO)) rows.push(["Αρχαιολογική ζώνη", withFek("Ναι", one(UDM.ARXAIO))]);
-  if(one(UDM.APALLOTR)) rows.push(["Ζώνη απαλλοτρίωσης", withFek("Ναι", one(UDM.APALLOTR))]);
-  if(!rows.length){ sec.append(el("div",{class:"alert"},"Δεν υπάρχουν καταχωρισμένοι όροι δόμησης σε αυτό το σημείο. Συνήθως σημαίνει εκτός σχεδίου, μη οριοθετημένο οικισμό ή περιοχή χωρίς εγκεκριμένο ρυμοτομικό· εκεί ισχύουν γενικές διατάξεις και χρειάζεται έλεγχος από μηχανικό.")); return sec; }
-  if(!sd) rows.unshift(["Συντελεστής δόμησης","Δεν καταχωρίζεται εδώ (π.χ. ισχύουν γενικές διατάξεις)"]);
-  sec.append(dl(rows));
-  sec.append(el("p",{class:"hint"},"* Μέγ. δόμηση και κάλυψη: εκτίμηση από εμβαδόν γεωτεμαχίου Κτηματολογίου × συντελεστή (με τα κλιμάκια όπου υπάρχουν). Ενημερωτικά στοιχεία ΤΕΕ· δεν υποκαθιστούν βεβαίωση όρων δόμησης από ΥΔΟΜ/μηχανικό."));
-  rec._sd = sd ? (sd["Τιμή Σ.Δ"]||"") + (sd["Κλιμακωτός Σ.Δ"]==="ΝΑΙ"?" κλιμ.":"") : "";
-  rec._k = k?.["Συντελεστής Κάλυψης Οικοπέδου (%)"] || (k ? "βλ. σχόλια" : "");
-  return sec;
-}
-
-// ---------- Λίστα ----------
-const KEY="kaek-dashboard-saved";
-function loadSaved(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch{ return []; } }
-function storeSaved(a){ try{ localStorage.setItem(KEY, JSON.stringify(a)); }catch{} renderSaved(); }
-function save(rec,x,y){
-  const p=rec.parcel, a=loadSaved().filter(r=>r.kaek!==p.KAEK);
-  a.unshift({kaek:p.KAEK, status:p._status, use:p.DESCR||"", area:p.AREA, hor:p.PROP_HOR, vert:p.PROP_VERT, ota:rec.ota?.OTA_NAME||"", lat:+rec.lat.toFixed(6), lon:+rec.lon.toFixed(6), egsa_x:+x.toFixed(2), egsa_y:+y.toFixed(2),
-    forest: rec.forest.filter(f=>f.a).map(f=>f.a[f.F.field]).join(" / "), natura: rec.natura.map(n=>n.SITECODE).join(" "), sd:rec._sd||"", kalypsi:rec._k||"", max_domisi:rec._built?+rec._built.toFixed(1):"", zone_price:rec.zone?.["ΤΙΜΗ"]||"", source:rec.source, saved:new Date().toISOString().slice(0,10)});
-  storeSaved(a);
-}
-function renderSaved(){
-  const a=loadSaved();
-  if(!a.length){ $("saved").replaceChildren(el("p",{class:"hint"},"Κανένα οικόπεδο ακόμη. Πάτησε «Αποθήκευση στη λίστα» μετά από μια αναζήτηση.")); return; }
-  const t=el("table",{}, el("tr",{}, el("th",{},"ΚΑΕΚ"), el("th",{},"ΟΤΑ"), el("th",{},"m²"), el("th",{},"ΣΔ"), el("th",{},"")));
-  for(const r of a){
-    t.append(el("tr",{},
-      el("td",{class:"mono"}, el("a",{href:"#",onclick:e=>{e.preventDefault(); lookupPoint(r.lat,r.lon,`ΚΑΕΚ ${r.kaek}`);}}, r.kaek)),
-      el("td",{}, r.ota), el("td",{class:"num"}, fmt(r.area,0)), el("td",{}, r.sd||"—"),
-      el("td",{}, el("button",{type:"button",class:"x","aria-label":`Αφαίρεση ${r.kaek}`,title:"Αφαίρεση",onclick:()=>storeSaved(loadSaved().filter(z=>z.kaek!==r.kaek))},"×"))));
-  }
-  $("saved").replaceChildren(el("div",{style:"overflow-x:auto"},t));
-}
-$("csv").addEventListener("click",()=>{
-  const a=loadSaved(); if(!a.length) return;
-  const cols=["kaek","status","use","area","sd","kalypsi","max_domisi","zone_price","hor","vert","ota","lat","lon","egsa_x","egsa_y","forest","natura","source","saved"];
-  const esc=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const csv="﻿"+cols.join(";")+"\n"+a.map(r=>cols.map(c=>esc(r[c])).join(";")).join("\n");
-  const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  const link=el("a",{href:url,download:`oikopeda-${new Date().toISOString().slice(0,10)}.csv`}); document.body.append(link); link.click(); link.remove();
+$("qopen").addEventListener("click", () => openQuiz());
+$("qclose").addEventListener("click", () => $("quiz").close());
+$("q-saved").addEventListener("change", (e) => fillQuiz(findProfile(e.target.value) || cleanProfile({})));
+$("qform").addEventListener("submit", () => { const p = readQuiz(); if (p.name) applyProfile(p); });
+$("qshare").addEventListener("click", (e) => { if ($("qform").reportValidity()) copyLink(e.target, "#profil=" + encodeURIComponent(JSON.stringify(readQuiz()))); });
+$("qdelete").addEventListener("click", () => {
+  const name = $("q-saved").value;
+  if (!name || !confirm(`Να διαγραφεί το προφίλ «${name}»;`)) return;
+  PROFILES = PROFILES.filter((x) => x.name !== name); if (profileName === name) profileName = "";
+  persist(); render(); fillQuiz(cleanProfile({}));
 });
-$("clear").addEventListener("click", e => {
-  const b=e.currentTarget;
-  if(!loadSaved().length) return;
-  if(b.dataset.armed){ clearTimeout(b._t); delete b.dataset.armed; b.classList.remove("danger"); b.textContent="Διαγραφή λίστας"; storeSaved([]); return; }
-  b.dataset.armed="1"; b.classList.add("danger"); b.textContent="Σίγουρα; Πάτα ξανά";
-  b._t=setTimeout(()=>{ delete b.dataset.armed; b.classList.remove("danger"); b.textContent="Διαγραφή λίστας"; },4000);
+
+fetch("data/arv-defaults.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).catch(() => ({})).then((j) => { SPI = j || {}; })
+.then(() => fetch("data/spiti24-prices.json", { cache: "no-cache" })).then((r) => r.ok ? r.json() : {}).catch(() => ({})).then((j) => { S24 = j || {}; })
+.then(() => fetch("data/market-prices.json", { cache: "no-cache" })).then((r) => r.ok ? r.json() : {}).catch(() => ({})).then((j) => { MARKET = j || {}; buildMarket(); })
+.then(() => fetch("data/listings.json", { cache: "no-cache" })).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((db) => {
+  // Το Intrum μερικές φορές έχει το ίδιο ακίνητο (ίδιος κωδικός) δύο φορές· κρατάμε την πιο πρόσφατη αγγελία.
+  const byCode = new Map();
+  for (const l of db.listings.filter((x) => !x.removedAt)) { const p = byCode.get(l.code); if (!p || l.id > p.id) byCode.set(l.code, l); }
+  // Το Intrum συχνά δεν συμπληρώνει το έτος, αλλά το γράφει στην περιγραφή («πολυκατοικίας κατασκευής 1976»).
+  for (const l of byCode.values()) if (!l.year) { const m = /(?:κατασκευής|κατασκευασμέν\S*|ανεγέρθηκε|χτίστηκε|κτίστηκε)\s+(?:το\s+|του\s+|στο\s+|έτος\s+)?((?:19|20)\d\d)/i.exec(l.description || ""); if (m) l.year = +m[1]; }
+  DATA = [...byCode.values()];
+  updatedAt = db.updatedAt;
+  BASELINE = db.baseline || (db.listings.map((l) => l.firstSeen).filter(Boolean).sort()[0]) || null;
+  const withDetail = DATA.filter((l) => l.detailFetchedAt).length;
+  $("sub").textContent = `Κατοικίες προς πώληση από Intrum · ${nf.format(DATA.length)} αγγελίες · ενημέρωση ${updatedAt ? new Date(updatedAt).toLocaleString("el-GR", { dateStyle: "medium", timeStyle: "short" }) : "—"}` +
+    (withDetail < DATA.length ? ` · αναλυτικά στοιχεία για ${nf.format(withDetail)}` : "");
+  const age = updatedAt ? Math.floor((Date.now() - Date.parse(updatedAt)) / 864e5) : null;
+  if (age != null && age >= 7) $("sub").append(" · ", el("span", { class: "stale" }, `⚠ τα δεδομένα είναι ${age} ημερών: τρέξε ανανέωση`));
+  // Διαβάζουν μόνο το κείμενο της αγγελίας, που δεν αλλάζει: μία φορά ανά αγγελία, όχι σε κάθε πάτημα φίλτρου.
+  const once = (fn) => { const seen = new WeakMap(); return (l) => { if (!seen.has(l)) seen.set(l, fn(l)); return seen.get(l); }; };
+  conditionWhy = once(conditionWhy); titleArea = once(titleArea); liftOf = once(liftOf);
+  buildAuto(); buildRegions(); renderAssumptions(); renderArv(); render();
+  // Σύνδεσμος ?code=… ανοίγει κατευθείαν το ακίνητο.
+  const qc = new URLSearchParams(location.search).get("code");
+  const ql = qc && DATA.find((x) => x.code === qc);
+  if (ql) openDrawer(calc(ql));
+  // #profil ανοίγει κενό ερωτηματολόγιο για πελάτη· #profil={…} το ανοίγει συμπληρωμένο. Εφαρμόζεται μόνο όταν πατηθεί το κουμπί.
+  if (location.hash.startsWith("#profil")) {
+    let p = cleanProfile({});
+    try { p = cleanProfile(JSON.parse(decodeURIComponent(location.hash.slice(8)))); } catch {}
+    history.replaceState(null, "", location.pathname + location.search);
+    openQuiz(p);
+  }
+}).catch((e) => {
+  $("sub").textContent = "Δεν φορτώθηκαν οι αγγελίες";
+  $("tbody").replaceChildren(el("tr", {}, el("td", { class: "empty" }, `Σφάλμα φόρτωσης data/listings.json: ${e.message}. Άνοιξε τη σελίδα από web server (π.χ. GitHub Pages), όχι ως αρχείο.`)));
 });
-renderSaved();
-$("loc").addEventListener("click", () => {
-  if (!navigator.geolocation) return setOut(el("div",{class:"alert bad"},"Η συσκευή δεν υποστηρίζει εντοπισμό θέσης."));
-  setOut(el("p",{class:"spinner"},"Εντοπισμός θέσης…"));
-  navigator.geolocation.getCurrentPosition(
-    pos => lookupPoint(pos.coords.latitude, pos.coords.longitude, `Η θέση μου (ακρίβεια ±${Math.round(pos.coords.accuracy)} m)`),
-    err => setOut(el("div",{class:"alert bad"}, err.code===1 ? "Δεν δόθηκε άδεια θέσης. Επίτρεψέ τη από τις ρυθμίσεις του browser και ξαναδοκίμασε." : "Δεν ήταν δυνατός ο εντοπισμός θέσης. Ξαναδοκίμασε σε ανοιχτό χώρο.")),
-    {enableHighAccuracy:true, timeout:20000, maximumAge:0});
-});
-// Άνοιγμα από άλλη σελίδα: index.html?q=<διεύθυνση ή συντεταγμένες>
-const deepQ = new URLSearchParams(location.search).get("q");
-if (deepQ) { $("q").value = deepQ; $("f").requestSubmit(); }
 })();
 </script>
 </body>

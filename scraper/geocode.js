@@ -57,7 +57,8 @@ function street(address) {
 const PLACE = new Set(['place', 'boundary']);
 const places = async (q, near, maxKm) => nearest((await search(q, near, maxKm)).filter((x) => PLACE.has(x.cat)), near, maxKm);
 // «Κολωνός - Κολοκυνθούς» → και τα δύο μέρη χωριστά· «Ηράκλειο Κρήτης» → «Ηράκλειο».
-const names = (name) => [...new Set([name, ...name.split(/\s+-\s+/), name.replace(/\s+(Κρήτης|Αττικής|Θεσσαλονίκης)$/, '')])];
+// Σκέτο «Τούμπα» είναι στο OSM χωριό 12 χλμ. μακριά από τη συνοικία της Θεσσαλονίκης.
+const names = (name) => name === 'Τούμπα' ? ['Άνω Τούμπα'] : [...new Set([name, ...name.split(/\s+-\s+/), name.replace(/^Παλαιό\s+|\s+(Κρήτης|Αττικής|Θεσσαλονίκης|Βόλου)$/, '')])];
 
 async function findArea(l, raw) {
   for (const q of names(l.area.name)) { const hit = await places(q, raw, 30); if (hit) return hit; }

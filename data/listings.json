@@ -19493,9 +19493,9 @@
    "detailError": null,
    "missing": 0,
    "geo": {
-    "lat": null,
-    "lng": null,
-    "acc": "none",
+    "lat": 39.3763289,
+    "lng": 22.9404532,
+    "acc": "address",
     "key": "ΑΥΞΕΝΤΙΟΥ 1|Κέντρο|Νέα Ιωνία Βόλου"
    }
   },
@@ -25252,9 +25252,9 @@
    "detailError": null,
    "missing": 0,
    "geo": {
-    "lat": null,
-    "lng": null,
-    "acc": "none",
+    "lat": 39.3752548,
+    "lng": 22.9395303,
+    "acc": "address",
     "key": "ΧΡΥΣΟΣΤΟΜΟΥ ΣΜΥΡΝΗΣ 27|Κέντρο|Νέα Ιωνία Βόλου"
    }
   },
@@ -25451,9 +25451,9 @@
    "detailError": null,
    "missing": 0,
    "geo": {
-    "lat": null,
-    "lng": null,
-    "acc": "none",
+    "lat": 39.3752548,
+    "lng": 22.9395303,
+    "acc": "address",
     "key": "ΧΡΥΣΟΣΤΟΜΟΥ ΣΜΥΡΝΗΣ 27|Κέντρο|Νέα Ιωνία Βόλου"
    }
   },
@@ -26489,9 +26489,9 @@
    "detailError": null,
    "missing": 0,
    "geo": {
-    "lat": null,
-    "lng": null,
-    "acc": "none",
+    "lat": 39.3729702,
+    "lng": 22.9263424,
+    "acc": "address",
     "key": "ΙΣΙΔΩΡΟΥ 117 & ΠΕΡΙΝΘΟΥ 20|Κέντρο|Νέα Ιωνία Βόλου"
    }
   },
@@ -32032,9 +32032,9 @@
    "detailError": null,
    "missing": 0,
    "geo": {
-    "lat": null,
-    "lng": null,
-    "acc": "none",
+    "lat": 39.36425,
+    "lng": 22.9484799,
+    "acc": "address",
     "key": "ΕΛΕΥΘΕΡΙΟΥ ΒΕΝΙΖΕΛΟΥ|Κέντρο|Νέα Ιωνία Βόλου"
    }
   },
@@ -36674,13 +36674,7 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:25:38.799Z",
    "detailError": null,
-   "missing": 2,
-   "geo": {
-    "lat": 40.6862328,
-    "lng": 23.0889589,
-    "acc": "area",
-    "key": "ΘΕΑΓΕΝΟΥΣ ΧΑΡΙΣΗ 97|Κάτω Τούμπα|Τούμπα"
-   }
+   "missing": 2
   },
   {
    "id": 2098,
@@ -54041,9 +54035,9 @@
    "detailError": null,
    "missing": 0,
    "geo": {
-    "lat": 40.6862328,
-    "lng": 23.0889589,
-    "acc": "area",
+    "lat": 40.6072387,
+    "lng": 22.9738805,
+    "acc": "address",
     "key": "ΤΕΝΕΔΟΥ 23-25|Κάτω Τούμπα|Τούμπα"
    }
   },
@@ -59755,9 +59749,9 @@
    "detailError": null,
    "missing": 0,
    "geo": {
-    "lat": null,
-    "lng": null,
-    "acc": "none",
+    "lat": 38.0052771,
+    "lng": 23.766401,
+    "acc": "address",
     "key": "Υπολοχαγού Αλέξανδρου Διάκου 28|Ευκάλυπτοι - Άνω Φάρος|Παλαιό Ψυχικό"
    }
   },
@@ -64082,13 +64076,7 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:29:52.382Z",
    "detailError": null,
-   "missing": 2,
-   "geo": {
-    "lat": null,
-    "lng": null,
-    "acc": "none",
-    "key": "ΑΠΟΚΟΡΩΝΑ||Ακρωτήρι"
-   }
+   "missing": 2
   },
   {
    "id": 1613,
@@ -74123,9 +74111,9 @@
    "detailError": null,
    "missing": 0,
    "geo": {
-    "lat": 40.6862328,
-    "lng": 23.0889589,
-    "acc": "area",
+    "lat": 40.6093642,
+    "lng": 22.9766095,
+    "acc": "address",
     "key": "ΑΝΑΤΟΛΙΚΗΣ ΡΩΜΥΛΙΑΣ 31-35|Κάτω Τούμπα|Τούμπα"
    }
   },
@@ -76895,7 +76883,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:31:55.873Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.7490677,
+    "lng": 23.9061656,
+    "acc": "area",
+    "key": "Σειρήνων|Κέντρο Σαρωνίδας - παραλία|Σαρωνίδα"
+   }
   },
   {
    "id": 1354,
@@ -76982,7 +76976,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:31:58.008Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0881745,
+    "lng": 23.8180626,
+    "acc": "area",
+    "key": "επί των (παραλλήλων) οδών Σοφοκλέους, ( 1Ο) και Μυρτίας, (3)|Καστρί|Νέα Ερυθραία"
+   }
   },
   {
    "id": 1350,
@@ -77060,7 +77060,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:31:57.518Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.4023121,
+    "lng": 22.317173,
+    "acc": "address",
+    "key": "Ελαφίνα, Μελιάδι|Μελιάδι|Ελαφίνα"
+   }
   },
   {
    "id": 1348,
@@ -77149,7 +77155,13 @@
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-11-26T11:31:57.876Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.3689252,
+    "lng": 21.4289899,
+    "acc": "address",
+    "key": "ΧΑΡΙΛΑΟΥ ΤΡΙΚΟΥΠΗ 39|Κέντρο|Μεσολόγγι"
+   }
   },
   {
    "id": 1344,
@@ -77239,7 +77251,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:31:59.581Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.0744494,
+    "lng": 22.4301778,
+    "acc": "area",
+    "key": "ΒΡΑΣΙΔΟΥ 98 & ΑΓΙΟΥ ΝΙΚΩΝΟΣ|Κέντρο|Σπάρτη"
+   }
   },
   {
    "id": 1342,
@@ -77350,7 +77368,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:01.363Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0863311,
+    "lng": 23.8055436,
+    "acc": "address",
+    "key": "Πύρρου 2Β|Κάτω Κηφισιά|Κηφισιά"
+   }
   },
   {
    "id": 1336,
@@ -77453,7 +77477,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:01.886Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6491032,
+    "lng": 22.9363962,
+    "acc": "address",
+    "key": "ΦΑΙΣΤΟΥ 21||Νεάπολη"
+   }
   },
   {
    "id": 1335,
@@ -77555,7 +77585,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:01.851Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9641619,
+    "lng": 23.6380448,
+    "acc": "address",
+    "key": "ΧΑΤΖΗΚΥΡΙΑΚΟΥ 12|Άλσος Βώκου|Νίκαια"
+   }
   },
   {
    "id": 1334,
@@ -77655,7 +77691,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:03.663Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8877582,
+    "lng": 23.7744135,
+    "acc": "address",
+    "key": "ΨΗΛΟΡΕΙΤΗ 62|Τερψιθέα|Γλυφάδα"
+   }
   },
   {
    "id": 1331,
@@ -77762,7 +77804,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:05.006Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.1144851,
+    "lng": 23.8629302,
+    "acc": "address",
+    "key": "ΑΧΙΛΛΕΩΣ 10|Ρέα|Δροσιά"
+   }
   },
   {
    "id": 1330,
@@ -77845,7 +77893,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:05.642Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.2655815,
+    "lng": 21.8176821,
+    "acc": "address",
+    "key": "ΜΕΓΑΛΟΥ ΑΛΕΞΑΝΔΡΟΥ|Κρόκος|Ελίμεια"
+   }
   },
   {
    "id": 1329,
@@ -77926,7 +77980,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:05.541Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0718629,
+    "lng": 23.7078023,
+    "acc": "address",
+    "key": "ΤΖΕΝΗΣ ΚΑΡΕΖΗ 5||Άνω Λιόσια"
+   }
   },
   {
    "id": 1325,
@@ -78007,7 +78067,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:07.205Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0487497,
+    "lng": 22.6844045,
+    "acc": "hood",
+    "key": "Παλαιά Ε.Ο. Κορίνθου Πατρών|Μελίσσι|Ξυλόκαστρο"
+   }
   },
   {
    "id": 1324,
@@ -78120,7 +78186,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:08.438Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0766421,
+    "lng": 23.7432704,
+    "acc": "address",
+    "key": "ΚΑΡΑΟΛΗ 50|Χαραυγή|Αχαρνές"
+   }
   },
   {
    "id": 1323,
@@ -78229,7 +78301,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:09.853Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0867773,
+    "lng": 23.8051991,
+    "acc": "address",
+    "key": "ΕΘΝΙΚΗΣ ΑΝΤΙΣΤΑΣΕΩΣ|Μορτερό|Νέα Ερυθραία"
+   }
   },
   {
    "id": 1319,
@@ -78330,7 +78408,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:09.246Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6507964,
+    "lng": 22.9444997,
+    "acc": "address",
+    "key": "ΕΛΛΗΣΠΟΝΤΟΥ 43|Κέντρο|Νεάπολη"
+   }
   },
   {
    "id": 1317,
@@ -78417,7 +78501,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:10.515Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.8008523,
+    "lng": 22.0503508,
+    "acc": "area",
+    "key": "ΠΛΑΤΕΙΑΣ ΜΟΥΣΕΙΟΥ 8|Κέντρο|Έδεσσα"
+   }
   },
   {
    "id": 1315,
@@ -78502,7 +78592,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:12.490Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.8446181,
+    "lng": 25.8731932,
+    "acc": "address",
+    "key": "ΛΕΩΦΟΡΟΣ ΔΗΜΟΚΡΑΤΙΑΣ 397|Κέντρο|Αλεξανδρούπολη"
+   }
   },
   {
    "id": 1314,
@@ -78592,7 +78688,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:13.127Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6081834,
+    "lng": 23.100506,
+    "acc": "area",
+    "key": "ΑΝΔΡΟΝΙΚΟΥ 6|Εξοχή|Χορτιάτης"
+   }
   },
   {
    "id": 1312,
@@ -78678,7 +78780,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:13.327Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.4283368,
+    "lng": 22.9269435,
+    "acc": "area",
+    "key": "Αγίου Ραφήλ|Κέντρο|Επανομή"
+   }
   },
   {
    "id": 1309,
@@ -78788,7 +78896,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:13.970Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9573228,
+    "lng": 23.7246205,
+    "acc": "address",
+    "key": "Σαρκουδίνου 132-134|Άγιος Σώστης|Νέος Κόσμος"
+   }
   },
   {
    "id": 1308,
@@ -78878,7 +78992,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:16.890Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0531792,
+    "lng": 23.7580567,
+    "acc": "hood",
+    "key": "ΙΩΑΝΝΟΥ ΠΟΛΕΜΗ & ΧΑΛΚΙΔΙΚΗΣ|Καναπίτσα|Μεταμόρφωση"
+   }
   },
   {
    "id": 1304,
@@ -78964,7 +79084,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:17.044Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.1154116,
+    "lng": 23.8570398,
+    "acc": "address",
+    "key": "ΑΚΑΚΙΑΣ 6|Άνω Ρέα|Εκάλη"
+   }
   },
   {
    "id": 1297,
@@ -79047,7 +79173,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:17.267Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.3362257,
+    "lng": 26.4901169,
+    "acc": "address",
+    "key": "Αγίας Παρασκευής|Κέντρο|Διδυμότειχο"
+   }
   },
   {
    "id": 1291,
@@ -79129,7 +79261,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:17.450Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.0744494,
+    "lng": 22.4301778,
+    "acc": "area",
+    "key": "Χαμαρέτου 102|Κέντρο|Σπάρτη"
+   }
   },
   {
    "id": 1284,
@@ -79229,7 +79367,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:20.641Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8977906,
+    "lng": 23.7526947,
+    "acc": "address",
+    "key": "ΚΡΩΜΝΗΣ & ΚΟΜΝΗΝΩΝ 42|Άνω Σούρμενα|Ελληνικό"
+   }
   },
   {
    "id": 1280,
@@ -79317,7 +79461,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:20.271Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0091655,
+    "lng": 23.8098253,
+    "acc": "address",
+    "key": "ΡΟΔΩΝ 19||Αγία Παρασκευή"
+   }
   },
   {
    "id": 1276,
@@ -79386,7 +79536,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:20.607Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.2887011,
+    "lng": 21.7818209,
+    "acc": "address",
+    "key": "Μπουμπουλίνας 6||Κοζάνη"
+   }
   },
   {
    "id": 1275,
@@ -79455,7 +79611,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:21.589Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.2887011,
+    "lng": 21.7818209,
+    "acc": "address",
+    "key": "ΜΠΟΥΜΠΟΥΛΙΝΑΣ||Κοζάνη"
+   }
   },
   {
    "id": 1273,
@@ -79538,7 +79700,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:24.130Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0097955,
+    "lng": 23.7300943,
+    "acc": "address",
+    "key": "ΣΕΡΙΦΟΥ 23|Κάτω Πατήσια|Λεωφ. Πατησίων - Λεωφ. Αχαρνών"
+   }
   },
   {
    "id": 1272,
@@ -79639,7 +79807,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:24.565Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0718365,
+    "lng": 23.7055915,
+    "acc": "address",
+    "key": "ΛΕΩΦΟΡΟΣ ΚΑΤΙΝΑΣ ΠΑΞΙΝΟΥ & ΤΖΕΝΗΣ ΚΑΡΕΖΗ 5|Ζοφριά|Άνω Λιόσια"
+   }
   },
   {
    "id": 1271,
@@ -79740,7 +79914,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:24.672Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.6722103,
+    "lng": 21.4392124,
+    "acc": "area",
+    "key": "Σωκράτους 7|Κέντρο|Πύργος"
+   }
   },
   {
    "id": 1269,
@@ -79840,7 +80020,13 @@
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-11-26T11:32:24.823Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9321047,
+    "lng": 23.7559673,
+    "acc": "area",
+    "key": "Πατριάρχου Αλεξανδρείας Πέτρου Ζ, 47||Ηλιούπολη"
+   }
   },
   {
    "id": 1268,
@@ -79927,7 +80113,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:27.958Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9689701,
+    "lng": 23.7054687,
+    "acc": "hood",
+    "key": "ΑΛΟΠΗΣ 45|Κάτω Πετράλωνα|Πετράλωνα"
+   }
   },
   {
    "id": 1265,
@@ -80028,7 +80220,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:28.310Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6081834,
+    "lng": 23.100506,
+    "acc": "area",
+    "key": "ΚΟΡΑΗ 36|Φίλυρο|Χορτιάτης"
+   }
   },
   {
    "id": 1264,
@@ -80134,7 +80332,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:28.608Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0899902,
+    "lng": 23.8165633,
+    "acc": "address",
+    "key": "Μικράς Ασίας 14-18|Κέντρο|Νέα Ερυθραία"
+   }
   },
   {
    "id": 1261,
@@ -80230,7 +80434,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:29.124Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0878149,
+    "lng": 23.6966587,
+    "acc": "address",
+    "key": "ΣΠΥΡΟΜΗΛΙΟΥ 10|Δροσούπολη|Άνω Λιόσια"
+   }
   },
   {
    "id": 1258,
@@ -80324,7 +80534,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:33.897Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.046993,
+    "lng": 23.732678,
+    "acc": "address",
+    "key": "ΤΑΥΓΕΤΟΥ 30||Αγιοι Ανάργυροι"
+   }
   },
   {
    "id": 1257,
@@ -80409,7 +80625,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:31.519Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9693222,
+    "lng": 23.6275251,
+    "acc": "address",
+    "key": "ΝΑΥΠΑΚΤΟΥ 19||Κερατσίνι"
+   }
   },
   {
    "id": 1254,
@@ -80494,7 +80716,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:32.375Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0028032,
+    "lng": 23.74154,
+    "acc": "hood",
+    "key": "ΑΓΙΟΥ ΜΕΛΕΤΙΟΥ 17|Πλατεία Κυψέλης|Κυψέλη"
+   }
   },
   {
    "id": 1253,
@@ -80578,7 +80806,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:32.820Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6758246,
+    "lng": 22.8980502,
+    "acc": "address",
+    "key": "ΜΙΚΡΑΣ ΑΣΙΑΣ 17|Νέο Κορδελιό|Ελευθέριο-Κορδελιό"
+   }
   },
   {
    "id": 1250,
@@ -80656,7 +80890,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:34.787Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.9755942,
+    "lng": 22.0613735,
+    "acc": "area",
+    "key": "Αγροτεμάχιο Ν. 2071, Αριδαία|Κέντρο|Αριδαία"
+   }
   },
   {
    "id": 1245,
@@ -80767,7 +81007,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:35.879Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9869708,
+    "lng": 23.6438753,
+    "acc": "address",
+    "key": "Σταματοπούλου 7Α|Φυλακές - Αθλητικό Κέντρο|Κορυδαλλός"
+   }
   },
   {
    "id": 1229,
@@ -80856,7 +81102,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:36.492Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0707473,
+    "lng": 23.8208627,
+    "acc": "address",
+    "key": "ΧΑΡΙΛΑΟΥ ΤΡΙΚΟΥΠΗ 41|Κεφαλάρι|Κηφισιά"
+   }
   },
   {
    "id": 1223,
@@ -80944,7 +81196,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:38.109Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5360718,
+    "lng": 21.2592592,
+    "acc": "address",
+    "key": "ΧΛΟΗΣ|Χλόη|Καστοριά"
+   }
   },
   {
    "id": 1222,
@@ -81037,7 +81295,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:39.209Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": null,
+    "lng": null,
+    "acc": "none",
+    "key": "ΘΕΣΗ ΘΕΟΔΩΡΕΪΚΑ||Ευρωστίνη"
+   }
   },
   {
    "id": 1210,
@@ -81120,7 +81384,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:39.313Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9871698,
+    "lng": 23.7267527,
+    "acc": "hood",
+    "key": "ΒΕΡΑΝΤΖΕΡΟΥ 59 ΚΑΙ ΚΟΥΜΟΥΝΔΟΥΡΟΥ|Πλατεία Βάθης|Κέντρο"
+   }
   },
   {
    "id": 1193,
@@ -81216,7 +81486,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:40.516Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0948154,
+    "lng": 23.833084,
+    "acc": "address",
+    "key": "ΙΟΥΣΤΙΝΙΑΝΟΥ 7|Πολιτεία|Κηφισιά"
+   }
   },
   {
    "id": 1192,
@@ -81313,7 +81589,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:42.824Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9044619,
+    "lng": 23.7433091,
+    "acc": "address",
+    "key": "ΠΡΑΞΙΤΕΛΟΥΣ 14|Αγία Παρασκευή Ελληνικού|Ελληνικό"
+   }
   },
   {
    "id": 1191,
@@ -81409,7 +81691,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:42.573Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9678823,
+    "lng": 23.9350617,
+    "acc": "area",
+    "key": "ΦΙΛΙΑΣ|Άγιος Ιωάννης|Αρτέμιδα (Λούτσα)"
+   }
   },
   {
    "id": 1189,
@@ -81480,7 +81768,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:42.723Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.3537429,
+    "lng": 26.4891675,
+    "acc": "address",
+    "key": "Λεωνιδίου 67 και Χατζημιχαήλ||Διδυμότειχο"
+   }
   },
   {
    "id": 1188,
@@ -81579,7 +81873,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:43.935Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0184802,
+    "lng": 23.6508144,
+    "acc": "address",
+    "key": "ΣΩΚΡΑΤΟΥΣ 72|Δάσος|Χαϊδάρι"
+   }
   },
   {
    "id": 1187,
@@ -81662,7 +81962,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:45.988Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5195502,
+    "lng": 21.2691013,
+    "acc": "address",
+    "key": "ΒΟΡΕΙΟΥ ΗΠΕΙΡΟΥ 18-20|Κέντρο|Καστοριά"
+   }
   },
   {
    "id": 1184,
@@ -81761,7 +82067,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:46.335Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9773935,
+    "lng": 23.770726,
+    "acc": "area",
+    "key": "Εθνικής Αντιστάσεως 39|Πανεπιστημιούπολη|Ζωγράφου"
+   }
   },
   {
    "id": 1183,
@@ -81955,7 +82267,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:47.258Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8765737,
+    "lng": 23.9310508,
+    "acc": "address",
+    "key": "ΠΑΡΝΗΘΟΣ 14|Κέντρο|Μαρκόπουλο"
+   }
   },
   {
    "id": 1178,
@@ -82044,7 +82362,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:50.177Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.5661937,
+    "lng": 22.809034,
+    "acc": "address",
+    "key": "ΝΑΥΑΡΧΟΥ ΚΟΥΝΤΟΥΡΙΩΤΗ 12|Κέντρο|Ναύπλιο"
+   }
   },
   {
    "id": 1171,
@@ -82132,7 +82456,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:50.474Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0925865,
+    "lng": 23.7896142,
+    "acc": "address",
+    "key": "Αγράμπελης 6|Αδάμες (Οικισμός Γράμμος - Φοίνικας)|Κηφισιά"
+   }
   },
   {
    "id": 1169,
@@ -82223,7 +82553,13 @@
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-11-26T11:32:50.380Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9898668,
+    "lng": 23.7226812,
+    "acc": "address",
+    "key": "Σφακίων 5-7|Πλατεία Βάθης|Κέντρο"
+   }
   },
   {
    "id": 1167,
@@ -82314,7 +82650,13 @@
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-11-26T11:32:50.914Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6081834,
+    "lng": 23.100506,
+    "acc": "area",
+    "key": "ΕΥΖΩΝΩΝ|Ασβεστοχώρι|Χορτιάτης"
+   }
   },
   {
    "id": 1162,
@@ -82379,7 +82721,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:54.244Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9932408,
+    "lng": 23.7494033,
+    "acc": "hood",
+    "key": "ΗΣΑΙΑ ΣΑΛΩΝΩΝ 3|Πλατεία Γκύζη|Γκύζη - Πεδίον Άρεως"
+   }
   },
   {
    "id": 1160,
@@ -82465,7 +82813,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:53.947Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0122029,
+    "lng": 23.6831359,
+    "acc": "address",
+    "key": "ΠΑΙΑΝΙΑΣ 27|Κέντρο|Περιστέρι"
+   }
   },
   {
    "id": 1157,
@@ -82555,7 +82909,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:55.017Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9474783,
+    "lng": 23.653364,
+    "acc": "address",
+    "key": "ΠΡΑΞΙΤΕΛΟΥΣ 15|Καραϊσκάκη|Νέο Φάληρο"
+   }
   },
   {
    "id": 1152,
@@ -82641,7 +83001,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:55.417Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9971772,
+    "lng": 23.7133608,
+    "acc": "address",
+    "key": "ΔΩΔΩΝΗΣ 72||Κολωνός - Κολοκυνθούς"
+   }
   },
   {
    "id": 1146,
@@ -82718,7 +83084,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:32:58.198Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5107361,
+    "lng": 21.6836737,
+    "acc": "address",
+    "key": "ΚΩΝΣΤΑΝΤΙΝΟΥΠΟΛΕΩΣ|Κέντρο|Πτολεμαϊδα"
+   }
   },
   {
    "id": 1145,
@@ -82787,7 +83159,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:58.278Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.3492618,
+    "lng": 26.4963524,
+    "acc": "area",
+    "key": "ΒΑΣΙΛΕΩΣ ΓΕΩΡΓΙΟΥ 57|Κέντρο|Διδυμότειχο"
+   }
   },
   {
    "id": 1132,
@@ -82872,7 +83250,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:58.823Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9475805,
+    "lng": 23.6690965,
+    "acc": "address",
+    "key": "ΛΕΩΦΟΡΟΣ ΕΙΡΗΝΗΣ 31||Νέο Φάληρο"
+   }
   },
   {
    "id": 1127,
@@ -82957,7 +83341,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:32:59.230Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9813995,
+    "lng": 23.7615213,
+    "acc": "address",
+    "key": "ΜΙΚΡΑΣ ΑΣΙΑΣ 32||Ιλίσια"
+   }
   },
   {
    "id": 1126,
@@ -83038,7 +83428,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:01.103Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9813995,
+    "lng": 23.7615213,
+    "acc": "address",
+    "key": "ΜΙΚΡΑΣ ΑΣΙΑΣ 32||Ιλίσια"
+   }
   },
   {
    "id": 1117,
@@ -83131,7 +83527,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:01.980Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9556571,
+    "lng": 23.8485853,
+    "acc": "address",
+    "key": "ΠΑΠΑΣΙΔΕΡΗ 8|Κέντρο|Παιανία"
+   }
   },
   {
    "id": 1114,
@@ -83316,7 +83718,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:05.000Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0072435,
+    "lng": 23.8303572,
+    "acc": "address",
+    "key": "ΑΘΑΝΑΣΙΟΥ ΔΙΑΚΟΥ 23|Κολλέγιο|Αγία Παρασκευή"
+   }
   },
   {
    "id": 1081,
@@ -83403,7 +83811,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:05.217Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.1433593,
+    "lng": 23.7490172,
+    "acc": "address",
+    "key": "ΗΜΑΘΙΑΣ 33|Θρακομακεδόνες|Αχαρνές"
+   }
   },
   {
    "id": 1078,
@@ -83478,7 +83892,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:05.063Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.0365333,
+    "lng": 23.3614488,
+    "acc": "hood",
+    "key": "θέση \"Ραχώνα\"|Σίβηρη|Κασσάνδρα"
+   }
   },
   {
    "id": 1067,
@@ -83660,7 +84080,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:08.238Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5534706,
+    "lng": 23.0126107,
+    "acc": "address",
+    "key": "Ανδρομάχης|Κέντρο|Θέρμη"
+   }
   },
   {
    "id": 1059,
@@ -83738,7 +84164,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:08.979Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.1564903,
+    "lng": 20.9777782,
+    "acc": "address",
+    "key": "ΜΠΑΚΟΛΑ 59|Κέντρο|Άρτα"
+   }
   },
   {
    "id": 1055,
@@ -83820,7 +84252,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:09.489Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.6230127,
+    "lng": 23.2306945,
+    "acc": "area",
+    "key": "ΘΕΣΗ ΑΡΤ ΖΑΧΑΡΗ|Θεολόγος|Μαλεσίνα"
+   }
   },
   {
    "id": 1042,
@@ -83896,7 +84334,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:10.552Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.13805,
+    "lng": 24.8864089,
+    "acc": "area",
+    "key": "οικισμός Ευμοίρου|Εύμοιρο|Ξάνθη"
+   }
   },
   {
    "id": 1039,
@@ -84067,7 +84511,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:12.930Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0085609,
+    "lng": 23.7898311,
+    "acc": "address",
+    "key": "ΗΡΩΩΝ ΠΟΛΥΤΕΧΝΕΙΟΥ 12|Κάτω Χαλάνδρι|Χαλάνδρι"
+   }
   },
   {
    "id": 1028,
@@ -84145,7 +84595,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:13.619Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.6654445,
+    "lng": 20.8485626,
+    "acc": "address",
+    "key": "ΔΟΣΙΟΥ Ν. 15|Κέντρο|Ιωάννινα"
+   }
   },
   {
    "id": 1015,
@@ -84233,7 +84689,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:13.516Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5973483,
+    "lng": 22.9761184,
+    "acc": "address",
+    "key": "ΑΜΦΟΤΕΡΟΥ 5|Νέα Ελβετία|Χαριλάου"
+   }
   },
   {
    "id": 1004,
@@ -84344,7 +84806,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:15.068Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9858148,
+    "lng": 23.8467157,
+    "acc": "address",
+    "key": "Ασκληπιού 28|Κέντρο|Γλυκά Νερά"
+   }
   },
   {
    "id": 998,
@@ -84437,7 +84905,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:16.778Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0326627,
+    "lng": 23.9019037,
+    "acc": "hood",
+    "key": "ΛΕΩΦΟΡΟΣ ΑΝΑΞΙΜΕΝΟΥΣ ΚΑΙ ΙΩΝΩΝ|Ντράφι|Πικέρμι"
+   }
   },
   {
    "id": 997,
@@ -84538,7 +85012,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:17.399Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.1050979,
+    "lng": 23.7529308,
+    "acc": "address",
+    "key": "ΠΥΡΓΟΥ 11|Αγριλέζα|Αχαρνές"
+   }
   },
   {
    "id": 996,
@@ -84631,7 +85111,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:17.361Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": null,
+    "lng": null,
+    "acc": "none",
+    "key": "ΚΟΜΝΗΝΩΝ 27|Κέντρο|Ωραιόκαστρο"
+   }
   },
   {
    "id": 981,
@@ -84718,7 +85204,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:18.170Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9919925,
+    "lng": 23.7247358,
+    "acc": "address",
+    "key": "ΙΟΥΛΙΑΝΟΥ 85|Σταθμός Λαρίσης|Κολωνός - Κολοκυνθούς"
+   }
   },
   {
    "id": 975,
@@ -84808,7 +85300,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:21.011Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.939467,
+    "lng": 24.4096784,
+    "acc": "address",
+    "key": "ΑΡΧΕΛΑΟΥ|Κέντρο|Καβάλα"
+   }
   },
   {
    "id": 974,
@@ -84901,7 +85399,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:20.824Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0911124,
+    "lng": 23.7354925,
+    "acc": "address",
+    "key": "Βλαχερνών 15|Λαθέα|Αχαρνές"
+   }
   },
   {
    "id": 973,
@@ -84987,7 +85491,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:20:18.483Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.0834255,
+    "lng": 21.427221,
+    "acc": "address",
+    "key": "Κων/νου Ταλιαδούρη και Καραϊσκάκη|Κέντρο|Γρεβενά"
+   }
   },
   {
    "id": 971,
@@ -85069,7 +85579,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:21.589Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.8507562,
+    "lng": 25.8727088,
+    "acc": "address",
+    "key": "14ΗΣ ΜΑΙΟΥ 22|Απαλός|Αλεξανδρούπολη"
+   }
   },
   {
    "id": 969,
@@ -85145,7 +85661,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:24.690Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.6224094,
+    "lng": 20.885573,
+    "acc": "hood",
+    "key": "ΚΑΤΣΙΚΑΣ|Κατσικάς|Παμβωτίδα"
+   }
   },
   {
    "id": 966,
@@ -85223,7 +85745,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:25.777Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5051371,
+    "lng": 22.2294612,
+    "acc": "address",
+    "key": "ΑΓΙΑ ΒΑΡΒΑΡΑ|Αγία Βαρβάρα|Βέροια"
+   }
   },
   {
    "id": 963,
@@ -85304,7 +85832,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:25.086Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8975459,
+    "lng": 23.8773363,
+    "acc": "address",
+    "key": "ΓΚΙΚΑ 45|Κέντρο|Κορωπί"
+   }
   },
   {
    "id": 962,
@@ -85384,7 +85918,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:24.988Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.9063506,
+    "lng": 24.5660439,
+    "acc": "area",
+    "key": "θέση «Ταξιάρχης»|Χώρα|Σκύρος"
+   }
   },
   {
    "id": 960,
@@ -85470,7 +86010,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:27.791Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.8941905,
+    "lng": 26.1740708,
+    "acc": "area",
+    "key": "ΤΡΑΙΑΝΟΥΠΟΛΕΩΣ|Κέντρο|Φέρες"
+   }
   },
   {
    "id": 958,
@@ -85552,7 +86098,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:28.345Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.0594707,
+    "lng": 22.000401,
+    "acc": "hood",
+    "key": "Λοχαγού Νικολοπούλου14|Ξινός|Μεσσήνη"
+   }
   },
   {
    "id": 951,
@@ -85632,7 +86184,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:29.077Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.4082759,
+    "lng": 20.242867,
+    "acc": "address",
+    "key": "ΣΥΒΟΤΑ|Κέντρο|Σύβοτα"
+   }
   },
   {
    "id": 949,
@@ -85713,7 +86271,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:28.832Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.2244128,
+    "lng": 20.1702603,
+    "acc": "address",
+    "key": "Λόγγος|Λόγγος|Παξοί"
+   }
   },
   {
    "id": 945,
@@ -85804,7 +86368,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:31.617Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9311336,
+    "lng": 23.694715,
+    "acc": "address",
+    "key": "ΣΕΙΡΗΝΩΝ 21|Κέντρο|Παλαιό Φάληρο"
+   }
   },
   {
    "id": 941,
@@ -85883,7 +86453,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:31.869Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.4380125,
+    "lng": 23.0899265,
+    "acc": "area",
+    "key": "Μούρεσι|Κέντρο|Μούρεσι"
+   }
   },
   {
    "id": 927,
@@ -85966,7 +86542,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:32.511Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.4385101,
+    "lng": 24.9123772,
+    "acc": "hood",
+    "key": "περιοχή Μάννα, Αζόλιμνος|Ερμούπολη|Σύρος"
+   }
   },
   {
    "id": 926,
@@ -86058,7 +86640,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:32.898Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0465799,
+    "lng": 23.8611007,
+    "acc": "address",
+    "key": "ΒΙΚΤΩΡΟΣ ΟΥΓΚΩ 11|Κέντρο|Πεντέλη"
+   }
   },
   {
    "id": 925,
@@ -86158,7 +86746,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:35.495Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.047608,
+    "lng": 23.5348663,
+    "acc": "area",
+    "key": "ΙΑΤΡΟΥ ΠΑΠΑΓΙΑΝΝΗ 33|Κέντρο|Ελευσίνα"
+   }
   },
   {
    "id": 917,
@@ -86244,7 +86838,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:35.095Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.3283063,
+    "lng": 23.149564,
+    "acc": "area",
+    "key": "Άγιο Γεώργιο Νηλείας|Άγιος Γεώργιος Νηλείας|Μηλιές"
+   }
   },
   {
    "id": 901,
@@ -86330,7 +86930,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:36.077Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6901641,
+    "lng": 22.8556767,
+    "acc": "address",
+    "key": "ΝΙΚΟΛΑΟΥ ΠΛΑΣΤΗΡΑ 21|Νέα Μαγνησία|Εχέδωρος"
+   }
   },
   {
    "id": 898,
@@ -86401,7 +87007,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:36.550Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.9273766,
+    "lng": 23.5863743,
+    "acc": "hood",
+    "key": "οικισμός Λουτρών Αγίας Παρασκευής|Λουτρά|Παλλήνη"
+   }
   },
   {
    "id": 888,
@@ -86588,7 +87200,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:39.706Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.93492,
+    "lng": 23.6434838,
+    "acc": "address",
+    "key": "ΕΥΕΡΓΕΤΩΝ 23|Φρεαττύδα|Καλλίπολη – Φρεαττύδα"
+   }
   },
   {
    "id": 877,
@@ -86677,7 +87295,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:39.851Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0759741,
+    "lng": 23.7042256,
+    "acc": "address",
+    "key": "ΛΕΩΦΟΡΟΣ ΦΥΛΗΣ 193|Άγιος Νικόλαος|Άνω Λιόσια"
+   }
   },
   {
    "id": 876,
@@ -86766,7 +87390,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:39.136Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0759741,
+    "lng": 23.7042256,
+    "acc": "address",
+    "key": "ΛΕΩΦΟΡΟΣ ΦΥΛΗΣ 193|Άγιος Νικόλαος|Άνω Λιόσια"
+   }
   },
   {
    "id": 875,
@@ -86856,7 +87486,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:42.883Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0759741,
+    "lng": 23.7042256,
+    "acc": "address",
+    "key": "ΛΕΩΦΟΡΟΣ ΦΥΛΗΣ 193|Άγιος Νικόλαος|Άνω Λιόσια"
+   }
   },
   {
    "id": 871,
@@ -86939,7 +87575,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:42.854Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9059946,
+    "lng": 23.7503867,
+    "acc": "area",
+    "key": "ΚΥΘΝΟΥ 7|Κέντρο|Αργυρούπολη"
+   }
   },
   {
    "id": 862,
@@ -87040,7 +87682,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:43.492Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5026552,
+    "lng": 22.9262363,
+    "acc": "hood",
+    "key": "ΕΘΝΙΚΗΣ ΣΥΜΦΙΛΙΩΣΕΩΣ 33|Περαία|Θερμαϊκός"
+   }
   },
   {
    "id": 861,
@@ -87137,7 +87785,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:43.140Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.7680012,
+    "lng": 22.9285653,
+    "acc": "hood",
+    "key": "Μελισσοχώρι|Μελισσοχώρι|Μυγδονία"
+   }
   },
   {
    "id": 860,
@@ -87222,7 +87876,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:46.639Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.9515244,
+    "lng": 23.5823867,
+    "acc": "area",
+    "key": "Επαρχιακή οδός Παιουρίου-Αφύτου|Νέα Σκιώνη|Παλλήνη"
+   }
   },
   {
    "id": 858,
@@ -87319,7 +87979,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:46.523Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5659013,
+    "lng": 22.9675416,
+    "acc": "area",
+    "key": "ΘΕΡΜΗΣ|Καρδιά|Μίκρα"
+   }
   },
   {
    "id": 852,
@@ -87401,7 +88067,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:47.199Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9299599,
+    "lng": 23.6365074,
+    "acc": "hood",
+    "key": "ΖΑΙΜΗ 82|Καλλίπολη|Καλλίπολη – Φρεαττύδα"
+   }
   },
   {
    "id": 850,
@@ -87491,7 +88163,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:47.227Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5659013,
+    "lng": 22.9675416,
+    "acc": "area",
+    "key": "ΚΥΘΗΡΩΝ 14|Τρίλοφο|Μίκρα"
+   }
   },
   {
    "id": 849,
@@ -87573,7 +88251,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:50.276Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.2412383,
+    "lng": 21.7351588,
+    "acc": "hood",
+    "key": "ΚΟΥΜΑΝΙΩΤΟΥ 21|Υψηλά Αλώνια|Πάτρα"
+   }
   },
   {
    "id": 847,
@@ -87666,7 +88350,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:50.991Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.4255271,
+    "lng": 22.9220306,
+    "acc": "address",
+    "key": "ΕΠΑΝΟΜΗ, ΠΛΑΓΙΑΡΙ|Κέντρο|Επανομή"
+   }
   },
   {
    "id": 846,
@@ -87768,7 +88458,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:50.952Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.1068395,
+    "lng": 23.8425642,
+    "acc": "area",
+    "key": "ΣΤΡΑΤΑΡΧΟΥ ΑΛΕΞΑΝΔΡΟΥ ΠΑΠΑΓΟΥ|Άνω Ρέα|Εκάλη"
+   }
   },
   {
    "id": 845,
@@ -87869,7 +88565,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:50.527Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.1024568,
+    "lng": 23.8174493,
+    "acc": "address",
+    "key": "ΑΓΓΕΛΟΥ ΤΕΡΖΑΚΗ|Καστρίτσα|Νέα Ερυθραία"
+   }
   },
   {
    "id": 844,
@@ -87959,7 +88661,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:54.445Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.9633751,
+    "lng": 23.3818041,
+    "acc": "hood",
+    "key": "Ποσείδι|Ποσείδι|Κασσάνδρα"
+   }
   },
   {
    "id": 843,
@@ -88051,7 +88759,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:54.373Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9961178,
+    "lng": 23.7136489,
+    "acc": "address",
+    "key": "ΙΟΚΑΣΤΗΣ 45-47|Ακαδημία Πλάτωνος|Κολωνός - Κολοκυνθούς"
+   }
   },
   {
    "id": 827,
@@ -88112,7 +88826,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:54.252Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0012992,
+    "lng": 23.7824215,
+    "acc": "hood",
+    "key": "ΝΩΝΑΚΡΙΔΟΣ 21|Αμπελόκηποι|Αμπελόκηποι - Πεντάγωνο"
+   }
   },
   {
    "id": 824,
@@ -88208,7 +88928,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:54.347Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9678823,
+    "lng": 23.9350617,
+    "acc": "area",
+    "key": "Εκάβης 3|Υπαπαντή|Αρτέμιδα (Λούτσα)"
+   }
   },
   {
    "id": 823,
@@ -88296,7 +89022,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:58.266Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9021152,
+    "lng": 23.773171,
+    "acc": "address",
+    "key": "ΜΙΚΡΑΣ ΑΣΙΑΣ 142|Τερψιθέα|Γλυφάδα"
+   }
   },
   {
    "id": 820,
@@ -88382,7 +89114,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:58.216Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.503413,
+    "lng": 22.9116585,
+    "acc": "address",
+    "key": "Σκρα & Ανθέων|Νέοι Επιβάτες|Θερμαϊκός"
+   }
   },
   {
    "id": 814,
@@ -88478,7 +89216,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:33:58.155Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.09545,
+    "lng": 23.8260498,
+    "acc": "address",
+    "key": "Αθηνάς & Γ. Παπανδρέου 91|Καστρί|Νέα Ερυθραία"
+   }
   },
   {
    "id": 808,
@@ -88580,7 +89324,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:33:58.233Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0183109,
+    "lng": 23.8283235,
+    "acc": "hood",
+    "key": "ΚΩΝΣΤΑΝΤΙΝΟΥ ΠΑΠΑΡΡΗΓΟΠΟΥΛΟΥ 8|Κοντόπευκο|Αγία Παρασκευή"
+   }
   },
   {
    "id": 807,
@@ -88674,7 +89424,13 @@
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-11-26T11:34:01.842Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9571364,
+    "lng": 23.7036439,
+    "acc": "address",
+    "key": "ΛΕΩΦ ΕΛΕΥΘΕΡΙΟΥ ΒΕΝΙΖΕΛΟΥ 6Α|Άνω Νέα Σμύρνη|Νέα Σμύρνη"
+   }
   },
   {
    "id": 805,
@@ -88769,7 +89525,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:34:02.610Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0435089,
+    "lng": 23.7458365,
+    "acc": "area",
+    "key": "Πίνδου 20|Νησίδα|Νέα Φιλαδέλφεια"
+   }
   },
   {
    "id": 803,
@@ -88865,7 +89627,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:01.348Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8333268,
+    "lng": 23.8024356,
+    "acc": "area",
+    "key": "ΑΓΙΟΥ ΒΑΣΙΛΙΕΙΟΥ 2|Μηλαδέζα|Βάρη - Βάρκιζα"
+   }
   },
   {
    "id": 785,
@@ -88937,7 +89705,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:02.533Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5360718,
+    "lng": 21.2592592,
+    "acc": "address",
+    "key": "ΧΛΟΗΣ|Χλόη|Καστοριά"
+   }
   },
   {
    "id": 771,
@@ -89007,7 +89781,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:05.593Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6897584,
+    "lng": 21.6790753,
+    "acc": "area",
+    "key": "Εθνικής Αμύνης & 6ης Νοεμβρίου|Κέντρο|Αμύνταιο"
+   }
   },
   {
    "id": 766,
@@ -89078,7 +89858,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:06.147Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5360718,
+    "lng": 21.2592592,
+    "acc": "address",
+    "key": "ΧΛΟΗΣ|Χλόη|Καστοριά"
+   }
   },
   {
    "id": 761,
@@ -89161,7 +89947,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:06.344Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6194454,
+    "lng": 22.9735646,
+    "acc": "address",
+    "key": "ΚΩΣΤΑ ΒΑΡΝΑΛΗ 24|Άνω Τούμπα|Τούμπα"
+   }
   },
   {
    "id": 759,
@@ -89232,7 +90024,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:05.744Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.5525813,
+    "lng": 21.7643967,
+    "acc": "address",
+    "key": "ΑΛΕΞΑΝΔΡΑΣ 60|Κέντρο|Τρίκαλα"
+   }
   },
   {
    "id": 757,
@@ -89305,7 +90103,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:09.299Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.3536939,
+    "lng": 26.5068808,
+    "acc": "address",
+    "key": "ΝΙΚΗΣ ΚΑΙ ΝΕΑ ΟΔΟ 364|Κέντρο|Διδυμότειχο"
+   }
   },
   {
    "id": 752,
@@ -89486,7 +90290,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:09.519Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6465989,
+    "lng": 22.9226241,
+    "acc": "address",
+    "key": "ΠΕΣΟΝΤΩΝ ΠΥΡΟΣΒΕΣΤΩΝ 3|Ζωοδόχου Πηγής|Αμπελόκηποι"
+   }
   },
   {
    "id": 734,
@@ -89574,7 +90384,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:09.554Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0228546,
+    "lng": 23.833178,
+    "acc": "address",
+    "key": "ΘΑΛΕΙΑΣ 3|Κοντόπευκο|Αγία Παρασκευή"
+   }
   },
   {
    "id": 724,
@@ -89656,7 +90472,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:13.285Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9050911,
+    "lng": 23.7487302,
+    "acc": "address",
+    "key": "ΧΡΥΣΟΣΤΟΜΟΥ ΣΜΥΡΝΗΣ 39|Κέντρο|Αργυρούπολη"
+   }
   },
   {
    "id": 722,
@@ -89827,7 +90649,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:13.700Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9639541,
+    "lng": 23.6403556,
+    "acc": "address",
+    "key": "Ικτίνου 46|Άλσος Βώκου|Νίκαια"
+   }
   },
   {
    "id": 710,
@@ -89907,7 +90735,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:13.205Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9726,
+    "lng": 23.6958651,
+    "acc": "address",
+    "key": "ΜΑΚΕΔΟΝΙΑΣ 58|Κέντρο|Ταύρος"
+   }
   },
   {
    "id": 708,
@@ -89974,7 +90808,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:16.493Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.9766254,
+    "lng": 22.0610391,
+    "acc": "address",
+    "key": "ΜΙΑΟΥΛΗ|Κέντρο|Αριδαία"
+   }
   },
   {
    "id": 703,
@@ -90134,7 +90974,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:17.224Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0435089,
+    "lng": 23.7458365,
+    "acc": "area",
+    "key": "Πίνδου 20|Άλσος|Νέα Φιλαδέλφεια"
+   }
   },
   {
    "id": 689,
@@ -90223,7 +91069,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:16.723Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6661929,
+    "lng": 22.9011919,
+    "acc": "address",
+    "key": "ΜΗΤΣΑΙΩΝ 3|Εύοσμο|Εύοσμος"
+   }
   },
   {
    "id": 687,
@@ -90308,7 +91160,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:19.916Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9726,
+    "lng": 23.6958651,
+    "acc": "address",
+    "key": "ΜΑΚΕΔΟΝΙΑΣ 58|Κέντρο|Ταύρος"
+   }
   },
   {
    "id": 655,
@@ -90391,7 +91249,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:20.174Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.280167,
+    "lng": 22.8186102,
+    "acc": "area",
+    "key": "θέση «ΣΤΟΥΠΙ»|Κέντρο|Νέα Αγχίαλος"
+   }
   },
   {
    "id": 654,
@@ -90467,7 +91331,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:19.853Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.6581888,
+    "lng": 20.8430457,
+    "acc": "hood",
+    "key": "Β ΠΑΡΟΔΟΣ ΟΔΟΥ ΕΦΥΡΑ 5|Τσιφλικόπουλο|Ιωάννινα"
+   }
   },
   {
    "id": 652,
@@ -90554,7 +91424,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:20.978Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.960302,
+    "lng": 23.6179232,
+    "acc": "address",
+    "key": "ΜΑΡΙΑΣ ΚΙΟΥΡΙ & SPYROU MILIOU|Άγιος Γεώργιος|Κερατσίνι"
+   }
   },
   {
    "id": 648,
@@ -90641,7 +91517,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:24.403Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0143203,
+    "lng": 23.6705536,
+    "acc": "address",
+    "key": "Μαραθώνος και Ναούσης|Παλατάκι|Χαϊδάρι"
+   }
   },
   {
    "id": 646,
@@ -90724,7 +91606,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:23.524Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9871698,
+    "lng": 23.7267527,
+    "acc": "hood",
+    "key": "ΒΕΡΑΝΤΖΕΡΟΥ 59 ΚΑΙ ΚΟΥΜΟΥΝΔΟΥΡΟΥ|Πλατεία Βάθης|Κέντρο"
+   }
   },
   {
    "id": 636,
@@ -90805,7 +91693,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:24.000Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.360908,
+    "lng": 22.9452127,
+    "acc": "address",
+    "key": "Μακεδονομάχων, Δημητριάδος και Ηπείρου|Κέντρο|Βόλος"
+   }
   },
   {
    "id": 633,
@@ -90883,7 +91777,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:24.196Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.149912,
+    "lng": 24.1468836,
+    "acc": "area",
+    "key": "ΜΗΤΡΟΠΟΛΙΤΟΥ ΔΙΟΝΥΣΙΟΥ 9|Κέντρο|Δράμα"
+   }
   },
   {
    "id": 631,
@@ -90955,7 +91855,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:27.646Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": null,
+    "lng": null,
+    "acc": "none",
+    "key": "Βασιλείου Φόρη 3|Νεάπολη|Νεάπολης"
+   }
   },
   {
    "id": 624,
@@ -91033,7 +91939,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:27.194Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.1613205,
+    "lng": 20.986264,
+    "acc": "area",
+    "key": "1η ΠΑΡΟΔΟΣ ΣΩΚΡΑΤΟΥΣ|Κέντρο|Άρτα"
+   }
   },
   {
    "id": 621,
@@ -91119,7 +92031,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:28.068Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0859899,
+    "lng": 23.7338396,
+    "acc": "address",
+    "key": "Κολοκοτρώνη 65 & Σουλίου 32|Νέο Νεκροταφείο Αχαρνών|Αχαρνές"
+   }
   },
   {
    "id": 620,
@@ -91194,7 +92112,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:27.827Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": null,
+    "lng": null,
+    "acc": "none",
+    "key": "Βασιλείου Φόρη 3|Νεάπολη|Νεάπολης"
+   }
   },
   {
    "id": 617,
@@ -91281,7 +92205,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:34:31.164Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9976828,
+    "lng": 23.7746661,
+    "acc": "hood",
+    "key": "ΙΩΑΝΝΟΥ ΑΓΓΕΛΟΠΟΥΛΟΥ 16|Ελληνορώσων|Αμπελόκηποι - Πεντάγωνο"
+   }
   },
   {
    "id": 616,
@@ -91358,7 +92288,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:31.836Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.2231874,
+    "lng": 23.6687585,
+    "acc": "hood",
+    "key": "Θέση \"ΑΓΙΑ ΒΑΡΒΑΡΑ\"|Νικήτη|Σιθωνία"
+   }
   },
   {
    "id": 605,
@@ -91446,7 +92382,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:34.690Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9427422,
+    "lng": 23.7044363,
+    "acc": "address",
+    "key": "ΡΑΙΔΕΣΤΟΥ 40 & ΜΙΜΑΝΤΟΣ|Χρυσάκη|Νέα Σμύρνη"
+   }
   },
   {
    "id": 604,
@@ -91535,7 +92477,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:31.544Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.1387269,
+    "lng": 23.8504055,
+    "acc": "address",
+    "key": "ΛΟΦΟΥ ΝΥΜΦΩΝ|Νυμφών|Άγιος Στέφανος"
+   }
   },
   {
    "id": 603,
@@ -91623,7 +92571,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:38.310Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.911463,
+    "lng": 23.735596,
+    "acc": "address",
+    "key": "ΜΥΡΤΙΔΙΩΤΙΣΣΗΣ 48|Τράχωνες|Άλιμος"
+   }
   },
   {
    "id": 597,
@@ -91709,7 +92663,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:35.138Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9332565,
+    "lng": 23.7039871,
+    "acc": "address",
+    "key": "ΑΝΔΡΟΜΑΧΗΣ 6|Αμφιθέα|Παλαιό Φάληρο"
+   }
   },
   {
    "id": 596,
@@ -91796,7 +92756,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:35.224Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0553278,
+    "lng": 23.8257155,
+    "acc": "hood",
+    "key": "Ιερέως Κωνσταντίνου Δούση 4|Νέα Λέσβος|Μαρούσι"
+   }
   },
   {
    "id": 593,
@@ -91969,7 +92935,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:39.324Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0203695,
+    "lng": 24.0073367,
+    "acc": "area",
+    "key": "Δ. ΜΗΤΡΟΠΟΥΛΟΥ 2|Καλλιτεχνούπολη|Ραφήνα"
+   }
   },
   {
    "id": 588,
@@ -92057,7 +93029,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:39.624Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8405722,
+    "lng": 23.766892,
+    "acc": "address",
+    "key": "ΠΟΣΕΙΔΩΝΟΣ 24|Κέντρο|Βούλα"
+   }
   },
   {
    "id": 587,
@@ -92134,7 +93112,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:41.968Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.13805,
+    "lng": 24.8864089,
+    "acc": "area",
+    "key": "ΠΑΛΑΙΑ ΧΡΥΣΑ|Παλαιά Χρύσα|Ξάνθη"
+   }
   },
   {
    "id": 586,
@@ -92222,7 +93206,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:42.663Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0239042,
+    "lng": 23.7272164,
+    "acc": "address",
+    "key": "ΣΟΛΩΜΟΥ 16|Κέντρο|Νέα Χαλκηδόνα"
+   }
   },
   {
    "id": 582,
@@ -92303,7 +93293,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:43.198Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9215392,
+    "lng": 23.6991337,
+    "acc": "address",
+    "key": "ΑΧΙΛΛΕΩΣ 5|Εδέμ|Παλαιό Φάληρο"
+   }
   },
   {
    "id": 573,
@@ -92385,7 +93381,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:43.928Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.3624833,
+    "lng": 22.9401864,
+    "acc": "area",
+    "key": "Μακρινίτσης 1 & Θρακών 43|Κέντρο|Βόλος"
+   }
   },
   {
    "id": 572,
@@ -92469,7 +93471,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:45.879Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9853326,
+    "lng": 23.6534381,
+    "acc": "address",
+    "key": "Θήρας 95 και Αιγαίου||Κορυδαλλός"
+   }
   },
   {
    "id": 568,
@@ -92550,7 +93558,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:46.959Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.104921,
+    "lng": 26.5552362,
+    "acc": "address",
+    "key": "ΛΕΣΒΟΥ|Μυτιλήνη - Διάφορα|Λέσβος - Μυτιλήνη"
+   }
   },
   {
    "id": 567,
@@ -92631,7 +93645,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:46.921Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.3624833,
+    "lng": 22.9401864,
+    "acc": "area",
+    "key": "Μακρινίτσης 1 & Θρακών 43|Κέντρο|Βόλος"
+   }
   },
   {
    "id": 564,
@@ -92712,7 +93732,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:47.646Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.3664249,
+    "lng": 22.9437786,
+    "acc": "address",
+    "key": "Μακρυνίτσης 1 & Ορφανοτροφείου 68|Κέντρο|Βόλος"
+   }
   },
   {
    "id": 561,
@@ -92794,7 +93820,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:49.465Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.3664249,
+    "lng": 22.9437786,
+    "acc": "address",
+    "key": "Μακρυνίτσης 1|Επτά Πλατάνια|Βόλος"
+   }
   },
   {
    "id": 558,
@@ -92885,7 +93917,13 @@
    "glazing": "Τριπλό",
    "detailFetchedAt": "2026-11-26T11:34:51.005Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.1605855,
+    "lng": 21.7652304,
+    "acc": "area",
+    "key": "ΟΙΚΙΣΜΟΣ ΣΑΡΑΒΑΛΙΟΥ, ΘΕΣΗ ΜΕΛΙΓΓΟΥ|Κεφαλόβρυσο|Μεσσατίδα"
+   }
   },
   {
    "id": 556,
@@ -92988,7 +94026,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:34:50.144Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9290162,
+    "lng": 23.6976297,
+    "acc": "address",
+    "key": "Αρτέμιδος 75|Κέντρο|Παλαιό Φάληρο"
+   }
   },
   {
    "id": 553,
@@ -93073,7 +94117,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:34:50.970Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.229577,
+    "lng": 21.7292348,
+    "acc": "address",
+    "key": "ΙΑΣΙΟΥ 26|Πράτσικα|Πάτρα"
+   }
   },
   {
    "id": 552,
@@ -93165,7 +94215,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:52.830Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.7932274,
+    "lng": 23.0498481,
+    "acc": "hood",
+    "key": "ΓΑΖΙΑΣ ΚΑΙ ΕΥΚΑΛΥΠΤΟΥ|Σοφικό|Σολύγεια"
+   }
   },
   {
    "id": 548,
@@ -93253,7 +94309,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:53.808Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.589987,
+    "lng": 23.0286357,
+    "acc": "address",
+    "key": "Καμπουρίδου 23 και Κουντουριώτη|Κέντρο|Πανόραμα"
+   }
   },
   {
    "id": 543,
@@ -93330,7 +94392,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:54.453Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.1339877,
+    "lng": 24.8866398,
+    "acc": "address",
+    "key": "ΧΑΤΖΗΣΤΑΥΡΟΥ 4-6|Κέντρο|Ξάνθη"
+   }
   },
   {
    "id": 529,
@@ -93402,7 +94470,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:54.154Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.0863814,
+    "lng": 23.5425727,
+    "acc": "address",
+    "key": "Αρκαδιουπόλεως 34-36|Κέντρο|Σέρρες"
+   }
   },
   {
    "id": 527,
@@ -93484,7 +94558,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:56.160Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9636522,
+    "lng": 23.7551486,
+    "acc": "address",
+    "key": "ΤΙΜΟΘΕΟΥ 56|Νέο Παγκράτι|Βύρωνας"
+   }
   },
   {
    "id": 522,
@@ -93566,7 +94646,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:58.049Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6240536,
+    "lng": 22.4520739,
+    "acc": "address",
+    "key": "ΣΟΦΟΚΛΗ ΒΕΝΙΖΕΛΟΥ 91 & 25ΗΣ ΜΑΡΤΙΟΥ|Κέντρο|Αλεξάνδρεια"
+   }
   },
   {
    "id": 518,
@@ -93644,7 +94730,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:58.170Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.059329,
+    "lng": 23.0984199,
+    "acc": "hood",
+    "key": "Θέση \"ΑΣΠΡΑ ΧΩΜΑΤΑ\"|Μαυρολίμνη|Λουτράκι-Περαχώρα"
+   }
   },
   {
    "id": 517,
@@ -93727,7 +94819,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:58.051Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0487497,
+    "lng": 22.6844045,
+    "acc": "hood",
+    "key": "Οικισμός Μελισσίων, θέση Βλασσέικα|Μελίσσι|Ξυλόκαστρο"
+   }
   },
   {
    "id": 496,
@@ -93801,7 +94899,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:34:59.881Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5013009,
+    "lng": 21.2422102,
+    "acc": "hood",
+    "key": "Οικισμός Μανιάκοι|Μανιάκοι|Αγία Τριάδα"
+   }
   },
   {
    "id": 493,
@@ -93882,7 +94986,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:01.861Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8542436,
+    "lng": 23.7519502,
+    "acc": "address",
+    "key": "ΛΕΩΦΟΡΟΣ ΠΟΣΕΙΔΩΝΟΣ 7|Κάτω Γλυφάδα|Γλυφάδα"
+   }
   },
   {
    "id": 491,
@@ -93963,7 +95073,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:02.275Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.6306465,
+    "lng": 23.2431129,
+    "acc": "area",
+    "key": "ΟΔΟΣ 35, ΠΕΡΙΟΧΗ ΟΣΜΑΕΣ|Θεολόγος|Μαλεσίνα"
+   }
   },
   {
    "id": 487,
@@ -94041,7 +95157,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:02.010Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0487497,
+    "lng": 22.6844045,
+    "acc": "hood",
+    "key": "Θέση \"Βλασσέικα\"|Μελίσσι|Ξυλόκαστρο"
+   }
   },
   {
    "id": 485,
@@ -94130,7 +95252,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:04.162Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0950432,
+    "lng": 23.8208599,
+    "acc": "address",
+    "key": "ΚΙΛΕΛΕΡ 18|Μορτερό|Νέα Ερυθραία"
+   }
   },
   {
    "id": 484,
@@ -94211,7 +95339,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:05.848Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8542436,
+    "lng": 23.7519502,
+    "acc": "address",
+    "key": "ΛΕΩΦΟΡΟΣ ΠΟΣΕΙΔΩΝΟΣ 7|Κάτω Γλυφάδα|Γλυφάδα"
+   }
   },
   {
    "id": 482,
@@ -94289,7 +95423,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:05.443Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0283942,
+    "lng": 22.7304027,
+    "acc": "hood",
+    "key": "Δ. Κωστούρου 3|Κάτω Διμηνιό|Σικυώνα"
+   }
   },
   {
    "id": 481,
@@ -94377,7 +95517,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:06.109Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5659013,
+    "lng": 22.9675416,
+    "acc": "area",
+    "key": "ΛΕΩΦΟΡΟΣ ΟΧΙ 3|Κάτω Σχολάρι|Μίκρα"
+   }
   },
   {
    "id": 480,
@@ -94477,7 +95623,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:07.705Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0435089,
+    "lng": 23.7458365,
+    "acc": "area",
+    "key": "ΠΙΝΔΟΥ 20|Νησίδα|Νέα Φιλαδέλφεια"
+   }
   },
   {
    "id": 475,
@@ -94558,7 +95710,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:08.210Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.845666,
+    "lng": 25.8778814,
+    "acc": "area",
+    "key": "2ο χλμ Εθνικής οδού Αλεξ/πολης-Ν. Χιλής|Απαλός|Αλεξανδρούπολη"
+   }
   },
   {
    "id": 472,
@@ -94663,7 +95821,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:09.746Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0827977,
+    "lng": 23.7995718,
+    "acc": "address",
+    "key": "ΠΩΓΩΝΙΟΥ 5|Κάτω Κηφισιά|Κηφισιά"
+   }
   },
   {
    "id": 471,
@@ -94750,7 +95914,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:10.027Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9576471,
+    "lng": 23.7005098,
+    "acc": "address",
+    "key": "ΛΑΣΚΑΡΙΔΟΥ 202|Κέντρο|Καλλιθέα"
+   }
   },
   {
    "id": 468,
@@ -94843,7 +96013,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:11.345Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0882893,
+    "lng": 23.8264629,
+    "acc": "address",
+    "key": "ΒΑΣΙΛΕΩΣ ΠΥΡΡΟΥ 19|Καστρί|Νέα Ερυθραία"
+   }
   },
   {
    "id": 461,
@@ -94923,7 +96099,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:12.032Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 36.8833798,
+    "lng": 22.5455418,
+    "acc": "address",
+    "key": "ΚΡΟΚΕΩΝ|Κέντρο|Κροκεές"
+   }
   },
   {
    "id": 460,
@@ -94998,7 +96180,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:13.694Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.1088117,
+    "lng": 21.0547708,
+    "acc": "address",
+    "key": "ΛΙΜΙΝΗ|Λιμίνη|Άρτα"
+   }
   },
   {
    "id": 459,
@@ -95079,7 +96267,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:13.867Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0771955,
+    "lng": 23.9647277,
+    "acc": "address",
+    "key": "Δεξαμενής|Κέντρο|Νέα Μάκρη"
+   }
   },
   {
    "id": 458,
@@ -95166,7 +96360,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:15.349Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0995421,
+    "lng": 23.7306793,
+    "acc": "address",
+    "key": "ΚΑΜΒΟΥΝΙΩΝ 15|Άγιος Πέτρος|Αχαρνές"
+   }
   },
   {
    "id": 454,
@@ -95248,7 +96448,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:15.210Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.771143,
+    "lng": 22.9324212,
+    "acc": "address",
+    "key": "ΦΙΛΙΠΠΟΥ 4|Μελισσοχώρι|Μυγδονία"
+   }
   },
   {
    "id": 452,
@@ -95338,7 +96544,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:17.829Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8828306,
+    "lng": 23.9323453,
+    "acc": "area",
+    "key": "θέση ΧΩΝΙ ΜΠΟΥΚΗ- ΑΝΩ ΜΕΡΕΝΤΑ|Κέντρο|Μαρκόπουλο"
+   }
   },
   {
    "id": 445,
@@ -95419,7 +96631,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:17.647Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.6221238,
+    "lng": 23.2315601,
+    "acc": "address",
+    "key": "ΜΑΛΕΣΙΝΑ|Μαλεσίνα|Μαλεσίνα"
+   }
   },
   {
    "id": 443,
@@ -95510,7 +96728,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:19.021Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0906981,
+    "lng": 23.7931771,
+    "acc": "address",
+    "key": "ΑΙΟΛΙΑΣ & ΠΛΑΤΑΝΟΥ|Νέα Κηφισιά|Κηφισιά"
+   }
   },
   {
    "id": 442,
@@ -95588,7 +96812,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:19.278Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.6570226,
+    "lng": 20.8566112,
+    "acc": "address",
+    "key": "21ΗΣ ΦΕΒΡΟΥΑΡΙΟΥ|Κέντρο|Ιωάννινα"
+   }
   },
   {
    "id": 439,
@@ -95691,7 +96921,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:21.396Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.062555,
+    "lng": 23.764231,
+    "acc": "address",
+    "key": "ΚΛΕΙΣΘΕΝΟΥΣ 2|Κέντρο|Μεταμόρφωση"
+   }
   },
   {
    "id": 436,
@@ -95770,7 +97006,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:21.666Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.6344145,
+    "lng": 21.3995332,
+    "acc": "address",
+    "key": "Δ.ο. Κολοκοτρώνη 86|Άγιος Κωνσταντίνος|Αγρίνιο"
+   }
   },
   {
    "id": 435,
@@ -95842,7 +97084,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:22.348Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": null,
+    "lng": null,
+    "acc": "none",
+    "key": "ΒΥΖΑΝΤΙΟΥ 25|Άνω Παπάγου|Παπάγου"
+   }
   },
   {
    "id": 430,
@@ -95944,7 +97192,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:22.702Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0410863,
+    "lng": 23.8374948,
+    "acc": "address",
+    "key": "ΑΡΓΥΡΟΚΑΣΤΡΟΥ 27|Άνω Βριλήσσια|Βριλήσσια"
+   }
   },
   {
    "id": 425,
@@ -96027,7 +97281,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:24.754Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.7152906,
+    "lng": 22.7296986,
+    "acc": "address",
+    "key": "Μπότσαρη 9|Κέντρο|Άγιος Αθανάσιος"
+   }
   },
   {
    "id": 419,
@@ -96110,7 +97370,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:25.014Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0964302,
+    "lng": 23.7908947,
+    "acc": "address",
+    "key": "ΠΑΝΣΕΔΩΝ 10|Αδάμες (Οικισμός Πελοποννησίων)|Κηφισιά"
+   }
   },
   {
    "id": 418,
@@ -96199,7 +97465,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:25.557Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.1142273,
+    "lng": 23.8349018,
+    "acc": "address",
+    "key": "Νίρας 4|Κάτω Εκάλη|Εκάλη"
+   }
   },
   {
    "id": 417,
@@ -96281,7 +97553,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:25.996Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.3979096,
+    "lng": 23.8776231,
+    "acc": "hood",
+    "key": "ΠΑΡΑΛΙΑ ΙΕΡΙΣΣΟΥ|Ιερισσός|Σταγείρων - Ακάνθου"
+   }
   },
   {
    "id": 415,
@@ -96368,7 +97646,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:28.690Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.1072921,
+    "lng": 23.8590417,
+    "acc": "address",
+    "key": "ΝΑΥΑΡΙΝΟΥ 16|Ρέα|Δροσιά"
+   }
   },
   {
    "id": 411,
@@ -96439,7 +97723,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:28.652Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.0786614,
+    "lng": 23.5477404,
+    "acc": "address",
+    "key": "Μπιζανίου και Τραγίλου|Κέντρο|Σέρρες"
+   }
   },
   {
    "id": 407,
@@ -96519,7 +97809,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:29.357Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.827753,
+    "lng": 23.9678826,
+    "acc": "area",
+    "key": "θέση \"Τζαρούλι\", ανώνυμη οδός|Μονή Μεταμόρφωσης Σωτήρα|Κουβαράς"
+   }
   },
   {
    "id": 402,
@@ -96604,7 +97900,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:30.091Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9415344,
+    "lng": 23.7276343,
+    "acc": "address",
+    "key": "ΚΑΛΑΒΡΥΤΩΝ 11|Κέντρο|Άγιος Δημήτριος"
+   }
   },
   {
    "id": 401,
@@ -96701,7 +98003,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:32.219Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.4800867,
+    "lng": 23.136266,
+    "acc": "area",
+    "key": "ΘΕΣΗ \"ΚΙΛΙΟΥΚΙ\"|Κέντρο|Βασιλικά"
+   }
   },
   {
    "id": 400,
@@ -96778,7 +98086,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:32.587Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.230254,
+    "lng": 26.2179546,
+    "acc": "hood",
+    "key": "συνοικία Αρίσβη ή Μαλταεδαινα|Αρίσβη|Λέσβος - Καλλονή"
+   }
   },
   {
    "id": 397,
@@ -96866,7 +98180,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:32.639Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0863907,
+    "lng": 23.8213406,
+    "acc": "address",
+    "key": "ΠΟΝΤΟΥ 5-7|Κέντρο|Νέα Ερυθραία"
+   }
   },
   {
    "id": 380,
@@ -96948,7 +98268,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:33.549Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.3719715,
+    "lng": 22.9474226,
+    "acc": "address",
+    "key": "ΣΟΛΩΜΟΥ 5|Κέντρο|Βόλος"
+   }
   },
   {
    "id": 378,
@@ -97032,7 +98358,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:36.410Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.3719715,
+    "lng": 22.9474226,
+    "acc": "address",
+    "key": "ΣΟΛΩΜΟΥ 5|Κέντρο|Βόλος"
+   }
   },
   {
    "id": 374,
@@ -97114,7 +98446,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:35.673Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.3719715,
+    "lng": 22.9474226,
+    "acc": "address",
+    "key": "ΣΟΛΩΜΟΥ 5|Κέντρο|Βόλος"
+   }
   },
   {
    "id": 368,
@@ -97190,7 +98528,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:36.747Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.3686353,
+    "lng": 21.4283544,
+    "acc": "area",
+    "key": "Νίκου Μπελογιάννη|Κέντρο|Μεσολόγγι"
+   }
   },
   {
    "id": 365,
@@ -97266,7 +98610,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:36.956Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0283942,
+    "lng": 22.7304027,
+    "acc": "hood",
+    "key": "Σελιάνδρου 29|Κάτω Διμηνιό|Σικυώνα"
+   }
   },
   {
    "id": 364,
@@ -97342,7 +98692,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:39.351Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0283942,
+    "lng": 22.7304027,
+    "acc": "hood",
+    "key": "Σελιάνδρου 27|Κάτω Διμηνιό|Σικυώνα"
+   }
   },
   {
    "id": 360,
@@ -97410,7 +98766,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:39.595Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.8019539,
+    "lng": 22.0501108,
+    "acc": "address",
+    "key": "Θεσσαλονίκης 16|Κέντρο|Έδεσσα"
+   }
   },
   {
    "id": 357,
@@ -97484,7 +98846,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:40.655Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.1373773,
+    "lng": 24.8899083,
+    "acc": "address",
+    "key": "ΜΙΧΑΗΛ ΚΑΡΑΟΛΗ 27||Ξάνθη"
+   }
   },
   {
    "id": 353,
@@ -97578,7 +98946,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:40.527Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0435089,
+    "lng": 23.7458365,
+    "acc": "area",
+    "key": "ΠΙΝΔΟΥ 20|Άλσος|Νέα Φιλαδέλφεια"
+   }
   },
   {
    "id": 352,
@@ -97650,7 +99024,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:43.455Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.2929974,
+    "lng": 23.5438341,
+    "acc": "address",
+    "key": "Αγγελάκη Αγαπητού|Κέντρο|Ορμύλια"
+   }
   },
   {
    "id": 347,
@@ -97752,7 +99132,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:43.677Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0131395,
+    "lng": 23.6130973,
+    "acc": "address",
+    "key": "ΣΕΛΗΝΗΣ ΚΑΙ ΔΗΜΗΤΡΑΣ 42|Σκαραμαγκάς|Χαϊδάρι"
+   }
   },
   {
    "id": 346,
@@ -97829,7 +99215,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:44.160Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.954835,
+    "lng": 22.8036358,
+    "acc": "hood",
+    "key": "Θέση ΣΚΟΡΤΣΑ|Βραχάτι|Βόχα"
+   }
   },
   {
    "id": 345,
@@ -97906,7 +99298,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:43.934Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.954835,
+    "lng": 22.8036358,
+    "acc": "hood",
+    "key": "Θέση ΣΚΟΡΤΣΑ|Βραχάτι|Βόχα"
+   }
   },
   {
    "id": 338,
@@ -97988,7 +99386,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:47.478Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.0346247,
+    "lng": 23.4738767,
+    "acc": "address",
+    "key": "Κρυοπηγή Χαλκιδικής|Κρυοπηγή|Κασσάνδρα"
+   }
   },
   {
    "id": 336,
@@ -98070,7 +99474,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:47.479Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0434803,
+    "lng": 23.6812284,
+    "acc": "address",
+    "key": "Ρόδου 22|Κέντρο|Πετρούπολη"
+   }
   },
   {
    "id": 331,
@@ -98158,7 +99568,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:47.560Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5531871,
+    "lng": 23.0177532,
+    "acc": "address",
+    "key": "Οδός Θέρμης Πανοράματος||Θέρμη"
+   }
   },
   {
    "id": 312,
@@ -98236,7 +99652,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:47.683Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0487497,
+    "lng": 22.6844045,
+    "acc": "hood",
+    "key": "Θέση \"Βλασσέικα\"|Μελίσσι|Ξυλόκαστρο"
+   }
   },
   {
    "id": 310,
@@ -98317,7 +99739,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:51.483Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.267334,
+    "lng": 22.5971434,
+    "acc": "address",
+    "key": "ΝΙΚΗΣ 16|Καλλιθέα|Παραλία"
+   }
   },
   {
    "id": 307,
@@ -98394,7 +99822,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:51.604Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0315769,
+    "lng": 22.7141094,
+    "acc": "address",
+    "key": "ΠΑΡΑΛΙΑ ΔΙΜΗΝΙΟΥ|Διμηνιό|Σικυώνα"
+   }
   },
   {
    "id": 288,
@@ -98480,7 +99914,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:50.862Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0599007,
+    "lng": 23.7967798,
+    "acc": "address",
+    "key": "Λ. Ειρήνης 1.|Άνω Πεύκη|Πεύκη"
+   }
   },
   {
    "id": 277,
@@ -98562,7 +100002,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:51.821Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.2362752,
+    "lng": 21.7361908,
+    "acc": "address",
+    "key": "Λύκωνος και Παναχαϊκού|Υψηλά Αλώνια|Πάτρα"
+   }
   },
   {
    "id": 276,
@@ -98644,7 +100090,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:55.289Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.2362752,
+    "lng": 21.7361908,
+    "acc": "address",
+    "key": "Λύκωνος και Παναχαϊκού|Υψηλά Αλώνια|Πάτρα"
+   }
   },
   {
    "id": 275,
@@ -98747,7 +100199,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:55.063Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.2374983,
+    "lng": 21.733856,
+    "acc": "address",
+    "key": "Παναχαικού 74 και Λύκωνος|Υψηλά Αλώνια|Πάτρα"
+   }
   },
   {
    "id": 252,
@@ -98828,7 +100286,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:55.135Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": null,
+    "lng": null,
+    "acc": "none",
+    "key": "Αγιου Νικολάου 25|Κέντρο|Βόλος"
+   }
   },
   {
    "id": 231,
@@ -98914,7 +100378,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:54.809Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0221347,
+    "lng": 23.7848706,
+    "acc": "hood",
+    "key": "Δ.Αυγερινού 79 και Γιαν.Αιτωλού 30|Νέα Φιλοθέη|Αμπελόκηποι - Πεντάγωνο"
+   }
   },
   {
    "id": 230,
@@ -98995,7 +100465,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:58.263Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.1303318,
+    "lng": 24.8845173,
+    "acc": "address",
+    "key": "ΟΜΗΡΟΥ 5-9|Κέντρο|Ξάνθη"
+   }
   },
   {
    "id": 185,
@@ -99091,7 +100567,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:35:58.854Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 35.0470678,
+    "lng": 25.3882372,
+    "acc": "area",
+    "key": "Θέση Τράπεζα|Μέση|Βιαννός"
+   }
   },
   {
    "id": 184,
@@ -99164,7 +100646,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:58.872Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.078321,
+    "lng": 22.6330434,
+    "acc": "area",
+    "key": "Θέση ''ΛΑΧΙΔΙΑ''|Κέντρο|Ξυλόκαστρο"
+   }
   },
   {
    "id": 171,
@@ -99248,7 +100736,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:35:59.202Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8986169,
+    "lng": 23.8740711,
+    "acc": "area",
+    "key": "Αγίου Ιωάννου||Κορωπί"
+   }
   },
   {
    "id": 170,
@@ -99327,7 +100821,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:02.331Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.6217347,
+    "lng": 19.9180908,
+    "acc": "area",
+    "key": "Κομμένο, Κέρκυρα||Κέρκυρα"
+   }
   },
   {
    "id": 165,
@@ -99410,7 +100910,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:02.402Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.7914834,
+    "lng": 23.0528167,
+    "acc": "address",
+    "key": "Σολυγείας|Σοφικό|Σολύγεια"
+   }
   },
   {
    "id": 164,
@@ -99487,7 +100993,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:03.317Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.4800715,
+    "lng": 22.5841959,
+    "acc": "hood",
+    "key": "Κέντρο Αράχοβας|Αράχωβα|Αράχωβα"
+   }
   },
   {
    "id": 158,
@@ -99564,7 +101076,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:36:02.898Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.2713616,
+    "lng": 22.5087618,
+    "acc": "area",
+    "key": "Θέση ΜΠΑΡΑ||Κατερίνη"
+   }
   },
   {
    "id": 155,
@@ -99642,7 +101160,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:06.921Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0576861,
+    "lng": 23.7598765,
+    "acc": "address",
+    "key": "Προφήτου Ηλία 4||Μεταμόρφωση"
+   }
   },
   {
    "id": 149,
@@ -99726,7 +101250,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:06.097Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0102209,
+    "lng": 23.8584972,
+    "acc": "address",
+    "key": "Καρδίτσας 8|Κέντρο|Γέρακας"
+   }
   },
   {
    "id": 147,
@@ -99816,7 +101346,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:06.712Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9537116,
+    "lng": 23.8523932,
+    "acc": "area",
+    "key": "ΦΛΕΜΙΝΓΚ 15|Άνοιξη|Παιανία"
+   }
   },
   {
    "id": 146,
@@ -99892,7 +101428,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:07.195Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0487497,
+    "lng": 22.6844045,
+    "acc": "hood",
+    "key": "Θέση Βλασέϊκα|Μελίσσι|Ξυλόκαστρο"
+   }
   },
   {
    "id": 143,
@@ -99967,7 +101509,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:09.904Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.8235324,
+    "lng": 20.7293381,
+    "acc": "address",
+    "key": "ΖΑΓΟΡΙΟΥ|Ελάτη|Κεντρικό Ζαγόρι"
+   }
   },
   {
    "id": 139,
@@ -100036,7 +101584,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:09.990Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.3007259,
+    "lng": 21.7883119,
+    "acc": "area",
+    "key": "Οικισμός Αγίας Παρασκευής||Κοζάνη"
+   }
   },
   {
    "id": 128,
@@ -100120,7 +101674,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:10.320Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9122509,
+    "lng": 23.8774342,
+    "acc": "address",
+    "key": "Πάρου||Κορωπί"
+   }
   },
   {
    "id": 127,
@@ -100191,7 +101751,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:11.313Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.8008523,
+    "lng": 22.0503508,
+    "acc": "area",
+    "key": "ΠΑΛΑΙΟΣ ΑΓΙΟΣ ΑΘΑΝΑΣΙΟΣ|Κέντρο|Έδεσσα"
+   }
   },
   {
    "id": 119,
@@ -100277,7 +101843,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:13.720Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9537116,
+    "lng": 23.8523932,
+    "acc": "area",
+    "key": "ΦΛΕΜΙΝΓΚ 15|Άνοιξη|Παιανία"
+   }
   },
   {
    "id": 112,
@@ -100354,7 +101926,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:13.455Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.4569496,
+    "lng": 23.2365373,
+    "acc": "hood",
+    "key": "θέση Αυλώνα|Λουκαΐτι|Κρανίδι"
+   }
   },
   {
    "id": 108,
@@ -100439,7 +102017,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:14.656Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.2575586,
+    "lng": 20.5962028,
+    "acc": "hood",
+    "key": "Βουβοπόταμος|Αχερουσία|Φανάρι"
+   }
   },
   {
    "id": 106,
@@ -100520,7 +102104,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:14.433Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.088882,
+    "lng": 25.181078,
+    "acc": "hood",
+    "key": "ΘΕΣΗ \"ΣΚΑΡΠΑΘΙΩΤΗ-ΜΑΡΑΘΙ\"|Έλητας|Πάρος"
+   }
   },
   {
    "id": 105,
@@ -100599,7 +102189,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:16.330Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5488452,
+    "lng": 23.0204253,
+    "acc": "address",
+    "key": "ΕΛΕΥΘΕΡΙΟΥ ΒΕΝΙΖΕΛΟΥ 29||Θέρμη"
+   }
   },
   {
    "id": 103,
@@ -100682,7 +102278,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:17.191Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.5706818,
+    "lng": 23.7729977,
+    "acc": "hood",
+    "key": "ΕΝΤΟΣ ΟΙΚΙΣΜΟΥ Τ.Κ. ΚΑΘΕΝΟΥΣ|Καθενοί|Δίρφυς"
+   }
   },
   {
    "id": 101,
@@ -100752,7 +102354,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:17.963Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.704016,
+    "lng": 22.439647,
+    "acc": "hood",
+    "key": "στη θέση \"ΟΡΜΑΝΙ\"|Κουλούρι|Λάρισα"
+   }
   },
   {
    "id": 99,
@@ -100834,7 +102442,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:17.574Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.6722103,
+    "lng": 21.4392124,
+    "acc": "area",
+    "key": "Λιούρη & Μίλτωνος Ιατρίδη|Κέντρο|Πύργος"
+   }
   },
   {
    "id": 94,
@@ -100911,7 +102525,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:19.655Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.2475978,
+    "lng": 22.0848279,
+    "acc": "address",
+    "key": "Aιγιάλεως 75|Κέντρο|Αίγιο"
+   }
   },
   {
    "id": 92,
@@ -100988,7 +102608,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:20.738Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.2475978,
+    "lng": 22.0848279,
+    "acc": "address",
+    "key": "Aιγιάλεως 75|Κέντρο|Αίγιο"
+   }
   },
   {
    "id": 91,
@@ -101065,7 +102691,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:20.941Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.2475978,
+    "lng": 22.0848279,
+    "acc": "address",
+    "key": "Aιγιάλεως 75|Κέντρο|Αίγιο"
+   }
   },
   {
    "id": 80,
@@ -101159,7 +102791,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:36:21.248Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5919047,
+    "lng": 23.0331192,
+    "acc": "address",
+    "key": "ΚΟΛΟΚΟΤΡΩΝΗ 2|Κέντρο|Πανόραμα"
+   }
   },
   {
    "id": 75,
@@ -101237,7 +102875,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:23.625Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5917463,
+    "lng": 23.0323948,
+    "acc": "address",
+    "key": "Κομνηνών 44||Πανόραμα"
+   }
   },
   {
    "id": 71,
@@ -101311,7 +102955,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:24.652Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.0545832,
+    "lng": 24.1865269,
+    "acc": "address",
+    "key": "Όθωνος 17||Καλαμπάκι"
+   }
   },
   {
    "id": 63,
@@ -101394,7 +103044,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:23.882Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.8688305,
+    "lng": 23.7500984,
+    "acc": "address",
+    "key": "Άλσους 10||Γλυφάδα"
+   }
   },
   {
    "id": 56,
@@ -101480,7 +103136,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:24.476Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9138354,
+    "lng": 23.7166664,
+    "acc": "address",
+    "key": "ΚΑΝΑΡΗ 1 ΚΑΙ ΛΕΩΦ. ΠΟΣΕΔΩΝΟΣ|Καλαμάκι|Άλιμος"
+   }
   },
   {
    "id": 55,
@@ -101540,7 +103202,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:27.313Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9138354,
+    "lng": 23.7166664,
+    "acc": "address",
+    "key": "ΚΑΝΑΡΗ 1 ΚΑΙ ΛΕΩΦ ΠΟΣΕΔΩΝΟΣ|Καλαμάκι|Άλιμος"
+   }
   },
   {
    "id": 50,
@@ -101618,7 +103286,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:27.550Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.3132824,
+    "lng": 23.0651778,
+    "acc": "address",
+    "key": "Ι. Μυκωνιάτη 32|Κέντρο|Καλλικράτεια"
+   }
   },
   {
    "id": 49,
@@ -101700,7 +103374,13 @@
    "glazing": "Διπλά",
    "detailFetchedAt": "2026-11-26T11:36:27.849Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.6081834,
+    "lng": 23.100506,
+    "acc": "area",
+    "key": "Ασβεστοχώρι|Εξοχή|Χορτιάτης"
+   }
   },
   {
    "id": 48,
@@ -101783,7 +103463,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:28.990Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.4385101,
+    "lng": 24.9123772,
+    "acc": "hood",
+    "key": "Αζόλημνος|Ερμούπολη|Σύρος"
+   }
   },
   {
    "id": 41,
@@ -101867,7 +103553,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:30.481Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.3474096,
+    "lng": 26.1383726,
+    "acc": "address",
+    "key": "Ανδρέα Λαιμού|Άγιος Μηνάς|Χίος"
+   }
   },
   {
    "id": 38,
@@ -101942,7 +103634,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:31.821Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5917463,
+    "lng": 23.0323948,
+    "acc": "address",
+    "key": "ΚΟΜΝΗΝΩΝ 44||Πανόραμα"
+   }
   },
   {
    "id": 31,
@@ -102014,7 +103712,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:31.790Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.3409195,
+    "lng": 21.3737343,
+    "acc": "hood",
+    "key": "Θέση ''Ακριβό Νερό''|Χειμερινό|Νεάπολης"
+   }
   },
   {
    "id": 29,
@@ -102099,7 +103803,13 @@
    "glazing": "Μονοί",
    "detailFetchedAt": "2026-11-26T11:36:33.052Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.230281,
+    "lng": 21.7352873,
+    "acc": "hood",
+    "key": "Αγ.Ιωάννου Πράτσικα 30|Πράτσικα|Πάτρα"
+   }
   },
   {
    "id": 25,
@@ -102185,7 +103895,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:34.555Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 38.0688278,
+    "lng": 23.7998072,
+    "acc": "address",
+    "key": "Αλκαίου 2|Αγία Κυριακή|Κηφισιά"
+   }
   },
   {
    "id": 18,
@@ -102269,7 +103985,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:35.439Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 37.9869661,
+    "lng": 23.6624933,
+    "acc": "address",
+    "key": "Ερεχθείου 13|Πολυκατοικίες|Αγία Βαρβάρα"
+   }
   },
   {
    "id": 17,
@@ -102345,7 +104067,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:35.836Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.1342288,
+    "lng": 23.3960383,
+    "acc": "address",
+    "key": "ΝΕΑ ΦΩΚΑΙΑ|Νέα Φώκαια|Κασσάνδρα"
+   }
   },
   {
    "id": 15,
@@ -102427,7 +104155,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:23:54.711Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 39.591337,
+    "lng": 19.8596189,
+    "acc": "area",
+    "key": "Λιαπάδες|Παλαιοκαστρίτσα|Κέρκυρα"
+   }
   },
   {
    "id": 13,
@@ -102502,7 +104236,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-11-26T11:36:38.523Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 41.1361085,
+    "lng": 24.9016398,
+    "acc": "address",
+    "key": "ΘΗΒΩΝ 39|Κέντρο|Ξάνθη"
+   }
   },
   {
    "id": 4,
@@ -102578,7 +104318,13 @@
    "glazing": null,
    "detailFetchedAt": "2026-12-14T10:23:54.677Z",
    "detailError": null,
-   "missing": 0
+   "missing": 0,
+   "geo": {
+    "lat": 40.5215342,
+    "lng": 22.2036834,
+    "acc": "area",
+    "key": "ΟΙΚΙΣΜΟΣ ΚΑΛΟΧΩΡΙΟΥ|Κέντρο|Βέροια"
+   }
   }
  ],
  "total": 1028,
